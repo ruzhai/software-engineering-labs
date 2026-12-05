@@ -16,6 +16,16 @@ def parse_date(text: str, field: str) -> date:
         raise ValidationError("日期格式应为 YYYY-MM-DD", field=field) from exc
 
 
+def parse_positive_int(text: str, field: str, label: str) -> int:
+    try:
+        value = int(text.strip())
+    except ValueError as exc:
+        raise ValidationError(f"{label}必须为正整数", field=field) from exc
+    if value <= 0:
+        raise ValidationError(f"{label}必须为正整数", field=field)
+    return value
+
+
 ORDER_STATUS_LABEL = {
     "PENDING_PAYMENT": "待支付",
     "CONFIRMED": "已确认",

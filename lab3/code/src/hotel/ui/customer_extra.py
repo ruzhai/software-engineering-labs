@@ -11,7 +11,7 @@ from hotel.core.money import format_cents
 from hotel.m05_order.model import OrderStatus
 from hotel.ui import theme
 from hotel.ui.app import Screen
-from hotel.ui.common import guarded
+from hotel.ui.common import guarded, parse_positive_int
 
 
 class HotelDetailScreen(Screen):
@@ -84,7 +84,7 @@ class ReviewScreen(Screen):
         form = theme.card(self, "评价内容", fill="x", pady=(14, 0))
         line = tk.Frame(form, bg=theme.SURFACE)
         line.pack(fill="x")
-        self.score = tk.IntVar(value=5)
+        self.score = tk.StringVar(value="5")
         self.content = tk.StringVar()
         theme.field_label(line, "评分").pack(side="left", padx=(0, 8))
         ttk.Spinbox(
@@ -128,7 +128,7 @@ class ReviewScreen(Screen):
         self.services.performance.submit_review(
             self.app.session,
             order_id=order.id,
-            score=self.score.get(),
+            score=parse_positive_int(self.score.get(), "score", "评分"),
             content=self.content.get(),
         )
         messagebox.showinfo("评价成功", "感谢反馈")

@@ -46,14 +46,21 @@ class RoomService:
     def assign_room(self, actor: Session, order_id: str, room_id: str) -> Order:
         self._require_front_desk(actor)
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             repo = OrderRepository(conn)
             order = repo.get_order(order_id)
             if order is None:
                 raise NotFound("订单不存在", field="order_id")
             if order.store_id != actor.store_id:
                 raise PermissionDenied("只能为本店订单排房")
-            if order.status is not OrderStatus.CONFIRMED:
-                raise ConflictError("只有已确认订单可以排房", field="status")
+            if order.status not in (OrderStatus.CONFIRMED, OrderStatus.NO_SHOW):
+                raise ConflictError("只有已确认或未到店订单可以排房", field="status")
+            if order.status is OrderStatus.NO_SHOW:
+                cutoff = datetime.combine(
+                    order.check_in_date + timedelta(days=1), time(NO_SHOW_CUTOFF_HOUR, 0)
+                )
+                if self._clock.now() >= cutoff:
+                    raise ConflictError("已超过次日 12:00，不能再排房", field="status")
 
             room = StoreRepository(conn).get_room(room_id)
             if room is None:
@@ -63,9 +70,20 @@ class RoomService:
                 raise PermissionDenied("只能排本店的房间")
             if room.status is not RoomStatus.FREE:
                 raise ConflictError(f"房间当前状态为 {room.status.value}，不能排房", field="room")
-            order_types = {item.room_type_id for item in order.items}
-            if order_types != {room.room_type_id}:
+            required = sum(
+                item.qty
+                for item in order.items
+                if item.stay_date == order.check_in_date and item.room_type_id == room.room_type_id
+            )
+            if not required:
                 raise ValidationError("房间房型与订单不一致", field="room_id")
+            assigned_count = conn.execute(
+                "SELECT COUNT(DISTINCT o.room_id) AS n FROM occupancy o"
+                " JOIN room r ON r.id = o.room_id WHERE o.order_id = ? AND r.room_type_id = ?",
+                (order_id, room.room_type_id),
+            ).fetchone()["n"]
+            if assigned_count >= required:
+                raise ConflictError("该房型已经分配足额房间", field="room_id")
             state = RoomStateRepository(conn)
             if state.room_occupied_by_other(room_id, order_id):
                 raise ConflictError("该房间已被其他订单占用", field="room_id")
@@ -90,6 +108,7 @@ class RoomService:
     def check_in(self, actor: Session, order_id: str) -> Order:
         self._require_front_desk(actor)
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             repo = OrderRepository(conn)
             order = repo.get_order(order_id)
             if order is None:
@@ -133,6 +152,7 @@ class RoomService:
     def check_out(self, actor: Session, order_id: str) -> Order:
         self._require_front_desk(actor)
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             repo = OrderRepository(conn)
             order = repo.get_order(order_id)
             if order is None:
@@ -180,6 +200,7 @@ class RoomService:
     ) -> None:
         self._require_front_desk(actor)
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             room = StoreRepository(conn).get_room(room_id)
             if room is None:
                 raise NotFound("房间不存在", field="room_id")
@@ -192,6 +213,8 @@ class RoomService:
                 )
             if target is RoomStatus.REPAIRING and repair_until is None:
                 raise ValidationError("转入维修需要登记预计修复日期", field="repair_until")
+            if repair_until is not None and repair_until < self._clock.today():
+                raise ValidationError("预计修复日期不能早于今天", field="repair_until")
             RoomStateRepository(conn).set_room_status(
                 room_id,
                 target.value,
@@ -227,6 +250,7 @@ class RoomService:
         if not reason.strip():
             raise ValidationError("请填写工单原因", field="reason")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             room = StoreRepository(conn).get_room(room_id)
             if room is None:
                 raise NotFound("房间不存在", field="room_id")
@@ -257,6 +281,7 @@ class RoomService:
         if repair_until < self._clock.today():
             raise ValidationError("预计修复日期不能早于今天", field="repair_until")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             state = RoomStateRepository(conn)
             work_order = state.get_work_order(work_order_id)
             if work_order is None:
@@ -296,12 +321,17 @@ class RoomService:
         if not note.strip():
             raise ValidationError("拒绝工单需要注明原因", field="note")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             state = RoomStateRepository(conn)
             work_order = state.get_work_order(work_order_id)
             if work_order is None:
                 raise NotFound("工单不存在", field="work_order_id")
             if work_order.status is not WorkOrderStatus.OPEN:
                 raise ConflictError("该工单已处理过了", field="work_order_id")
+            room = StoreRepository(conn).get_room(work_order.room_id)
+            room_type = StoreRepository(conn).get_room_type(room.room_type_id) if room else None
+            if room_type is None or room_type.store_id != actor.store_id:
+                raise PermissionDenied("只能处理本店工单")
             state.close_work_order(work_order_id, WorkOrderStatus.REJECTED, actor.user_id)
             record_audit(
                 conn,
@@ -321,6 +351,7 @@ class RoomService:
         if actor.role not in (Role.FRONT_DESK, Role.STORE_MANAGER) or actor.store_id != store_id:
             raise PermissionDenied("只能查看本店工单")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             return RoomStateRepository(conn).list_open_work_orders(store_id)
 
     # ---------- 内部 ----------

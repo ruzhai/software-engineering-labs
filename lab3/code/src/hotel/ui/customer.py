@@ -182,7 +182,9 @@ class QueryScreen(Screen):
             on_book=lambda item=item: self.open_order(item),
         )
 
+    @guarded
     def open_detail(self, item) -> None:
+        self._set_search_params()
         self.app.selected_room_type = item
         from hotel.ui.customer_extra import (  # pylint: disable=import-outside-toplevel
             HotelDetailScreen,
@@ -190,27 +192,39 @@ class QueryScreen(Screen):
 
         self.app.show(HotelDetailScreen)
 
+    @guarded
     def open_order(self, item) -> None:
+        self._set_search_params()
         self.app.selected_room_type = item
         self.app.show(OrderScreen)
 
     @guarded
     def search(self) -> None:
+        self._set_search_params()
+        params = self.app.search_params
+        results = self.services.store.list_room_types(params["city"], params["guests"])
+        self.app.search_results = results
+        self.app.show(ResultScreen)
+
+    def _set_search_params(self) -> None:
         check_in = parse_date(self.check_in.get(), "check_in")
         check_out = parse_date(self.check_out.get(), "check_out")
+        if check_in < self.services.clock.today():
+            raise ValidationError("入住日期不能早于今天", field="check_in")
+        if check_out <= check_in:
+            raise ValidationError("离店日期必须晚于入住日期", field="check_out")
         try:
             guests = int(self.guests.get().strip())
         except ValueError as exc:
             raise ValidationError("入住人数必须是正整数", field="guests") from exc
-        results = self.services.store.list_room_types(self.city.get(), guests)
+        if guests <= 0:
+            raise ValidationError("入住人数必须是正整数", field="guests")
         self.app.search_params = {
             "check_in": check_in,
             "check_out": check_out,
             "guests": guests,
             "city": self.city.get(),
         }
-        self.app.search_results = results
-        self.app.show(ResultScreen)
 
 
 class ResultScreen(Screen):
@@ -320,7 +334,7 @@ class OrderScreen(Screen):
         row = tk.Frame(body, bg=theme.SURFACE)
         row.pack(fill="x", pady=(14, 0))
         theme.field_label(row, "间数").pack(side="left", padx=(0, 8))
-        self.qty = tk.IntVar(value=1)
+        self.qty = tk.StringVar(value="1")
         ttk.Spinbox(row, from_=1, to=5, textvariable=self.qty, width=5, style="App.TSpinbox").pack(
             side="left"
         )
@@ -340,12 +354,18 @@ class OrderScreen(Screen):
         )
         self.summary_label.pack(fill="x")
         self.refresh_total()
+        self.qty.trace_add("write", lambda *_: self.refresh_total())
 
         actions_row = theme.actions(body)
         theme.primary(actions_row, "提交订单", self.submit).pack(side="right")
         theme.ghost(actions_row, "返回", self.back).pack(side="right", padx=(0, 10))
 
     def refresh_total(self) -> None:
+        try:
+            qty = self._quantity()
+        except ValidationError as exc:
+            self.summary_label.configure(text=exc.message)
+            return
         params = self.app.search_params
         room_type = self.app.selected_room_type
         total = 0
@@ -354,7 +374,7 @@ class OrderScreen(Screen):
             for offset in range(self.nights):
                 night = date.fromordinal(params["check_in"].toordinal() + offset)
                 price = self.services.pricing.get_price(room_type.room_type_id, night)
-                total += price.price_cents
+                total += price.price_cents * qty
                 detail.append(
                     f"{night}  周{WEEKDAYS[night.weekday()]}  {format_cents(price.price_cents)}"
                 )
@@ -363,8 +383,17 @@ class OrderScreen(Screen):
             return
         nights_text = "    ".join(detail)
         self.summary_label.configure(
-            text=f"{nights_text}\n合计 {format_cents(total)}（不含线下加价）"
+            text=f"{nights_text}\n共 {qty} 间，合计 {format_cents(total)}（不含线下加价）"
         )
+
+    def _quantity(self) -> int:
+        try:
+            qty = int(self.qty.get().strip())
+        except ValueError as exc:
+            raise ValidationError("间数必须为正整数", field="qty") from exc
+        if qty <= 0:
+            raise ValidationError("间数必须为正整数", field="qty")
+        return qty
 
     def back(self) -> None:
         self.app.show(ResultScreen)
@@ -377,7 +406,7 @@ class OrderScreen(Screen):
             self.app.session,
             store_id=room_type.store_id,
             request_no=_request_no(),
-            items=[RoomRequest(room_type.room_type_id, self.qty.get())],
+            items=[RoomRequest(room_type.room_type_id, self._quantity())],
             check_in=params["check_in"],
             check_out=params["check_out"],
         )
@@ -438,7 +467,11 @@ class PaymentScreen(Screen):
         order = self.app.current_order
         payment = self.services.payment.create_payment(self.app.session, order.id)
         self.services.payment.pay(payment.pay_no)
-        messagebox.showinfo("支付成功", f"订单 {order.order_no} 已确认")
+        updated = self.services.order.get_order(self.app.session, order.id)
+        if updated.status is OrderStatus.CONFIRMED:
+            messagebox.showinfo("支付成功", f"订单 {order.order_no} 已确认")
+        else:
+            messagebox.showwarning("订单未确认", "订单已超时或状态已变化，请联系前台核对支付记录")
         self.app.show(CustomerOrdersScreen)
 
 

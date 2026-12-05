@@ -68,6 +68,7 @@ class PerformanceService:
             assert order is not None
             if actor.role is Role.STORE_MANAGER and order.store_id != actor.store_id:
                 raise PermissionDenied("只能审核本店评价")
+            self._check_review_area(conn, actor, order.store_id)
             repo.set_status(review_id, ReviewStatus.PUBLISHED if publish else ReviewStatus.HIDDEN)
             updated = repo.get(review_id)
         assert updated is not None
@@ -79,7 +80,16 @@ class PerformanceService:
         if actor.role is Role.STORE_MANAGER and actor.store_id != store_id:
             raise PermissionDenied("只能查看本店评价")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
+            self._check_review_area(conn, actor, store_id)
             return ReviewRepository(conn).list_of_store(store_id)
+
+    @staticmethod
+    def _check_review_area(conn, actor: Session, store_id: str) -> None:
+        if actor.role is Role.AREA_MANAGER:
+            row = conn.execute("SELECT area_id FROM store WHERE id = ?", (store_id,)).fetchone()
+            if row is None or row["area_id"] != actor.area_id:
+                raise PermissionDenied("只能查看或审核本片区评价")
 
     def snapshot_performance(
         self, actor: Session, *, store_id: str, start: date, end: date
@@ -89,6 +99,7 @@ class PerformanceService:
         if end < start:
             raise ValidationError("结束日期不能早于开始日期", field="end")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             return self._compute(conn, store_id, start, end, "snapshot")
 
     def _check_performance_scope(self, actor: Session, store_id: str) -> None:
@@ -146,6 +157,7 @@ class PerformanceService:
         if end < start:
             raise ValidationError("结束日期不能早于开始日期", field="end")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             performance = self._compute(conn, store_id, start, end, period)
             ReviewRepository(conn).insert_performance(performance)
         return performance

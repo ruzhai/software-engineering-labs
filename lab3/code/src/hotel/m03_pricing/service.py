@@ -38,6 +38,7 @@ class PricingService:
         if min_cents < 0 or max_cents < min_cents:
             raise ValidationError("价格区间不合法", field="range")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             repo = PricingRepository(conn)
             area_id = repo.area_of_store(store_id)
             if area_id is None:
@@ -61,6 +62,9 @@ class PricingService:
             raise PermissionDenied("只能查看本店价格区间")
         with UnitOfWork(self._db) as conn:
             ensure_active(conn, actor)
+            if actor.role is Role.AREA_MANAGER:
+                if PricingRepository(conn).area_of_store(store_id) != actor.area_id:
+                    raise PermissionDenied("只能查看本片区价格区间")
             return PricingRepository(conn).list_ranges(store_id)
 
     def get_price(self, room_type_id: str, on_date: date) -> DailyPrice:
@@ -177,12 +181,14 @@ class PricingService:
         if actor.role is not Role.STORE_MANAGER or actor.store_id != store_id:
             raise PermissionDenied("只有本店店长能查看改价申请")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             return PricingRepository(conn).list_pending_requests(store_id)
 
     def _decide(self, actor: Session, request_id: str, *, approve: bool) -> None:
         if actor.role is not Role.STORE_MANAGER:
             raise PermissionDenied("只有店长能审批改价申请")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             request = PricingRepository(conn).get_request(request_id)
         if request is None:
             raise NotFound("改价申请不存在", field="request_id")

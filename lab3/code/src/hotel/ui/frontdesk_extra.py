@@ -12,7 +12,7 @@ from hotel.m02_store.model import RoomStatus
 from hotel.m05_order.service import RoomRequest
 from hotel.ui import theme
 from hotel.ui.app import Screen
-from hotel.ui.common import guarded, parse_date
+from hotel.ui.common import guarded, parse_date, parse_positive_int
 
 CLEANING_STATES = (RoomStatus.CHECKED_OUT, RoomStatus.CLEANING)
 
@@ -68,7 +68,8 @@ class WalkInScreen(Screen):
         self.phone = tk.StringVar()
         self.customer_id: str | None = None
         self.customer_name = tk.StringVar(value="尚未查询")
-        self.qty = tk.IntVar(value=1)
+        self.qty = tk.StringVar(value="1")
+        self.phone.trace_add("write", lambda *_: self._clear_customer())
         today = date.today()
         self.check_in = tk.StringVar(value=today.isoformat())
         self.check_out = tk.StringVar(value=(today + timedelta(days=1)).isoformat())
@@ -129,11 +130,16 @@ class WalkInScreen(Screen):
 
     @guarded
     def lookup(self) -> None:
+        self._clear_customer()
         user = self.services.account.find_customer_by_phone(
             self.app.session, self.phone.get().strip()
         )
         self.customer_name.set(f"{user.name}（{user.phone}）")
         self.customer_id = user.id
+
+    def _clear_customer(self) -> None:
+        self.customer_id = None
+        self.customer_name.set("尚未查询")
 
     @guarded
     def create(self) -> None:
@@ -150,7 +156,7 @@ class WalkInScreen(Screen):
             store_id=self.app.session.store_id,
             customer_id=customer_id,
             request_no=new_id("walkin"),
-            items=[RoomRequest(room_type_id, self.qty.get())],
+            items=[RoomRequest(room_type_id, parse_positive_int(self.qty.get(), "qty", "间数"))],
             check_in=parse_date(self.check_in.get(), "check_in"),
             check_out=parse_date(self.check_out.get(), "check_out"),
         )

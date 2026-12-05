@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import sqlite3
+from dataclasses import replace
 from datetime import date, datetime, time, timedelta
 
 from hotel.core.audit import record_audit
@@ -98,10 +99,15 @@ class PaymentService:
                 raise ValidationError("回调金额与支付单不一致", field="amount")
 
             now = self._clock.now()
-            repo.mark_success(payment.id, txn_id, now)
             order = OrderRepository(conn).get_order(payment.order_id)
             assert order is not None
             event = None
+            if order.status is OrderStatus.PENDING_PAYMENT and now > order.pay_deadline:
+                self._release(conn, order)
+                OrderRepository(conn).update_status(order.id, OrderStatus.CANCELLED)
+                event = make_order_event(conn, "ORDER_CANCELLED", order, now)
+                order = replace(order, status=OrderStatus.CANCELLED)
+            repo.mark_success(payment.id, txn_id, now)
 
             if repo.count_successful(payment.order_id) > 1:
                 # 同一订单收到两笔成功支付：钱扣了两次，记对账差异交人工处理。
@@ -174,9 +180,12 @@ class PaymentService:
         if payment is None:
             return None
         refundable = payment.amount_cents - repo.sum_refunded(order.id)
-        return self._issue_refund(
-            conn, repo, order, payment, min(amount_cents, refundable), "订单改期差额退款"
-        )
+        # 补款尚未接入时，订单标价可能高于实收；退款只能退实收超过新总额的部分。
+        new_total = order.total_cents - amount_cents
+        actual_refund = min(amount_cents, max(0, refundable - new_total))
+        if actual_refund <= 0:
+            return None
+        return self._issue_refund(conn, repo, order, payment, actual_refund, "订单改期差额退款")
 
     def _issue_refund(
         self,
@@ -298,7 +307,7 @@ class PaymentService:
             with UnitOfWork(self._db) as conn:
                 repo = OrderRepository(conn)
                 order = repo.get_order(row["id"])
-                if order is None:
+                if order is None or order.status is not OrderStatus.NO_SHOW:
                     continue
                 cutoff = datetime.combine(
                     order.check_in_date + timedelta(days=1), time(NO_SHOW_CUTOFF_HOUR, 0)
@@ -341,13 +350,21 @@ class PaymentService:
             for row in rows:
                 if row["payment_id"] in existing:
                     continue
+                refunded = conn.execute(
+                    "SELECT COALESCE(SUM(amount_cents), 0) AS n FROM refund"
+                    " WHERE payment_id = ? AND status = 'SUCCESS'",
+                    (row["payment_id"],),
+                ).fetchone()["n"]
+                remaining = row["amount"] - refunded
+                if remaining <= 0:
+                    continue
                 repo.insert_reconciliation(
                     ReconciliationRecord(
                         id=new_id("rec"),
                         payment_id=row["payment_id"],
                         rec_date=on_date,
                         diff_type=f"PAID_BUT_{row['status']}",
-                        diff_cents=row["amount"],
+                        diff_cents=remaining,
                         resolution=None,
                         status=ReconciliationStatus.OPEN,
                     )
@@ -364,5 +381,5 @@ class PaymentService:
         return payment
 
     def _release(self, conn: sqlite3.Connection, order: Order) -> None:
-        for item in order.items:
-            self._inventory.release_online(conn, item.room_type_id, item.stay_date, item.qty)
+        self._inventory.release_order(conn, order)
+        OrderRepository(conn).release_assignments(order.id)

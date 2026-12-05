@@ -32,6 +32,8 @@ class InventoryService:
         self, conn: sqlite3.Connection, room_type_id: str, on_date: date
     ) -> DailyInventory:
         repo = InventoryRepository(conn)
+        if repo.store_of_room_type(room_type_id) is None:
+            raise NotFound("房型不存在", field="room_type_id")
         existing = repo.get(room_type_id, on_date)
         if existing is not None:
             return existing
@@ -64,6 +66,8 @@ class InventoryService:
             if repo.store_of_room_type(room_type_id) != actor.store_id:
                 raise PermissionDenied("只能设置本店房型的保留额度")
             row = self.ensure_row(conn, room_type_id, on_date)
+            if reserved < row.offline_sold:
+                raise ValidationError("保留额度不能低于线下已售数量", field="reserved")
             available = self.available_rooms(conn, room_type_id, on_date)
             if reserved > available:
                 raise ValidationError(
@@ -127,3 +131,9 @@ class InventoryService:
         if store_id is None:
             raise NotFound("房型不存在", field="room_type_id")
         return store_id
+
+    def release_order(self, conn: sqlite3.Connection, order) -> None:
+        """订单归还原销售渠道，不能把线下库存归还给线上。"""
+        release = self.release_offline if order.sales_channel == "OFFLINE" else self.release_online
+        for item in order.items:
+            release(conn, item.room_type_id, item.stay_date, item.qty)

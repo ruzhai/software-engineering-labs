@@ -14,7 +14,7 @@ from types import TracebackType
 
 from hotel.core.schema import SCHEMA_STATEMENTS
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 class Database:
@@ -46,8 +46,21 @@ class Database:
     def initialize(self) -> None:
         conn = self.connect()
         try:
+            # 建表、加列、旧数据迁移和版本号必须共同提交，避免失败后留下半升级状态。
+            conn.execute("BEGIN IMMEDIATE")
             for statement in SCHEMA_STATEMENTS:
                 conn.execute(statement)
+            columns = {row["name"] for row in conn.execute("PRAGMA table_info(orders)")}
+            if "sales_channel" not in columns:
+                conn.execute(
+                    "ALTER TABLE orders ADD COLUMN sales_channel TEXT NOT NULL DEFAULT 'ONLINE'"
+                )
+                # 旧版前台单直接确认，支付截止等于创建时刻，且没有线上支付单。
+                conn.execute(
+                    "UPDATE orders SET sales_channel = 'OFFLINE'"
+                    " WHERE pay_deadline = created_at"
+                    " AND NOT EXISTS (SELECT 1 FROM payment WHERE order_id = orders.id)"
+                )
             conn.execute("DELETE FROM schema_version")
             conn.execute("INSERT INTO schema_version (version) VALUES (?)", (SCHEMA_VERSION,))
             conn.commit()

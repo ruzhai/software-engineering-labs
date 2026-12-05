@@ -6,7 +6,6 @@
 
 from __future__ import annotations
 
-import random
 import sqlite3
 import threading
 from dataclasses import dataclass, replace
@@ -94,6 +93,16 @@ class OrderService:
                     if repo.request_seen(request_no):
                         existing = repo.find_order_by_request_no(request_no)
                         if existing is not None:
+                            self._check_scope(conn, actor, existing)
+                            self._validate_replay(
+                                existing,
+                                store_id,
+                                actor.user_id,
+                                merged,
+                                check_in,
+                                check_out,
+                                "ONLINE",
+                            )
                             return existing
                         raise ConflictError("该请求号已处理过", field="request_no")
                     repo.record_request(request_no, self._clock.now())
@@ -128,8 +137,13 @@ class OrderService:
         except sqlite3.IntegrityError as exc:
             # 并发提交同一请求号：另一个线程先落单，这里返回那一单。
             with UnitOfWork(self._db) as conn:
+                ensure_active(conn, actor)
                 existing = OrderRepository(conn).find_order_by_request_no(request_no)
             if existing is not None:
+                self.get_order(actor, existing.id)
+                self._validate_replay(
+                    existing, store_id, actor.user_id, merged, check_in, check_out, "ONLINE"
+                )
                 return existing
             raise ConflictError("订单提交冲突，请重试", field="request_no") from exc
 
@@ -166,6 +180,10 @@ class OrderService:
                 if repo.request_seen(request_no):
                     existing = repo.find_order_by_request_no(request_no)
                     if existing is not None:
+                        self._check_scope(conn, actor, existing)
+                        self._validate_replay(
+                            existing, store_id, customer_id, merged, check_in, check_out, "OFFLINE"
+                        )
                         return existing
                     raise ConflictError("该请求号已处理过", field="request_no")
                 repo.record_request(request_no, self._clock.now())
@@ -175,6 +193,14 @@ class OrderService:
                     raise NotFound("门店不存在", field="store_id")
                 if store.status is not StoreStatus.OPEN:
                     raise ConflictError("门店已停业，暂不接受新订单")
+
+                customer = conn.execute(
+                    "SELECT role, status FROM user WHERE id = ?", (customer_id,)
+                ).fetchone()
+                if customer is None or customer["role"] != Role.CUSTOMER.value:
+                    raise ValidationError("请选择有效的顾客账号", field="customer_id")
+                if customer["status"] != "ACTIVE":
+                    raise ValidationError("顾客账号已停用", field="customer_id")
 
                 built = self._build_items(conn, store_id, merged, check_in, check_out)
                 for item in built:
@@ -199,6 +225,7 @@ class OrderService:
                     check_out_date=check_out,
                     room_id=None,
                     created_at=now,
+                    sales_channel="OFFLINE",
                 )
                 repo.insert_order(order)
                 for item in built:
@@ -209,6 +236,7 @@ class OrderService:
 
     def get_order(self, actor: Session, order_id: str) -> Order:
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             order = OrderRepository(conn).get_order(order_id)
             if order is None:
                 raise NotFound("订单不存在", field="order_id")
@@ -233,6 +261,7 @@ class OrderService:
 
     def cancel_order(self, actor: Session, order_id: str, reason: str = "") -> Order:
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             repo = OrderRepository(conn)
             order = repo.get_order(order_id)
             if order is None:
@@ -250,7 +279,8 @@ class OrderService:
                 if actor.role is Role.FRONT_DESK:
                     raise ConflictError("18:00 后取消需要提交申请并由店长审批", field="status")
 
-            self._release_all(conn, order.items)
+            self._inventory.release_order(conn, order)
+            repo.release_assignments(order.id)
             repo.update_status(order_id, OrderStatus.CANCELLED)
             record_audit(
                 conn,
@@ -278,6 +308,7 @@ class OrderService:
         if not reason.strip():
             raise ValidationError("请填写取消原因", field="reason")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             repo = OrderRepository(conn)
             order = repo.get_order(order_id)
             if order is None:
@@ -307,6 +338,7 @@ class OrderService:
         if actor.role is not Role.STORE_MANAGER:
             raise PermissionDenied("只有店长能审批取消申请")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             repo = OrderRepository(conn)
             request = repo.get_cancel_request(request_id)
             if request is None:
@@ -324,7 +356,8 @@ class OrderService:
                 OrderStatus.NO_SHOW,
             ):
                 raise ConflictError("当前状态下不能取消", field="status")
-            self._release_all(conn, order.items)
+            self._inventory.release_order(conn, order)
+            repo.release_assignments(order.id)
             repo.update_status(order.id, OrderStatus.CANCELLED)
             repo.set_cancel_request_status(request_id, CancelRequestStatus.APPROVED, actor.user_id)
             record_audit(
@@ -351,6 +384,7 @@ class OrderService:
         if actor.role is not Role.STORE_MANAGER:
             raise PermissionDenied("只有店长能审批取消申请")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             repo = OrderRepository(conn)
             request = repo.get_cancel_request(request_id)
             if request is None:
@@ -377,13 +411,17 @@ class OrderService:
         if not items:
             raise ValidationError("至少选择一个房型", field="items")
         merged = self._merge(items)
+        previous = self.get_order(actor, order_id)
         with acquire_all(self._price_locks(merged, check_in, check_out), self._db.lock_timeout):
             with UnitOfWork(self._db) as conn:
+                ensure_active(conn, actor)
                 repo = OrderRepository(conn)
                 order = repo.get_order(order_id)
                 if order is None:
                     raise NotFound("订单不存在", field="order_id")
                 self._check_scope(conn, actor, order)
+                if order != previous:
+                    raise ConflictError("订单已被其他操作修改，请刷新后重试", field="order_id")
                 self._ensure_modifiable(order)
                 self._ensure_no_pending_request(repo, order)
 
@@ -410,6 +448,7 @@ class OrderService:
         merged = self._merge(items)
         with acquire_all(self._price_locks(merged, check_in, check_out), self._db.lock_timeout):
             with UnitOfWork(self._db) as conn:
+                ensure_active(conn, actor)
                 repo = OrderRepository(conn)
                 order = repo.get_order(order_id)
                 if order is None:
@@ -450,6 +489,10 @@ class OrderService:
             with UnitOfWork(self._db) as conn:
                 ensure_active(conn, actor)
                 repo = OrderRepository(conn)
+                current = repo.get_modify_request(request_id)
+                if current is None or current.status is not ModifyRequestStatus.PENDING:
+                    raise ConflictError("该申请已处理过了", field="request_id")
+                self._validate_stay(request.check_in_date, request.check_out_date)
                 order = repo.get_order(request.order_id)
                 if order is None:
                     raise NotFound("订单不存在", field="order_id")
@@ -502,6 +545,7 @@ class OrderService:
         if actor.role is not Role.STORE_MANAGER or actor.store_id != store_id:
             raise PermissionDenied("只有本店店长能查看改期申请")
         with UnitOfWork(self._db) as conn:
+            ensure_active(conn, actor)
             return OrderRepository(conn).list_pending_modify_requests(store_id)
 
     def _pending_modify_request(self, request_id: str) -> ModifyRequest:
@@ -540,8 +584,16 @@ class OrderService:
         new_total: int,
     ) -> None:
         # 先释放旧占用再占新日期：同一次事务里，新日期不够就整体回滚。
-        self._release_all(conn, order.items)
-        self._reserve_all(conn, built)
+        self._inventory.release_order(conn, order)
+        if order.sales_channel == "OFFLINE":
+            for item in built:
+                if not self._inventory.reserve_offline(
+                    conn, item.room_type_id, item.stay_date, item.qty
+                ):
+                    raise ConflictError("改期后的线下保留额度不足", field="items")
+        else:
+            self._reserve_all(conn, built)
+        repo.release_assignments(order.id)
         repo.delete_items(order.id)
         for item in built:
             repo.insert_item(replace(item, order_id=order.id))
@@ -581,19 +633,38 @@ class OrderService:
     def _price_locks(
         self, merged: list[RoomRequest], check_in: date, check_out: date
     ) -> list[threading.Lock]:
-        nights = [
-            date.fromordinal(check_in.toordinal() + offset)
-            for offset in range((check_out - check_in).days)
-        ]
+        count = (check_out - check_in).days
+        # 先验证实际可售日期，避免异常日期输入在校验前创建数十万把锁。
+        conn = self._db.connect()
+        try:
+            for item in merged:
+                if StoreRepository(conn).get_room_type(item.room_type_id) is None:
+                    raise NotFound("房型不存在", field="room_type_id")
+                priced = conn.execute(
+                    "SELECT COUNT(*) FROM daily_price WHERE room_type_id = ?"
+                    " AND price_date >= ? AND price_date < ?",
+                    (item.room_type_id, check_in.isoformat(), check_out.isoformat()),
+                ).fetchone()[0]
+                if priced != count:
+                    raise ValidationError("所选入住日期尚未完整设置房价", field="items")
+        finally:
+            conn.close()
+        nights = [date.fromordinal(check_in.toordinal() + offset) for offset in range(count)]
         return self._db.price_locks_for([item.room_type_id for item in merged], nights)
 
     @staticmethod
     def _merge(items: list[RoomRequest]) -> list[RoomRequest]:
         grouped: dict[str, int] = {}
         for item in items:
-            if item.qty <= 0:
+            if (
+                not isinstance(item.qty, int)
+                or isinstance(item.qty, bool)
+                or not 0 < item.qty <= 2**31 - 1
+            ):
                 raise ValidationError("间数必须为正整数", field="qty")
             grouped[item.room_type_id] = grouped.get(item.room_type_id, 0) + item.qty
+            if grouped[item.room_type_id] > 2**31 - 1:
+                raise ValidationError("预订间数过大", field="qty")
         return [RoomRequest(room_type_id=key, qty=value) for key, value in grouped.items()]
 
     def _build_items(
@@ -632,17 +703,43 @@ class OrderService:
                         subtotal_cents=price.price_cents * request.qty,
                     )
                 )
+        if sum(item.subtotal_cents for item in built) > 2**63 - 1:
+            raise ValidationError("订单总金额过大", field="amount")
         return built
+
+    @staticmethod
+    def _validate_replay(
+        order: Order,
+        store_id: str,
+        customer_id: str,
+        items: list[RoomRequest],
+        check_in: date,
+        check_out: date,
+        channel: str,
+    ) -> None:
+        stored = {
+            item.room_type_id: item.qty
+            for item in order.items
+            if item.stay_date == order.check_in_date
+        }
+        requested = {item.room_type_id: item.qty for item in items}
+        actual = (
+            order.store_id,
+            order.customer_id,
+            order.sales_channel,
+            order.check_in_date,
+            order.check_out_date,
+            stored,
+        )
+        expected = (store_id, customer_id, channel, check_in, check_out, requested)
+        if actual != expected:
+            raise ConflictError("请求号已用于其他预订内容，请刷新后重新提交", field="request_no")
 
     def _reserve_all(self, conn: sqlite3.Connection, items: list[OrderItem]) -> None:
         for item in items:
             ok = self._inventory.reserve_online(conn, item.room_type_id, item.stay_date, item.qty)
             if not ok:
                 raise ConflictError(f"{item.stay_date} 库存不足，请调整日期或房型", field="items")
-
-    def _release_all(self, conn: sqlite3.Connection, items: list[OrderItem]) -> None:
-        for item in items:
-            self._inventory.release_online(conn, item.room_type_id, item.stay_date, item.qty)
 
     def _check_scope(self, conn: sqlite3.Connection, actor: Session, order: Order) -> None:
         ensure_active(conn, actor)
@@ -667,4 +764,4 @@ class OrderService:
 
     @staticmethod
     def _make_order_no(now: datetime) -> str:
-        return f"SO{now:%Y%m%d%H%M%S}{random.randint(1000, 9999)}"
+        return f"SO{now:%Y%m%d%H%M%S}{new_id('no').split('_', 1)[1]}"

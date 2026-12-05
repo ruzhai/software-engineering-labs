@@ -5,11 +5,14 @@
 
 from __future__ import annotations
 
+import logging
 import tkinter as tk
 from tkinter import messagebox, ttk
 
 from hotel.context import build_services
-from hotel.core.errors import AppError
+from hotel.core.auth import ensure_active
+from hotel.core.db import UnitOfWork
+from hotel.core.errors import AppError, PermissionDenied
 from hotel.m01_account.model import Role, Session
 from hotel.ui import theme
 from hotel.ui.common import guarded
@@ -113,6 +116,16 @@ class App(tk.Tk):
         self.content.pack(fill="both", expand=True, padx=22, pady=18)
 
         self.show_login()
+
+    def report_callback_exception(self, exc, val, tb) -> None:
+        """覆盖未使用 guarded 的刷新、导航和定时回调的异常出口。"""
+        if isinstance(val, PermissionDenied):
+            self.show_login()
+        if isinstance(val, AppError):
+            messagebox.showwarning("操作未完成", val.message)
+            return
+        logging.getLogger(__name__).error("界面回调失败", exc_info=(exc, val, tb))
+        messagebox.showerror("操作失败", "发生未预期错误，本次操作未完成，请查看运行日志")
 
     # ---------- 侧边栏 ----------
 
@@ -238,6 +251,14 @@ class App(tk.Tk):
             ).pack(side="left")
 
     def show(self, screen_class: type) -> None:
+        if self.session is not None:
+            try:
+                with UnitOfWork(self.services.database) as conn:
+                    ensure_active(conn, self.session)
+            except PermissionDenied as exc:
+                self.show_login()
+                messagebox.showwarning("请重新登录", exc.message)
+                return
         for child in self.content.winfo_children():
             child.destroy()
         self.mark_active(screen_class)
@@ -248,6 +269,10 @@ class App(tk.Tk):
 
     def show_login(self) -> None:
         self.session = None
+        self.search_params = {}
+        self.search_results = []
+        self.selected_room_type = None
+        self.current_order = None
         self.build_sidebar()
         self.set_nav([])
         self.build_footer()

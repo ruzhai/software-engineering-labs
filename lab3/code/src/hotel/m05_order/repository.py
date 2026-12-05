@@ -46,8 +46,8 @@ class OrderRepository:
     def insert_order(self, order: Order) -> None:
         self.conn.execute(
             "INSERT INTO orders (id, order_no, request_no, customer_id, store_id, status,"
-            " total_cents, pay_deadline, check_in_date, check_out_date, room_id, created_at)"
-            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            " total_cents, pay_deadline, check_in_date, check_out_date, room_id, created_at,"
+            " sales_channel) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 order.id,
                 order.order_no,
@@ -61,6 +61,7 @@ class OrderRepository:
                 order.check_out_date.isoformat(),
                 order.room_id,
                 order.created_at.isoformat(),
+                order.sales_channel,
             ),
         )
 
@@ -107,9 +108,20 @@ class OrderRepository:
             checked_in_at=_parse_dt(row["checked_in_at"]),
             checked_out_at=_parse_dt(row["checked_out_at"]),
             store_name=row["store_name"],
+            sales_channel=row["sales_channel"],
         )
         order.items = self.get_items(order_id)
         return order
+
+    def release_assignments(self, order_id: str) -> None:
+        """未入住订单撤销排房；与库存和订单更新处于同一事务。"""
+        self.conn.execute(
+            "UPDATE room SET status = 'FREE' WHERE status = 'RESERVED'"
+            " AND id IN (SELECT room_id FROM occupancy WHERE order_id = ?)",
+            (order_id,),
+        )
+        self.conn.execute("DELETE FROM occupancy WHERE order_id = ?", (order_id,))
+        self.conn.execute("UPDATE orders SET room_id = NULL WHERE id = ?", (order_id,))
 
     def get_items(self, order_id: str) -> list[OrderItem]:
         rows = self.conn.execute(

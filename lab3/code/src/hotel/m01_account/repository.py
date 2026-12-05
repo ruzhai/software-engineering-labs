@@ -80,7 +80,9 @@ class UserRepository:
         return int(row["failed_attempts"])
 
     def reset_failed_attempts(self, user_id: str) -> None:
-        self.conn.execute("UPDATE user SET failed_attempts = 0 WHERE id = ?", (user_id,))
+        self.conn.execute(
+            "UPDATE user SET failed_attempts = 0, locked_until = NULL WHERE id = ?", (user_id,)
+        )
 
     def lock_until(self, user_id: str, moment_iso: str) -> None:
         self.conn.execute("UPDATE user SET locked_until = ? WHERE id = ?", (moment_iso, user_id))

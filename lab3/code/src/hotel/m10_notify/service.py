@@ -122,17 +122,21 @@ class NotificationService:
 
     def list_for_order(self, actor: Session, order_id: str) -> list[Notification]:
         with UnitOfWork(self._db) as conn:
-            notifications = NotificationRepository(conn).list_by_order(order_id)
+            ensure_active(conn, actor)
             order = conn.execute(
-                "SELECT customer_id FROM orders WHERE id = ?", (order_id,)
+                "SELECT customer_id, store_id FROM orders WHERE id = ?", (order_id,)
             ).fetchone()
-        if order is None:
-            raise NotFound("订单不存在", field="order_id")
-        if actor.role is Role.CUSTOMER and order["customer_id"] != actor.user_id:
-            raise PermissionDenied("只能查看自己的通知")
-        if actor.role not in (Role.CUSTOMER, Role.FRONT_DESK, Role.STORE_MANAGER):
-            raise PermissionDenied("当前角色不能查看通知")
-        return notifications
+            if order is None:
+                raise NotFound("订单不存在", field="order_id")
+            if actor.role is Role.CUSTOMER:
+                if order["customer_id"] != actor.user_id:
+                    raise PermissionDenied("只能查看自己的通知")
+            elif actor.role in (Role.FRONT_DESK, Role.STORE_MANAGER):
+                if order["store_id"] != actor.store_id:
+                    raise PermissionDenied("只能查看本店通知")
+            else:
+                raise PermissionDenied("当前角色不能查看通知")
+            return NotificationRepository(conn).list_by_order(order_id)
 
     @staticmethod
     def _render(event: OrderEvent) -> str:

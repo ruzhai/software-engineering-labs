@@ -144,6 +144,7 @@ def test_staff_accounts_created_only_by_superior(
         phone="13900000014",
         password="secret1",
         role=Role.STORE_MANAGER,
+        store_id=scene["store_b"].id,
         area_id=scene["area"].id,
     )
     assert new_manager.role is Role.STORE_MANAGER

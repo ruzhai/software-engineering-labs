@@ -109,6 +109,7 @@ class StoreService:
                 if repo.get_room_type(room_type_id) is None:
                     raise NotFound("房型不存在", field="room_type_id")
                 repo.insert_room(room)
+                self._increase_existing_inventory(conn, room_type_id, 1)
         except sqlite3.IntegrityError as exc:
             raise ConflictError(f"房号 {room_no} 在该房型下已存在", field="room_no") from exc
         return room
@@ -137,9 +138,17 @@ class StoreService:
                     raise NotFound("房型不存在", field="room_type_id")
                 for room in rooms:
                     repo.insert_room(room)
+                self._increase_existing_inventory(conn, room_type_id, len(rooms))
         except sqlite3.IntegrityError as exc:
             raise ConflictError("房号已存在", field="room_no") from exc
         return rooms
+
+    @staticmethod
+    def _increase_existing_inventory(conn, room_type_id: str, count: int) -> None:
+        conn.execute(
+            "UPDATE daily_inventory SET online_limit = online_limit + ? WHERE room_type_id = ?",
+            (count, room_type_id),
+        )
 
     def list_stores_of_area(self, actor: Session) -> list[Store]:
         if actor.role is not Role.AREA_MANAGER:

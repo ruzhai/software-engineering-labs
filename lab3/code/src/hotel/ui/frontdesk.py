@@ -152,7 +152,7 @@ class CheckInScreen(Screen):
             for room_type in self.services.store.list_room_types_of_store(store_id)
         }
         for order in self.services.order.list_store_orders(self.app.session, store_id):
-            if order.status is not OrderStatus.CONFIRMED:
+            if order.status not in (OrderStatus.CONFIRMED, OrderStatus.NO_SHOW):
                 continue
             room_type_id = order.items[0].room_type_id if order.items else ""
             row = self.tree.insert(
@@ -178,20 +178,20 @@ class CheckInScreen(Screen):
         if not order.items:
             messagebox.showinfo("提示", "订单没有明细")
             return
-        room_type_id = order.items[0].room_type_id
-        required = sum(item.qty for item in order.items if item.stay_date == order.check_in_date)
-        free_rooms = [
-            room
-            for room in self.services.store.list_rooms(room_type_id)
-            if room.status is RoomStatus.FREE
-        ]
-        if len(free_rooms) < required:
-            messagebox.showwarning(
-                "没有可用房间",
-                f"这笔订单需要 {required} 间空闲房间，当前只有 {len(free_rooms)} 间",
-            )
-            return
-        chosen = free_rooms[:required]
+        assigned = set(self.services.room.assigned_rooms(order.id))
+        chosen = []
+        for item in order.items:
+            if item.stay_date != order.check_in_date:
+                continue
+            rooms = self.services.store.list_rooms(item.room_type_id)
+            remaining = item.qty - sum(room.id in assigned for room in rooms)
+            free_rooms = [room for room in rooms if room.status is RoomStatus.FREE]
+            if len(free_rooms) < remaining:
+                messagebox.showwarning(
+                    "没有可用房间", f"该房型还需 {remaining} 间，当前空闲 {len(free_rooms)} 间"
+                )
+                return
+            chosen.extend(free_rooms[:remaining])
         for room in chosen:
             self.services.room.assign_room(self.app.session, order.id, room.id)
         self.services.room.check_in(self.app.session, order.id)

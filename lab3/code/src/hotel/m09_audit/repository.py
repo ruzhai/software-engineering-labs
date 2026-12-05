@@ -17,6 +17,7 @@ ORDER_DELETE_STEPS = (
     ("review", "order_id = ?"),
     ("notification", "order_id = ?"),
     ("cancel_request", "order_id = ?"),
+    ("modify_request", "order_id = ?"),
     ("upgrade_request", "order_id = ?"),
 )
 

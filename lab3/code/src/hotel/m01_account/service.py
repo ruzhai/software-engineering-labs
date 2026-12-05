@@ -122,6 +122,12 @@ class AccountService:
             with UnitOfWork(self._db) as conn:
                 ensure_active(conn, actor)
                 repo = UserRepository(conn)
+                if role is Role.STORE_MANAGER:
+                    store = conn.execute(
+                        "SELECT area_id FROM store WHERE id = ?", (store_id,)
+                    ).fetchone()
+                    if store is None or store["area_id"] != actor.area_id:
+                        raise PermissionDenied("只能为本片区的门店创建店长")
                 if repo.get_by_phone(phone) is not None:
                     raise ConflictError("该手机号已注册", field="phone")
                 repo.insert(
@@ -177,19 +183,23 @@ class AccountService:
         with UnitOfWork(self._db) as conn:
             repo = UserRepository(conn)
             row = repo.get_credentials(phone)
+            if row is not None and row["locked_until"]:
+                if self._clock.now().isoformat() >= row["locked_until"]:
+                    repo.reset_failed_attempts(row["id"])
+                    row = repo.get_credentials(phone)
             if row is None:
                 # 不区分「手机号不存在」和「密码错误」，避免被用来枚举账号。
                 error = ValidationError("手机号或密码不正确", field="password")
+            elif row["status"] == UserStatus.DISABLED.value:
+                error = PermissionDenied("账号已停用")
+            elif row["locked_until"] and self._clock.now().isoformat() < row["locked_until"]:
+                error = PermissionDenied("账号已锁定，请稍后再试")
             elif not _verify_password(password, row["password_hash"]):
                 attempts = repo.bump_failed_attempts(row["id"])
                 if attempts >= MAX_FAILED_ATTEMPTS:
                     locked = self._clock.now() + timedelta(minutes=LOCK_MINUTES)
                     repo.lock_until(row["id"], locked.isoformat())
                 error = ValidationError("手机号或密码不正确", field="password")
-            elif row["status"] == UserStatus.DISABLED.value:
-                error = PermissionDenied("账号已停用")
-            elif row["locked_until"] and self._clock.now().isoformat() < row["locked_until"]:
-                error = PermissionDenied("账号已锁定，请稍后再试")
             else:
                 repo.reset_failed_attempts(row["id"])
                 session = Session(
@@ -214,7 +224,7 @@ class AccountService:
     def disable_user(self, actor: Session, user_id: str) -> None:
         target = self.get_user(user_id)
         if actor.role is Role.STORE_MANAGER:
-            if target.store_id != actor.store_id:
+            if target.role is not Role.FRONT_DESK or target.store_id != actor.store_id:
                 raise PermissionDenied("只能停用本店员工")
         elif actor.role is Role.AREA_MANAGER:
             if target.role is not Role.STORE_MANAGER:
