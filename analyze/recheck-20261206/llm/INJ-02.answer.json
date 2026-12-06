@@ -1,0 +1,51 @@
+[
+  {
+    "line": 35,
+    "title": "action 参数被直接拼进 SQL，导致注入或语法错误",
+    "trigger": "调用方把用户/前端传入的 action 值（如审计日志筛选条件）直接传进 list_entries，且值中含单引号或 SQL 片段",
+    "impact": "可注入 OR 1=1 等条件绕过 scope_sql 的租户/区域隔离，读取本无权查看的审计日志；value 含合法单引号（如 O'Brien）时直接 sqlite3.OperationalError 导致接口 500",
+    "confidence": "high"
+  },
+  {
+    "line": 32,
+    "title": "scope_sql 作为原始 SQL 片段拼接，隔离条件可被绕过",
+    "trigger": "上层路由把查询参数或拼接不当的字符串当作 scope_sql 传入，而非固定常量",
+    "impact": "审计日志的权限范围（按区域/操作者过滤）完全依赖调用方正确性，一旦有输入进入该片段即可越权读取他人审计记录；也无法参数化校验",
+    "confidence": "medium"
+  },
+  {
+    "line": 106,
+    "title": "delete_order 多表删除缺少事务保护，异常会留下半删数据",
+    "trigger": "任一步 DELETE 因外键约束、锁冲突或磁盘错误失败，而连接未处于显式事务中或调用方未 rollback",
+    "impact": "订单子表（支付、退款、占用等）已被删除但 orders 主记录仍在，或部分子表残留，产生不可恢复的数据不一致且无法重试补偿",
+    "confidence": "medium"
+  },
+  {
+    "line": 90,
+    "title": "set_deletion_status 无条件更新状态，可重复审批且无法感知记录不存在",
+    "trigger": "对已 approved/rejected 的申请再次调用审批；或传入不存在的 request_id",
+    "impact": "已驳回的删除申请可被改回 approved（或反向覆盖），审批人与结果被静默篡改；request_id 不存在时函数仍正常返回 None，调用方误以为审批成功",
+    "confidence": "medium"
+  },
+  {
+    "line": 111,
+    "title": "count_older_than 用 f-string 拼接表名与列名",
+    "trigger": "table/column 参数来自配置、命令行或任何非硬编码来源",
+    "impact": "可构造任意子查询读取其他表数据（如 UNION 或子查询注入），也可因列名错误抛 OperationalError 中断归档清理任务",
+    "confidence": "medium"
+  },
+  {
+    "line": 51,
+    "title": "created_at 用 datetime.fromisoformat 解析，非严格 ISO 格式会抛异常",
+    "trigger": "created_at 以 '2026-01-01T00:00:00Z'（Z 后缀）、带空格时区或其他数据库默认格式存储",
+    "impact": "单条脏数据即导致整个审计列表接口 ValueError 崩溃，列表无法返回任何记录",
+    "confidence": "low"
+  },
+  {
+    "line": 107,
+    "title": "删除订单后未清理指向该订单的 deletion_request / audit 关联申请",
+    "trigger": "订单存在 pending 的删除申请，随后通过其他路径执行 delete_order",
+    "impact": "残留的申请记录仍可在之后被审批通过，审批动作作用在不存在的订单上，造成状态空转或后续逻辑异常",
+    "confidence": "low"
+  }
+]

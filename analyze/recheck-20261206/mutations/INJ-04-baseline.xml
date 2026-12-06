@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.683" timestamp="2026-12-06T15:17:07.548447+08:00" hostname="零号机"><testcase classname="tests.test_lab4_injection_guards" name="test_foreign_store_notification_is_denied" time="0.654" /></testsuite></testsuites>

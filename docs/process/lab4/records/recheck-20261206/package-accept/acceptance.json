@@ -1,0 +1,25 @@
+{
+  "zip": "实验4_241220031_曹继贤.zip",
+  "zip_sha256": "0d8801cabb2f287a37fed32028c16c1f7d0c37a560ef7d8b7def4452693b94ac",
+  "zip_bytes": 1317989,
+  "zip_entries": 471,
+  "extracted_to": "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4-accept-20261206",
+  "git_available": false,
+  "commands": {
+    "pytest": "project/.venv/Scripts/python -m pytest --ignore=tests/test_ui_runtime.py -ra --tb=short",
+    "coverage": "coverage run --branch --data-file=artifacts/.coverage --source=hotel.m04_inventory -m pytest --ignore=tests/test_ui_runtime.py",
+    "coverage_check": "python tools/lab4/check_coverage.py artifacts/coverage.json",
+    "replay": "python test/tools/lab4/replay_fuzz_baseline.py --project-root project --evidence-root analyze --baseline-archive analyze/baseline-src.tar.gz /opt/hotel-lab4-venv/bin/python --seed overflow",
+    "mutations": "python test/tools/lab4/run_mutations.py --project-root project --evidence-root analyze --baseline-archive analyze/baseline-src.tar.gz --out recheck-20261206/mutations"
+  },
+  "results": {
+    "pytest": "204 passed in 108.14s",
+    "coverage_statements": "99.34%",
+    "coverage_branches": "96.43%",
+    "replay_exit": 77,
+    "replay_symptom": "OverflowError: Python int too large to convert to SQLite INTEGER",
+    "mutations_all_verified": true,
+    "mutations_baseline_kind": "archive",
+    "mutations_baseline_sha256": "c0df9046b142cc5092da3b0bc0a15ab29414458e32811bd45636ab677f947aee"
+  }
+}

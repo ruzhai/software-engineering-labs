@@ -60,8 +60,10 @@ class InventoryService:
     ) -> DailyInventory:
         if actor.role is not Role.STORE_MANAGER:
             raise PermissionDenied("只有店长能设置线下保留额度")
-        if reserved < 0:
-            raise ValidationError("保留额度不能为负", field="reserved")
+        if not isinstance(reserved, int) or isinstance(reserved, bool):
+            raise ValidationError("保留额度必须是整数", field="reserved")
+        if reserved < 0 or reserved > 2**31 - 1:
+            raise ValidationError("保留额度超出允许范围", field="reserved")
         with UnitOfWork(self._db) as conn:
             ensure_active(conn, actor)
             repo = InventoryRepository(conn)

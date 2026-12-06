@@ -315,7 +315,7 @@ class RoomService:
                 )
             state.set_room_status(work_order.room_id, RoomStatus.REPAIRING.value, repair_until)
             state.close_work_order(work_order_id, WorkOrderStatus.DONE, actor.user_id)
-            self._recompute_between(conn, room.room_type_id, work_order.involved_date, repair_until)
+            self._recompute_between(conn, room.room_type_id, self._clock.today(), repair_until)
             record_audit(
                 conn,
                 operator_id=actor.user_id,

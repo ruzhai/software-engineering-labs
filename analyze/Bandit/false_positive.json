@@ -32,21 +32,5 @@
       "src/hotel/m09_audit/service.py",
       "tests/test_lab4_injection_guards.py"
     ]
-  },
-  "BA-04": {
-    "id": "BA-04",
-    "name": "Public demo password",
-    "File": "src/hotel/seed.py",
-    "Line": 14,
-    "At": "DEMO_PASSWORD = \"secret1\"",
-    "CWE": "CWE-259",
-    "origin": "natural",
-    "status": "FP",
-    "reason": "仅在明确的本地演示种子范围内判定，README 已公开演示账号；不推广到生产凭据。",
-    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
-    "evidence": [
-      "analyze/Bandit/current/natural.json",
-      "README.md"
-    ]
   }
 }

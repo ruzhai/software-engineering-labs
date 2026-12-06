@@ -1,0 +1,25 @@
+{
+  "probe": "test_node_that_does_not_exist",
+  "run": {
+    "command": [
+      "D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "tests/test_lab4_injection_guards.py::test_node_that_does_not_exist",
+      "-ra",
+      "--tb=short",
+      "--junitxml=D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\docs\\process\\lab4\\records\\recheck-20261206\\mutation-probe\\probe-missing.xml"
+    ],
+    "exit_code": 4,
+    "seconds": 0.921
+  },
+  "junit": {
+    "target_found": false,
+    "tests": 0,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failure_text": ""
+  },
+  "verdict": "execution_error"
+}

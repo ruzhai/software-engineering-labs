@@ -30,14 +30,26 @@ def dump(path, data):
 
 def junit(path):
     suites = list(ET.parse(path).getroot().iter("testsuite"))
-    return {key: sum(int(s.get(key, "0")) for s in suites)
-            for key in ("tests", "failures", "errors", "skipped")}
+    return {
+        key: sum(int(s.get(key, "0")) for s in suites)
+        for key in ("tests", "failures", "errors", "skipped")
+    }
 
 
 def entry(identifier, name, file, line, at, origin, status, reason, evidence, cwe=None):
-    return {"id": identifier, "name": name, "File": file, "Line": line, "At": at,
-            "CWE": cwe, "origin": origin, "status": status, "reason": reason,
-            "baseline_commit": BASELINE, "evidence": evidence}
+    return {
+        "id": identifier,
+        "name": name,
+        "File": file,
+        "Line": line,
+        "At": at,
+        "CWE": cwe,
+        "origin": origin,
+        "status": status,
+        "reason": reason,
+        "baseline_commit": BASELINE,
+        "evidence": evidence,
+    }
 
 
 def main():
@@ -50,14 +62,16 @@ def main():
     final = junit(REC / "final-tests.xml")
     target = junit(REC / "target-tests.xml")
     bandit_text = read("analyze/Bandit/current/natural.stdout.txt")
-    bandit = json.loads(bandit_text[bandit_text.index("{"):])
+    bandit = json.loads(bandit_text[bandit_text.index("{") :])
     dump("analyze/Bandit/current/natural.json", bandit)
     rule_counts = dict(Counter(x["test_id"] for x in bandit["results"]))
     mutations = json.loads(read("analyze/mutations/summary.json"))
     ci_path = REC / ("ci-latest.json" if (REC / "ci-latest.json").exists() else "ci-run.json")
     ci = json.loads(ci_path.read_text(encoding="utf-8-sig"))
     ci_counts = []
-    ci_artifacts = REC / ("ci-latest-artifacts" if (REC / "ci-latest-artifacts").exists() else "ci-artifacts")
+    ci_artifacts = REC / (
+        "ci-latest-artifacts" if (REC / "ci-latest-artifacts").exists() else "ci-artifacts"
+    )
     for p in ci_artifacts.rglob("junit*.xml"):
         ci_counts.append((str(p.relative_to(ROOT)).replace("\\", "/"), junit(p)))
     fuzz_meta = ROOT / "analyze/fuzz/fixed-campaign.meta.json"
@@ -68,9 +82,20 @@ def main():
     fuzz_result = fuzz_summary[-1] if fuzz_summary else f"exit={fuzz.get('exit_code', '运行中')}"
 
     structured_meta_path = ROOT / "analyze/fuzz/structured-counts.meta.json"
-    structured = json.loads(structured_meta_path.read_text(encoding="utf-8")) if structured_meta_path.exists() else {}
-    structured_text = (read("analyze/fuzz/structured-counts.stdout.txt") + "\n"
-                       + read("analyze/fuzz/structured-counts.stderr.txt")) if structured else ""
+    structured = (
+        json.loads(structured_meta_path.read_text(encoding="utf-8"))
+        if structured_meta_path.exists()
+        else {}
+    )
+    structured_text = (
+        (
+            read("analyze/fuzz/structured-counts.stdout.txt")
+            + "\n"
+            + read("analyze/fuzz/structured-counts.stderr.txt")
+        )
+        if structured
+        else ""
+    )
     structured_counts = re.findall(r"LAB4_COUNTS=(\{.*?\})", structured_text)
     structured_counts = json.loads(structured_counts[-1]) if structured_counts else {}
     structured_runs = re.findall(r"Done \d+ runs in \d+ second\(s\)", structured_text)
@@ -80,68 +105,195 @@ def main():
     campaign_result = campaign_runs[-1] if campaign_runs else "未运行"
 
     # Maximum five evaluated reports PER TOOL across natural and planted cases.
-    pylint_tp = {"PY-01": entry("PY-01", "Undefined variable", "src/hotel/m04_inventory/service.py", 47,
-        "return self.ensure_row(conn, room_type_id, unknown_date)", "injected:INJ-05", "TP",
-        "E0602 对应 NameError，隔离副本中的 guard 实际失败。W0613 属同一根因伴随报告，不重复计数。",
-        ["analyze/mutations/INJ-05-pylint.stdout.txt", "analyze/mutations/INJ-05.xml"], "CWE-457")}
+    pylint_tp = {
+        "PY-01": entry(
+            "PY-01",
+            "Undefined variable",
+            "src/hotel/m04_inventory/service.py",
+            47,
+            "return self.ensure_row(conn, room_type_id, unknown_date)",
+            "injected:INJ-05",
+            "TP",
+            "E0602 对应 NameError，隔离副本中的 guard 实际失败。W0613 属同一根因伴随报告，不重复计数。",
+            ["analyze/mutations/INJ-05-pylint.stdout.txt", "analyze/mutations/INJ-05.xml"],
+            "CWE-457",
+        )
+    }
     dump("analyze/Pylint/true_positive.json", pylint_tp)
     dump("analyze/Pylint/false_positive.json", {})
-    bandit_tp = {"BA-01": entry("BA-01", "SQL construction with injected action", "src/hotel/m09_audit/repository.py", 32,
-        "sql = f\"SELECT * FROM audit_log WHERE {scope_sql}\"", "injected:INJ-02", "TP",
-        "整个查询后续拼入外部 action，guard 复现注入。重要限制：B608 在自然版本同一构造点也存在，工具没有新增告警；这是含漏洞查询被标记，不是精准定位了新增行。",
-        ["analyze/mutations/INJ-02-bandit.stdout.txt", "analyze/mutations/INJ-02.xml"], "CWE-89")}
+    bandit_tp = {
+        "BA-01": entry(
+            "BA-01",
+            "SQL construction with injected action",
+            "src/hotel/m09_audit/repository.py",
+            32,
+            'sql = f"SELECT * FROM audit_log WHERE {scope_sql}"',
+            "injected:INJ-02",
+            "TP",
+            "整个查询后续拼入外部 action，guard 复现注入。重要限制：B608 在自然版本同一构造点也存在，工具没有新增告警；这是含漏洞查询被标记，不是精准定位了新增行。",
+            ["analyze/mutations/INJ-02-bandit.stdout.txt", "analyze/mutations/INJ-02.xml"],
+            "CWE-89",
+        )
+    }
     bandit_fp = {}
     specs = [
-        ("BA-02", "Constant role scope", 32, "scope_sql 来自 _scope_of 固定片段，外部 action/limit 均参数绑定；原版注入 guard 通过。", "CWE-89"),
-        ("BA-03", "Constant deletion table", 107, "ORDER_DELETE_STEPS 为源码固定白名单，order_id 参数绑定；当前调用链不接受外部表名。", "CWE-89"),
+        (
+            "BA-02",
+            "Constant role scope",
+            32,
+            "scope_sql 来自 _scope_of 固定片段，外部 action/limit 均参数绑定；原版注入 guard 通过。",
+            "CWE-89",
+        ),
+        (
+            "BA-03",
+            "Constant deletion table",
+            107,
+            "ORDER_DELETE_STEPS 为源码固定白名单，order_id 参数绑定；当前调用链不接受外部表名。",
+            "CWE-89",
+        ),
     ]
     for ident, name, line, reason, cwe in specs:
-        bandit_fp[ident] = entry(ident, name, "src/hotel/m09_audit/repository.py", line,
-            "动态 SQL 的内部常量片段", "natural", "FP", reason,
-            ["analyze/Bandit/current/natural.json", "src/hotel/m09_audit/service.py", "tests/test_lab4_injection_guards.py"], cwe)
-    bandit_fp["BA-04"] = entry("BA-04", "Public demo password", "src/hotel/seed.py", 14,
-        'DEMO_PASSWORD = "secret1"', "natural", "FP", "仅在明确的本地演示种子范围内判定，README 已公开演示账号；不推广到生产凭据。",
-        ["analyze/Bandit/current/natural.json", "README.md"], "CWE-259")
+        bandit_fp[ident] = entry(
+            ident,
+            name,
+            "src/hotel/m09_audit/repository.py",
+            line,
+            "动态 SQL 的内部常量片段",
+            "natural",
+            "FP",
+            reason,
+            [
+                "analyze/Bandit/current/natural.json",
+                "src/hotel/m09_audit/service.py",
+                "tests/test_lab4_injection_guards.py",
+            ],
+            cwe,
+        )
+    bandit_fp["BA-04"] = entry(
+        "BA-04",
+        "Public demo password",
+        "src/hotel/seed.py",
+        14,
+        'DEMO_PASSWORD = "secret1"',
+        "natural",
+        "FP",
+        "仅在明确的本地演示种子范围内判定，README 已公开演示账号；不推广到生产凭据。",
+        ["analyze/Bandit/current/natural.json", "README.md"],
+        "CWE-259",
+    )
     dump("analyze/Bandit/true_positive.json", bandit_tp)
     dump("analyze/Bandit/false_positive.json", bandit_fp)
-    dump("analyze/Bandit/pending.json", {"note": "B101 仅证明 assert 会被 -O 移除，尚未证明受支持真实调用可违反不变量；B112 也可能吞掉通知落库异常。均保留待核验，不强判 TP/FP。"})
+    dump(
+        "analyze/Bandit/pending.json",
+        {
+            "note": "B101 仅证明 assert 会被 -O 移除，尚未证明受支持真实调用可违反不变量；B112 也可能吞掉通知落库异常。均保留待核验，不强判 TP/FP。"
+        },
+    )
 
     llm_tp = {}
     defects = [
-        ("DEF-01", "库存数量校验不完整", "src/hotel/m04_inventory/service.py", 108,
-         "release_online/release_offline 缺少正整数校验；reserve 只检查 <= 0", "REQ-027/REQ-013",
-         "负数释放反增已售；浮点/布尔值被接受；大整数触发原始 SQLite OverflowError。",
-         "四个扣减/释放入口共用严格正整数与范围校验，且在数据库绑定前执行。"),
-        ("DEF-02", "维修重算遗漏远期库存", "src/hotel/m07_room/service.py", 358,
-         "start + timedelta(days=REPAIR_HORIZON_DAYS)", "REQ-034",
-         "先建立第 60 天库存，再登记持续至第 65 天的维修，第 60 天上限仍为 10 而应为 9。",
-         "除短期窗口外，更新所有已存在的远期库存日期；修复回空闲也重算，避免稀疏日期造成巨大区间遍历。"),
-        ("DEF-03", "提前退房未释放未用房晚", "src/hotel/m07_room/service.py", 151,
-         "check_out 只变更房态与订单状态", "REQ-013",
-         "20 日入住、23 日离店，21 日退房后 21/22 日线上或线下已售仍为 1，占房记录仍覆盖未用房晚。",
-         "同一事务按原销售渠道归还未用晚次，删除未来 occupancy，保留已用首晚和历史订单金额。"),
-        ("DEF-04", "倒置库存日期区间静默返回空", "src/hotel/m04_inventory/service.py", 49,
-         "range((end - start).days + 1)", "REQ-027/服务入口一致性",
-         "结束日早于开始日时静默空结果，无法区别无数据与输入错误；此项为接口健壮性修复。",
-         "入口先校验 end >= start，错误不创建库存行。"),
+        (
+            "DEF-01",
+            "库存数量校验不完整",
+            "src/hotel/m04_inventory/service.py",
+            108,
+            "release_online/release_offline 缺少正整数校验；reserve 只检查 <= 0",
+            "REQ-027/REQ-013",
+            "负数释放反增已售；浮点/布尔值被接受；大整数触发原始 SQLite OverflowError。",
+            "四个扣减/释放入口共用严格正整数与范围校验，且在数据库绑定前执行。",
+        ),
+        (
+            "DEF-02",
+            "维修重算遗漏远期库存",
+            "src/hotel/m07_room/service.py",
+            358,
+            "start + timedelta(days=REPAIR_HORIZON_DAYS)",
+            "REQ-034",
+            "先建立第 60 天库存，再登记持续至第 65 天的维修，第 60 天上限仍为 10 而应为 9。",
+            "除短期窗口外，更新所有已存在的远期库存日期；修复回空闲也重算，避免稀疏日期造成巨大区间遍历。",
+        ),
+        (
+            "DEF-03",
+            "提前退房未释放未用房晚",
+            "src/hotel/m07_room/service.py",
+            151,
+            "check_out 只变更房态与订单状态",
+            "REQ-013",
+            "20 日入住、23 日离店，21 日退房后 21/22 日线上或线下已售仍为 1，占房记录仍覆盖未用房晚。",
+            "同一事务按原销售渠道归还未用晚次，删除未来 occupancy，保留已用首晚和历史订单金额。",
+        ),
+        (
+            "DEF-04",
+            "倒置库存日期区间静默返回空",
+            "src/hotel/m04_inventory/service.py",
+            49,
+            "range((end - start).days + 1)",
+            "REQ-027/服务入口一致性",
+            "结束日早于开始日时静默空结果，无法区别无数据与输入错误；此项为接口健壮性修复。",
+            "入口先校验 end >= start，错误不创建库存行。",
+        ),
     ]
     for ident, name, file, line, at, req, symptom, fix in defects:
-        llm_tp[ident] = entry(ident, name, file, line, at, "natural", "TP", symptom,
-            ["docs/process/lab4/records/current/natural-red.xml", "docs/process/lab4/records/current/natural-green.xml", "tests/test_lab4_regressions.py"])
+        llm_tp[ident] = entry(
+            ident,
+            name,
+            file,
+            line,
+            at,
+            "natural",
+            "TP",
+            symptom,
+            [
+                "docs/process/lab4/records/current/natural-red.xml",
+                "docs/process/lab4/records/current/natural-green.xml",
+                "tests/test_lab4_regressions.py",
+            ],
+        )
         llm_tp[ident]["requirement"] = req
         llm_tp[ident]["fix"] = fix
-    llm_fp = {"LLM-FP-01": entry("LLM-FP-01", "Possible duplicate order number", "src/hotel/m05_order/service.py", 765,
-        "_make_order_no", "natural:previous-LLM-10", "FP", "原候选没有证明重复订单落库路径；orders.order_no 有 UNIQUE 约束，冲突由事务回滚。拒绝将极低概率碰撞直接当作唯一性失效。未宣称重试体验已完备。",
-        ["analyze/LLM/raw-response.md", "src/hotel/core/schema.py", "src/hotel/m05_order/service.py"])}
+    llm_fp = {
+        "LLM-FP-01": entry(
+            "LLM-FP-01",
+            "Possible duplicate order number",
+            "src/hotel/m05_order/service.py",
+            765,
+            "_make_order_no",
+            "natural:previous-LLM-10",
+            "FP",
+            "原候选没有证明重复订单落库路径；orders.order_no 有 UNIQUE 约束，冲突由事务回滚。拒绝将极低概率碰撞直接当作唯一性失效。未宣称重试体验已完备。",
+            [
+                "analyze/LLM/raw-response.md",
+                "src/hotel/core/schema.py",
+                "src/hotel/m05_order/service.py",
+            ],
+        )
+    }
     dump("analyze/LLM/true_positive.json", llm_tp)
     dump("analyze/LLM/false_positive.json", llm_fp)
-    dump("analyze/ESBMC/true_positive.json", {"ES-01": entry("ES-01", "Bounded inventory assertion", "analyze/ESBMC/inventory_mutant.c", 11,
-        "assert(sold >= 0 && sold <= limit)", "injected:INJ-01-model", "TP",
-        "limit=64,sold=19,qty=46 导致 sold=65；真实 SQLite 原仓储拒绝，植入仓储接受。仅证明模型范围与对应反例。",
-        ["analyze/ESBMC/c-mutant-supported.stderr.txt", "analyze/ESBMC/sqlite-counterexample.json"])})
+    dump(
+        "analyze/ESBMC/true_positive.json",
+        {
+            "ES-01": entry(
+                "ES-01",
+                "Bounded inventory assertion",
+                "analyze/ESBMC/inventory_mutant.c",
+                11,
+                "assert(sold >= 0 && sold <= limit)",
+                "injected:INJ-01-model",
+                "TP",
+                "limit=64,sold=19,qty=46 导致 sold=65；真实 SQLite 原仓储拒绝，植入仓储接受。仅证明模型范围与对应反例。",
+                [
+                    "analyze/ESBMC/c-mutant-supported.stderr.txt",
+                    "analyze/ESBMC/sqlite-counterexample.json",
+                ],
+            )
+        },
+    )
     dump("analyze/ESBMC/false_positive.json", {})
 
-    write("analyze/LLM/current-audit.md", """# 当前编码助手的语义分析记录
+    write(
+        "analyze/LLM/current-audit.md",
+        """# 当前编码助手的语义分析记录
 
 本记录由本会话编码助手生成，日期 2026-12-06。产品没有向工具暴露可核验的精确模型修订号，故不编造版本。上下文包括前次计划、旧 LLM 候选及本次源码阅读；这不是独立盲测。
 
@@ -150,7 +302,8 @@ def main():
 候选与核验：DEF-01 数量入口先做 <=0 检查而未约束 bool/float/大整数，释放入口没有对应校验；DEF-02 维修重算固定 30 天但库存允许预先建立更远日期；DEF-03 check_out 未归还未用房晚；DEF-04 倒置日期 range 为空。自然版本二十个参数化场景实际失败，修复后相同场景通过。完整解释见报告和 JSON。
 
 原始旧候选 raw-response.md 保留不改，其“原始输出”仅表示接手前材料自述，无法由本轮独立证明生成过程。新增候选、历史候选和工具复现分别列明；植入清单已经可见，故不统计大模型的盲测检出率。
-""")
+""",
+    )
 
     corrected = f"""# 阶段 2：工具结果复核（2026-12-06）
 
@@ -165,7 +318,10 @@ Bandit 的 SQL 植入版本有可复现漏洞，但同一 B608 报告在自然�
 核验数据：analyze/*/true_positive.json 和 false_positive.json；完整原始输出 current/ 和 mutations/。学习检查点：请用户对照 BA-02 的固定 scope 与 INJ-02 的外部 action，解释两者为何不同；本人理解待用户确认。
 """
     write("docs/process/lab4/records/stage2-自然版本分析.md", corrected)
-    write("analyze/待核验候选.md", "# 未完成核验的候选\n\n旧候选清单在 intake-20261206/previous-interpretations/。本轮未将 B101 直接认定为漏洞，也未将 B112 直接认定为无害；需要验证受支持调用的可达性。审计 limit 上界属于接口资源策略，需要先定义契约。其余历史 LLM 语义意见不进入当前 TP/FP 统计。\n")
+    write(
+        "analyze/待核验候选.md",
+        "# 未完成核验的候选\n\n旧候选清单在 intake-20261206/previous-interpretations/。本轮未将 B101 直接认定为漏洞，也未将 B112 直接认定为无害；需要验证受支持调用的可达性。审计 limit 上界属于接口资源策略，需要先定义契约。其余历史 LLM 语义意见不进入当前 TP/FP 统计。\n",
+    )
 
     formal = """# 阶段 3：实际 ESBMC 适配与反例回放
 
@@ -181,9 +337,11 @@ Python 路线卡在 AST 转换并由证据 runner 超时结束；子进程额外
 """
     write("docs/process/lab4/records/stage3-ESBMC评估.md", formal)
 
-    fix_rows = "\n".join(f"| {a} | {b} | {f} | {g} |" for a,b,c,d,e,f,g,h in defects)
+    fix_rows = "\n".join(f"| {a} | {b} | {f} | {g} |" for a, b, c, d, e, f, g, h in defects)
     # Compact stage record links to complete per-case explanations in the report.
-    write("docs/process/lab4/records/本轮连续执行记录.md", f"""# 2026-12-06 连续执行记录
+    write(
+        "docs/process/lab4/records/本轮连续执行记录.md",
+        f"""# 2026-12-06 连续执行记录
 
 用户本次明确要求尝试一次性执行各阶段，中间讲解并保留报告来源。本轮按该授权连续推进；原计划“每阶段等待”的默认节奏由本次指令覆盖。用户尚未表达本人理解，统一标为待体验。
 
@@ -213,9 +371,12 @@ Windows 项目隔离环境已有 pytest/Pylint/Black/coverage/Bandit；增加 py
 ## 过程性理解的记录方式
 
 讲解已在会话中持续给出，并保存为报告中各阶段的“为什么”。用户观察/原话尚未获得；参见 用户体验与复盘.md，完成后再补入最终报告。不能把智能体已经执行等同于用户已经理解。
-""")
+""",
+    )
 
-    write("docs/process/lab4/用户体验与复盘.md", """# 六个可回看的亲自体验点
+    write(
+        "docs/process/lab4/用户体验与复盘.md",
+        """# 六个可回看的亲自体验点
 
 自动执行已形成证据，本页是供用户回来亲自看和解释的任务，不是已完成心得。每项完成后记录本人原话。
 
@@ -227,7 +388,8 @@ Windows 项目隔离环境已有 pytest/Pylint/Black/coverage/Bandit；增加 py
 6. **看远程 CI**：打开报告所列 Actions URL，确认 push、提交、三任务和产物，解释本机与远程验证的关系。
 
 每项填写：我原来以为……；看到的真实证据是……；现在我理解……；我还不确定……。当前六项均待用户体验/确认。
-""")
+""",
+    )
 
     structured_line = (
         f"为确认输入确实到达业务入口，另用整数文本生成器运行 {structured_result}，"
@@ -238,9 +400,15 @@ Windows 项目隔离环境已有 pytest/Pylint/Black/coverage/Bandit；增加 py
         f"此前 180 秒规模运行 {campaign_result}（exit {json.loads(read('analyze/fuzz/structured-campaign.meta.json'))['exit_code'] if (ROOT/'analyze/fuzz/structured-campaign.meta.json').exists() else 'N/A'}），"
         "其 libFuzzer 直接退出未打印业务计数，只作为规模参考。"
     )
-    mutation_rows = "\n".join(f"| {m['id']} | {m['file']} | guard 失败（exit {m['regression']['exit_code']}） |" for m in mutations)
+    mutation_rows = "\n".join(
+        f"| {m['id']} | {m['file']} | guard 失败（exit {m['regression']['exit_code']}） |"
+        for m in mutations
+    )
     ci_table = "\n".join(f"| {j['name']} | {j['conclusion']} |" for j in ci["jobs"])
-    ci_tests = "\n".join(f"- `{p}`：{v['tests']} 项，失败 {v['failures']}，错误 {v['errors']}。" for p,v in ci_counts)
+    ci_tests = "\n".join(
+        f"- `{p}`：{v['tests']} 项，失败 {v['failures']}，错误 {v['errors']}。"
+        for p, v in ci_counts
+    )
     workflow = read(".github/workflows/ci.yml")
     clean_log = read("docs/process/lab4/records/current/clean-install.log")
     clean_tables = int(re.search(r"tables=\s*(\d+)", clean_log).group(1))
@@ -408,26 +576,47 @@ Atheris3.1.0 在 WSL Python3.12 运行，目标为真实 InventoryService.reserv
 
 报告来源索引：docs/process/lab4/evidence-index.md。执行结果与个人理解分开保存，本PDF为证据版，最终提交前仍应由本人核对表达并补充真实体会。
 """
-    write("docs/reports/lab4/report.md", report)
-    dump("docs/process/lab4/records/current/result-summary.json", {
-        "baseline": baseline, "red": red, "final_local": final,
-        "target_tests": target, "statements_percent": statements, "branches_percent": branches,
-        "bandit_count": len(bandit["results"]), "bandit_rules": rule_counts,
-        "ci_url": ci["url"], "ci_head": ci["headSha"], "ci_conclusion": ci["conclusion"],
-        "ci_junit": ci_counts, "fuzz": fuzz_result,
-        "structured_fuzz": {"result": structured_result, "counts": structured_counts,
-                            "campaign_result": campaign_result},
-        "clean_install": {"tables": clean_tables, "login_ok": clean_login,
-                          "result": "CLEAN_INSTALL_OK" if clean_ok else "FAILED",
-                          "evidence": "docs/process/lab4/records/current/clean-install.log"},
-        "personal_reflection": "pending_user"})
+    # 手工润色的 report.md 为正文；自动汇总单独输出供核对。
+    write("docs/reports/lab4/report-generated.md", report)
+    dump(
+        "docs/process/lab4/records/current/result-summary.json",
+        {
+            "baseline": baseline,
+            "red": red,
+            "final_local": final,
+            "target_tests": target,
+            "statements_percent": statements,
+            "branches_percent": branches,
+            "bandit_count": len(bandit["results"]),
+            "bandit_rules": rule_counts,
+            "ci_url": ci["url"],
+            "ci_head": ci["headSha"],
+            "ci_conclusion": ci["conclusion"],
+            "ci_junit": ci_counts,
+            "fuzz": fuzz_result,
+            "structured_fuzz": {
+                "result": structured_result,
+                "counts": structured_counts,
+                "campaign_result": campaign_result,
+            },
+            "clean_install": {
+                "tables": clean_tables,
+                "login_ok": clean_login,
+                "result": "CLEAN_INSTALL_OK" if clean_ok else "FAILED",
+                "evidence": "docs/process/lab4/records/current/clean-install.log",
+            },
+            "personal_reflection": "pending_user",
+        },
+    )
     evidence = "# 实验四证据索引\n\n当前权威解释见本轮连续执行记录与 report.md；intake 内为接手时原始材料，不作为当前结论。\n\n| 文件 | SHA-256 |\n|---|---|\n"
-    for folder in [REC, ROOT/"analyze"]:
+    for folder in [REC, ROOT / "analyze"]:
         for p in sorted(folder.rglob("*")):
             if p.is_file() and "htmlcov" not in p.parts and "__pycache__" not in p.parts:
                 evidence += f"| `{p.relative_to(ROOT).as_posix()}` | `{hashlib.sha256(p.read_bytes()).hexdigest()}` |\n"
     write("docs/process/lab4/evidence-index.md", evidence)
-    write("docs/process/lab4/README.md", f"""# 实验四：结果与接手入口
+    write(
+        "docs/process/lab4/README.md",
+        f"""# 实验四：结果与接手入口
 
 更新：2026-12-06。用户要求尝试连续运行各阶段，本轮已执行并形成证据。个人理解记录仍待用户亲自体验和确认。
 
@@ -461,7 +650,8 @@ Atheris3.1.0 在 WSL Python3.12 运行，目标为真实 InventoryService.reserv
 接手前阶段2/3解释有问题，原件保存在 analyze/intake-20261206/previous-interpretations；当前同名记录已纠正。原始报告没有丢弃。大模型不是盲测，人工边界种子不是随机首次发现，模型验证不等于证明整个项目。
 
 用户还没有确认任何第一人称心得。下一会话优先带用户看六个体验点、核对最终报告，再由本人补充理解。常规复跑直接按记录执行，不能为了“记录完整”伪造用户操作或结果。
-""")
+""",
+    )
     print("Wrote corrected analysis, stage notes, evidence index and report source")
 
 

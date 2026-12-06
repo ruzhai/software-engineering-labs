@@ -1,0 +1,2 @@
+ERROR: file or directory not found: tests/test_lab4_injection_guards.py::test_node_that_does_not_exist
+

@@ -1,0 +1,13 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________________ test_inventory_query_uses_requested_date ___________________
+tests\test_lab4_injection_guards.py:14: in test_inventory_query_uses_requested_date
+    assert inventory_service.query(shop["room_type"].id, day).inv_date == day
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\hotel\m04_inventory\service.py:47: in query
+    return self.ensure_row(conn, room_type_id, unknown_date)
+                                               ^^^^^^^^^^^^
+E   NameError: name 'unknown_date' is not defined
+=========================== short test summary info ===========================
+FAILED tests/test_lab4_injection_guards.py::test_inventory_query_uses_requested_date
+1 failed in 0.94s

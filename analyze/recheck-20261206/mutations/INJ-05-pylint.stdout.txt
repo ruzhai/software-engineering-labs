@@ -1,0 +1,28 @@
+[
+    {
+        "type": "error",
+        "module": "hotel.m04_inventory.service",
+        "obj": "InventoryService.query",
+        "line": 47,
+        "column": 55,
+        "endLine": 47,
+        "endColumn": 67,
+        "path": "src\\hotel\\m04_inventory\\service.py",
+        "symbol": "undefined-variable",
+        "message": "Undefined variable 'unknown_date'",
+        "message-id": "E0602"
+    },
+    {
+        "type": "warning",
+        "module": "hotel.m04_inventory.service",
+        "obj": "InventoryService.query",
+        "line": 45,
+        "column": 39,
+        "endLine": 45,
+        "endColumn": 52,
+        "path": "src\\hotel\\m04_inventory\\service.py",
+        "symbol": "unused-argument",
+        "message": "Unused argument 'on_date'",
+        "message-id": "W0613"
+    }
+]

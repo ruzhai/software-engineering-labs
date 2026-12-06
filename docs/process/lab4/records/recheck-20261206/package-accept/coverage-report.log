@@ -1,0 +1,8 @@
+Name                                    Stmts   Miss Branch BrPart  Cover
+-------------------------------------------------------------------------
+src\hotel\m04_inventory\__init__.py         0      0      0      0   100%
+src\hotel\m04_inventory\model.py           17      0      0      0   100%
+src\hotel\m04_inventory\repository.py      32      0      0      0   100%
+src\hotel\m04_inventory\service.py        102      1     28      1    98%
+-------------------------------------------------------------------------
+TOTAL                                     151      1     28      1    99%

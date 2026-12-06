@@ -1,0 +1,11 @@
+
+ === Uncaught Python exception: ===
+AssertionError: ((2, 0, 0, 0), (2, 3, 0, 0), 3)
+Traceback (most recent call last):
+  File "/mnt/c/Users/24214/AppData/Local/Temp/lab4-fuzz-mutation-pbxru675/tools/lab4/fuzz_inventory.py", line 117, in test_one_input
+    _check_online_reservation(qty)
+  File "/mnt/c/Users/24214/AppData/Local/Temp/lab4-fuzz-mutation-pbxru675/tools/lab4/fuzz_inventory.py", line 58, in _check_online_reservation
+    assert after[1] <= after[0], (before, after, qty)
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: ((2, 0, 0, 0), (2, 3, 0, 0), 3)
+

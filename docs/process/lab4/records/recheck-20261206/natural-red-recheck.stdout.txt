@@ -1,0 +1,111 @@
+FFF..F                                                                   [100%]
+================================== FAILURES ===================================
+_ test_offline_reserved_rejects_non_integer_without_changing_inventory[True] __
+
+shop = {'area': Area(id='area_949bbd570f70', name='南京片区'), 'store': Store(id='store_ac7838762c94', area_id='area_949bbd570f70...ype(id='rt_575781dac7a2', store_id='store_ac7838762c94', name='双床房', bed_type='双床', max_guests=2, is_listed=True), ...}
+inventory_service = <hotel.m04_inventory.service.InventoryService object at 0x0000019094E5B5C0>
+reserved = True
+
+    @pytest.mark.parametrize("reserved", [True, 1.5, "1", 2**31])
+    def test_offline_reserved_rejects_non_integer_without_changing_inventory(
+        shop, inventory_service, reserved
+    ):
+        rt = shop["room_type"].id
+        before = inventory_service.query(rt, DAY)
+>       with pytest.raises(ValidationError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+tests\test_lab4_recheck.py:20: Failed
+__ test_offline_reserved_rejects_non_integer_without_changing_inventory[1.5] __
+
+shop = {'area': Area(id='area_0b3da59958c6', name='南京片区'), 'store': Store(id='store_f2ab77e76b1c', area_id='area_0b3da59958c6...ype(id='rt_a5321eac0b66', store_id='store_f2ab77e76b1c', name='双床房', bed_type='双床', max_guests=2, is_listed=True), ...}
+inventory_service = <hotel.m04_inventory.service.InventoryService object at 0x0000019094E5B2C0>
+reserved = 1.5
+
+    @pytest.mark.parametrize("reserved", [True, 1.5, "1", 2**31])
+    def test_offline_reserved_rejects_non_integer_without_changing_inventory(
+        shop, inventory_service, reserved
+    ):
+        rt = shop["room_type"].id
+        before = inventory_service.query(rt, DAY)
+>       with pytest.raises(ValidationError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValidationError
+
+tests\test_lab4_recheck.py:20: Failed
+___ test_offline_reserved_rejects_non_integer_without_changing_inventory[1] ___
+
+shop = {'area': Area(id='area_01f30c94b411', name='南京片区'), 'store': Store(id='store_29968b77e820', area_id='area_01f30c94b411...ype(id='rt_3d732b517383', store_id='store_29968b77e820', name='双床房', bed_type='双床', max_guests=2, is_listed=True), ...}
+inventory_service = <hotel.m04_inventory.service.InventoryService object at 0x00000190956C5010>
+reserved = '1'
+
+    @pytest.mark.parametrize("reserved", [True, 1.5, "1", 2**31])
+    def test_offline_reserved_rejects_non_integer_without_changing_inventory(
+        shop, inventory_service, reserved
+    ):
+        rt = shop["room_type"].id
+        before = inventory_service.query(rt, DAY)
+        with pytest.raises(ValidationError) as error:
+>           inventory_service.set_offline_reserved(
+                shop["manager"], room_type_id=rt, on_date=DAY, reserved=reserved
+            )
+
+tests\test_lab4_recheck.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <hotel.m04_inventory.service.InventoryService object at 0x00000190956C5010>
+actor = Session(user_id='user_55cd6f0c7371', name='店长', role=<Role.STORE_MANAGER: 'STORE_MANAGER'>, store_id='store_29968b77e820', area_id=None)
+room_type_id = 'rt_a3395e832d25', on_date = datetime.date(2026, 11, 20)
+reserved = '1'
+
+    def set_offline_reserved(
+        self, actor: Session, *, room_type_id: str, on_date: date, reserved: int
+    ) -> DailyInventory:
+        if actor.role is not Role.STORE_MANAGER:
+            raise PermissionDenied("只有店长能设置线下保留额度")
+>       if reserved < 0:
+           ^^^^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+src\hotel\m04_inventory\service.py:63: TypeError
+___________ test_work_order_recomputes_inventory_from_actual_start ____________
+
+shop = {'area': Area(id='area_ebe31eae407e', name='南京片区'), 'store': Store(id='store_4d14eaddd492', area_id='area_ebe31eae407e...ype(id='rt_25d70b38162e', store_id='store_4d14eaddd492', name='双床房', bed_type='双床', max_guests=2, is_listed=True), ...}
+clock = <hotel.core.clock.FakeClock object at 0x00000190956C5880>
+inventory_service = <hotel.m04_inventory.service.InventoryService object at 0x00000190956C6540>
+store_service = <hotel.m02_store.service.StoreService object at 0x00000190956C5CA0>
+room_service = <hotel.m07_room.service.RoomService object at 0x00000190956C6990>
+
+    def test_work_order_recomputes_inventory_from_actual_start(
+        shop, clock, inventory_service, store_service, room_service
+    ):
+        rt = shop["room_type"].id
+        today = clock.today()
+        room = store_service.list_rooms(rt)[0]
+        assert inventory_service.query(rt, today).online_limit == 10
+        assert inventory_service.query(rt, today + timedelta(days=3)).online_limit == 10
+    
+        work_order = room_service.submit_work_order(
+            shop["manager"],
+            room_id=room.id,
+            work_type=WorkOrderType.REPAIR,
+            reason="空调故障",
+            involved_date=today + timedelta(days=3),
+        )
+        room_service.execute_work_order(
+            shop["front"], work_order.id, repair_until=today + timedelta(days=5)
+        )
+    
+>       assert inventory_service.query(rt, today).online_limit == 9
+E       AssertionError: assert 10 == 9
+E        +  where 10 = DailyInventory(room_type_id='rt_654d1b9888f8', inv_date=datetime.date(2026, 11, 14), online_limit=10, online_sold=0, offline_reserved=0, offline_sold=0).online_limit
+E        +    where DailyInventory(room_type_id='rt_654d1b9888f8', inv_date=datetime.date(2026, 11, 14), online_limit=10, online_sold=0, offline_reserved=0, offline_sold=0) = query('rt_654d1b9888f8', datetime.date(2026, 11, 14))
+E        +      where query = <hotel.m04_inventory.service.InventoryService object at 0x00000190956C6540>.query
+
+tests\test_lab4_recheck.py:55: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_lab4_recheck.py::test_offline_reserved_rejects_non_integer_without_changing_inventory[True]
+FAILED tests/test_lab4_recheck.py::test_offline_reserved_rejects_non_integer_without_changing_inventory[1.5]
+FAILED tests/test_lab4_recheck.py::test_offline_reserved_rejects_non_integer_without_changing_inventory[1]
+FAILED tests/test_lab4_recheck.py::test_work_order_recomputes_inventory_from_actual_start

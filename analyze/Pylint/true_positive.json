@@ -5,10 +5,10 @@
     "File": "src/hotel/m04_inventory/service.py",
     "Line": 47,
     "At": "return self.ensure_row(conn, room_type_id, unknown_date)",
-    "CWE": "CWE-457",
+    "CWE": null,
     "origin": "injected:INJ-05",
     "status": "TP",
-    "reason": "E0602 对应 NameError，隔离副本中的 guard 实际失败。W0613 属同一根因伴随报告，不重复计数。",
+    "reason": "E0602 对应用户源码中的未定义名称，隔离副本 guard 实际失败。CWE-457 是未初始化变量的 C/C++ 语义，Python NameError 不宜硬套，故留空。W0613 为同一根因伴随报告，不重复计数。",
     "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
     "evidence": [
       "analyze/mutations/INJ-05-pylint.stdout.txt",

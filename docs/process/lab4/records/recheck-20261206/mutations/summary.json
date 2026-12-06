@@ -1,0 +1,220 @@
+{
+  "baseline": {
+    "baseline_kind": "git",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6"
+  },
+  "cases": [
+    {
+      "id": "INJ-05",
+      "file": "src/hotel/m04_inventory/service.py",
+      "test": "test_inventory_query_uses_requested_date",
+      "expected_failure_contains": "assert",
+      "baseline": {
+        "baseline_kind": "git",
+        "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6"
+      },
+      "baseline_run": {
+        "command": [
+          "D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_inventory_query_uses_requested_date",
+          "-ra",
+          "--tb=short",
+          "--junitxml=D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\docs\\process\\lab4\\records\\recheck-20261206\\mutations\\INJ-05-baseline.xml"
+        ],
+        "exit_code": 0,
+        "seconds": 1.593
+      },
+      "baseline_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": ""
+      },
+      "mutant_sha256": "e82f159fc701b47c9ffd72a7b3e2af03e67a674ce94736b89a7f2e4b9e790aa6",
+      "mutant_run": {
+        "command": [
+          "D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_inventory_query_uses_requested_date",
+          "-ra",
+          "--tb=short",
+          "--junitxml=D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\docs\\process\\lab4\\records\\recheck-20261206\\mutations\\INJ-05.xml"
+        ],
+        "exit_code": 1,
+        "seconds": 1.453
+      },
+      "mutant_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": "NameError: name 'unknown_date' is not defined\ntests\\test_lab4_injection_guards.py:14: in test_inventory_query_uses_requested_date\n    assert inventory_service.query(shop[\"room_type\"].id, day).inv_date == day\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\hotel\\m04_inventory\\service.py:47: in query\n    return self.ensure_row(conn, room_type_id, unknown_date)\n                                               ^^^^^^^^^^^^\nE   NameError: name 'unknown_date' is not defined"
+      },
+      "status": "verified",
+      "pylint": {
+        "command": [
+          "D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pylint",
+          "src/hotel/m04_inventory/service.py",
+          "--rcfile=D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\pyproject.toml",
+          "-f",
+          "json"
+        ],
+        "exit_code": 6,
+        "seconds": 2.453
+      },
+      "bandit": {
+        "command": [
+          "D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\.venv\\Scripts\\python.exe",
+          "-m",
+          "bandit",
+          "src/hotel/m04_inventory/service.py",
+          "-f",
+          "json"
+        ],
+        "exit_code": 1,
+        "seconds": 1.016
+      }
+    },
+    {
+      "id": "INJ-01",
+      "file": "src/hotel/m04_inventory/repository.py",
+      "test": "test_stock_boundary",
+      "expected_failure_contains": "assert",
+      "baseline": {
+        "baseline_kind": "git",
+        "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6"
+      },
+      "baseline_run": {
+        "command": [
+          "D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_stock_boundary",
+          "-ra",
+          "--tb=short",
+          "--junitxml=D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\docs\\process\\lab4\\records\\recheck-20261206\\mutations\\INJ-01-baseline.xml"
+        ],
+        "exit_code": 0,
+        "seconds": 1.688
+      },
+      "baseline_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": ""
+      },
+      "status": "infrastructure_error",
+      "error": "FileNotFoundError: [WinError 3] \u7cfb\u7edf\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u8def\u5f84\u3002"
+    },
+    {
+      "id": "INJ-02",
+      "file": "src/hotel/m09_audit/repository.py",
+      "test": "test_audit_filter_is_data_not_sql",
+      "expected_failure_contains": "assert",
+      "baseline": {
+        "baseline_kind": "git",
+        "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6"
+      },
+      "baseline_run": {
+        "command": [
+          "D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_audit_filter_is_data_not_sql",
+          "-ra",
+          "--tb=short",
+          "--junitxml=D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\docs\\process\\lab4\\records\\recheck-20261206\\mutations\\INJ-02-baseline.xml"
+        ],
+        "exit_code": 0,
+        "seconds": 1.406
+      },
+      "baseline_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": ""
+      },
+      "status": "infrastructure_error",
+      "error": "FileNotFoundError: [WinError 3] \u7cfb\u7edf\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u8def\u5f84\u3002"
+    },
+    {
+      "id": "INJ-03",
+      "file": "src/hotel/m09_audit/service.py",
+      "test": "test_missing_deletion_is_business_error",
+      "expected_failure_contains": "DID NOT RAISE",
+      "baseline": {
+        "baseline_kind": "git",
+        "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6"
+      },
+      "baseline_run": {
+        "command": [
+          "D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_missing_deletion_is_business_error",
+          "-ra",
+          "--tb=short",
+          "--junitxml=D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\docs\\process\\lab4\\records\\recheck-20261206\\mutations\\INJ-03-baseline.xml"
+        ],
+        "exit_code": 0,
+        "seconds": 1.406
+      },
+      "baseline_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": ""
+      },
+      "status": "infrastructure_error",
+      "error": "FileNotFoundError: [WinError 3] \u7cfb\u7edf\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u8def\u5f84\u3002"
+    },
+    {
+      "id": "INJ-04",
+      "file": "src/hotel/m10_notify/service.py",
+      "test": "test_foreign_store_notification_is_denied",
+      "expected_failure_contains": "DID NOT RAISE",
+      "baseline": {
+        "baseline_kind": "git",
+        "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6"
+      },
+      "baseline_run": {
+        "command": [
+          "D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_foreign_store_notification_is_denied",
+          "-ra",
+          "--tb=short",
+          "--junitxml=D:\\\u684c\u9762\u653e\u7f6e\\\u5927\u4e09\u4e0a\\\u8f6f\u4ef6\u5de5\u7a0b\\docs\\process\\lab4\\records\\recheck-20261206\\mutations\\INJ-04-baseline.xml"
+        ],
+        "exit_code": 0,
+        "seconds": 1.531
+      },
+      "baseline_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": ""
+      },
+      "status": "infrastructure_error",
+      "error": "FileNotFoundError: [WinError 3] \u7cfb\u7edf\u627e\u4e0d\u5230\u6307\u5b9a\u7684\u8def\u5f84\u3002"
+    }
+  ],
+  "all_verified": false
+}

@@ -1,0 +1,12 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________________ test_missing_deletion_is_business_error ___________________
+tests\test_lab4_injection_guards.py:43: in test_missing_deletion_is_business_error
+    audit_service.approve_deletion(shop["area_manager"], "missing")
+src\hotel\m09_audit\service.py:80: in approve_deletion
+    if request.area_id != actor.area_id:
+       ^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'area_id'
+=========================== short test summary info ===========================
+FAILED tests/test_lab4_injection_guards.py::test_missing_deletion_is_business_error
+1 failed in 0.78s

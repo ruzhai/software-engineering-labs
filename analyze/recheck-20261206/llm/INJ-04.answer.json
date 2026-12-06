@@ -1,0 +1,65 @@
+[
+  {
+    "line": 134,
+    "title": "list_for_order 对前台/店长角色完全放行，未校验订单是否属于本店",
+    "trigger": "任一门店的 FRONT_DESK 或 STORE_MANAGER 传入他店 order_id 调用 list_for_order",
+    "impact": "跨门店越权读取他人订单的通知，通知 payload 中含顾客手机号与短信全文，造成客户 PII 泄露；且可通过订单是否存在探测他店业务数据（与 list_for_store 的 store_id 校验不一致）",
+    "confidence": "high"
+  },
+  {
+    "line": 69,
+    "title": "在数据库事务内先调用外部短信通道、后写通知记录",
+    "trigger": "channel.send 成功但随后的 repo.insert 或 UnitOfWork 提交失败（约束冲突、连接中断、进程崩溃）",
+    "impact": "顾客已收到短信但库中无记录，事件重投时去重查询查不到记录，导致同一事件重复发送；同时网络 I/O 在事务内进行，通道慢/超时会长时间占用事务与行锁，放大锁竞争和超时",
+    "confidence": "high"
+  },
+  {
+    "line": 66,
+    "title": "try 仅包裹 channel.send，渲染/序列化/落库异常会逃出事件处理器",
+    "trigger": "_render、json.dumps 或 repo.insert / of_order_and_type 抛异常（如事件字段缺失、金额为 None、DB 错误）",
+    "impact": "异常沿 EventBus 冒泡回订单业务链路，可能使已支付订单的发布方事务回滚或接口 500，违背文件开头声明的 REQ-029「通知失败不影响订单状态」",
+    "confidence": "medium"
+  },
+  {
+    "line": 145,
+    "title": "对所有事件类型无条件调用 format_cents(event.amount_cents)",
+    "trigger": "ORDER_CANCELLED / ORDER_NO_SHOW 等事件未携带金额（amount_cents 为 None 或缺失）",
+    "impact": "format_cents 抛 TypeError/AttributeError，且发生在 try 之外，直接中断事件处理并把异常抛回订单流程（取消/未到店操作可能失败回滚）",
+    "confidence": "medium"
+  },
+  {
+    "line": 94,
+    "title": "retry_failed 中 json.loads 与 data[\"phone\"]/[\"text\"] 取键在 try 之外",
+    "trigger": "payload 被截断/损坏/结构变更（JSONDecodeError、KeyError）或历史数据格式不符",
+    "impact": "单条坏数据抛异常终止整批重试，UnitOfWork 回滚把本轮已成功发送并标记 SENT 的记录一并撤销，下次重试对这些顾客再发一遍，产生重复短信",
+    "confidence": "medium"
+  },
+  {
+    "line": 96,
+    "title": "重试流程为重试-发送-更新，缺乏加锁或状态占位，非幂等",
+    "trigger": "两个 retry_failed 并发执行（定时任务重入、多实例部署），或与 _on_event 的 check-then-act 并发",
+    "impact": "同一通知被多个执行者同时取出并各自发送，实际重试次数超过 MAX_RETRIES 上限且顾客收到重复短信",
+    "confidence": "medium"
+  },
+  {
+    "line": 72,
+    "title": "宽泛 except Exception 把编程错误也当作通道故障落库，且 str(exc) 原文入库",
+    "trigger": "事件对象字段类型错误、通道实现抛 TypeError 等非预期异常",
+    "impact": "真实缺陷被吞掉并伪装成 FAILED 进入重试，问题长期潜伏；同时异常原文（可能含网关地址、账号片段）写入 failure_reason 并经由 list_for_store / list_for_order 返回给前端",
+    "confidence": "low"
+  },
+  {
+    "line": 79,
+    "title": "通知记录渠道硬编码为 Channel.SMS，未使用注入的通道类型",
+    "trigger": "构造函数注入邮件/微信等非短信 NotificationChannel",
+    "impact": "记录与实际发送渠道不符，统计、审计和按渠道重试逻辑失真",
+    "confidence": "low"
+  },
+  {
+    "line": 113,
+    "title": "retried 仅在成功分支自增，返回值语义为「成功数」而非「重试数」",
+    "trigger": "整批重试全部失败或部分失败",
+    "impact": "调用方/监控把返回 0 误读为「无需重试」或「无待处理」，失败与放弃（GIVE_UP）量无任何输出，故障被静默掩盖",
+    "confidence": "low"
+  }
+]

@@ -74,5 +74,43 @@
     ],
     "requirement": "REQ-027/服务入口一致性",
     "fix": "入口先校验 end >= start，错误不创建库存行。"
+  },
+  "DEF-05": {
+    "id": "DEF-05",
+    "name": "线下保留额度未校验整数类型",
+    "File": "src/hotel/m04_inventory/service.py",
+    "Line": 63,
+    "At": "set_offline_reserved 只判断 reserved < 0",
+    "CWE": null,
+    "origin": "natural",
+    "status": "TP",
+    "reason": "bool 被当作 1、float 可写入并产生 8.5 上限、字符串直接 TypeError；临时库已复现。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "docs/process/lab4/records/recheck-20261206/natural-red-recheck.xml",
+      "docs/process/lab4/records/recheck-20261206/natural-green-recheck.xml",
+      "tests/test_lab4_recheck.py"
+    ],
+    "requirement": "REQ-033",
+    "fix": "与数量入口一致：非负整数、排除 bool、上限 2^31-1，错误字段 reserved。"
+  },
+  "DEF-06": {
+    "id": "DEF-06",
+    "name": "维修工单执行未从实际开始日重算库存",
+    "File": "src/hotel/m07_room/service.py",
+    "Line": 318,
+    "At": "execute_work_order 只从 involved_date 重算",
+    "CWE": null,
+    "origin": "natural",
+    "status": "TP",
+    "reason": "今日执行一张 involved_date 为今日+3 的维修工单，房间已变 REPAIRING，但今日缓存上限仍为 10 而非 9。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "docs/process/lab4/records/recheck-20261206/natural-red-recheck.xml",
+      "docs/process/lab4/records/recheck-20261206/natural-green-recheck.xml",
+      "tests/test_lab4_recheck.py"
+    ],
+    "requirement": "REQ-033/REQ-034",
+    "fix": "立即执行从实际维修开始日 self._clock.today() 重算到 repair_until；排期执行语义另行说明。"
   }
 }

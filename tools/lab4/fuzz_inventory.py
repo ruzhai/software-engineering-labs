@@ -1,16 +1,18 @@
 """Atheris harness: quantity text at the real SQLite inventory service seam.
 
-Expected ValidationError is normal rejection. Raw SQLite/OverflowError is a failure.
+Expected ValidationError is normal rejection. Any uncaught exception, or a
+successful reservation that violates the inventory invariant, is a failure.
 Every iteration rolls back, so generated inputs cannot contaminate later cases.
 """
 
+import os
 import sys
 from pathlib import Path
 import tempfile
 
 import atheris
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(os.environ.get("LAB4_PROJECT_ROOT", Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(ROOT / "src"))
 with atheris.instrument_imports():
     from datetime import date
@@ -33,18 +35,89 @@ INVENTORY.query(RT.id, DAY)
 CONN = DB.connect()
 
 
+def _row() -> tuple[int, int, int, int]:
+    row = CONN.execute(
+        "SELECT online_limit, online_sold, offline_reserved, offline_sold"
+        " FROM daily_inventory WHERE room_type_id = ? AND inv_date = ?",
+        (RT.id, DAY.isoformat()),
+    ).fetchone()
+    assert row is not None
+    return tuple(row)
+
+
+def _check_online_reservation(qty: int) -> None:
+    before = _row()
+    try:
+        accepted = INVENTORY.reserve_online(CONN, RT.id, DAY, qty)
+    except ValidationError:
+        assert _row() == before, "rejected input changed inventory"
+        return
+    after = _row()
+    if accepted:
+        assert after[1] == before[1] + qty, (before, after, qty)
+        assert after[1] <= after[0], (before, after, qty)
+    else:
+        assert after == before, "failed reservation changed inventory"
+
+
+def _check_sequence(values: list[int]) -> None:
+    first, release, second = values
+    before = _row()
+    accepted = INVENTORY.reserve_online(CONN, RT.id, DAY, first)
+    middle = _row()
+    if accepted:
+        assert middle[1] == before[1] + first and middle[1] <= middle[0]
+    else:
+        assert middle == before
+    INVENTORY.release_online(CONN, RT.id, DAY, release)
+    after_release = _row()
+    assert 0 <= after_release[1] <= middle[1]
+    rebooked = INVENTORY.reserve_online(CONN, RT.id, DAY, second)
+    final = _row()
+    if rebooked:
+        assert final[1] == after_release[1] + second and final[1] <= final[0]
+    else:
+        assert final == after_release
+
+
+def _save_failure(data: bytes) -> None:
+    import hashlib
+
+    target = Path(__file__).resolve().parent / "failures"
+    target.mkdir(exist_ok=True)
+    name = hashlib.sha256(data).hexdigest()[:16]
+    (target / name).write_bytes(data)
+
+
 @atheris.instrument_func
 def test_one_input(data):
     try:
-        qty = int(data.decode("ascii"))
-    except (ValueError, UnicodeDecodeError):
+        text = data.decode("ascii")
+    except UnicodeDecodeError:
         return
     CONN.execute("BEGIN IMMEDIATE")
     try:
+        if text.startswith("s:"):
+            try:
+                values = [int(part) for part in text[2:].split(",")]
+            except ValueError:
+                return
+            if len(values) == 3 and all(1 <= value <= 100 for value in values):
+                try:
+                    _check_sequence(values)
+                except AssertionError:
+                    _save_failure(data)
+                    raise
+            return
         try:
-            INVENTORY.reserve_online(CONN, RT.id, DAY, qty)
-        except ValidationError:
-            pass
+            qty = int(text)
+        except ValueError:
+            return
+        try:
+            _check_online_reservation(qty)
+        except AssertionError:
+            _save_failure(data)
+            raise
     finally:
         CONN.rollback()
 

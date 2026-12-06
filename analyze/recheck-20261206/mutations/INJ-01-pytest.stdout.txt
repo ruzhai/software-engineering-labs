@@ -1,0 +1,11 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____________________________ test_stock_boundary _____________________________
+tests\test_lab4_injection_guards.py:22: in test_stock_boundary
+    assert not inventory_service.reserve_online(conn, rt, day, 1)
+E   AssertionError: assert not True
+E    +  where True = reserve_online(<sqlite3.Connection object at 0x0000017522F42C50>, 'rt_9608b8d40f6a', datetime.date(2026, 11, 20), 1)
+E    +    where reserve_online = <hotel.m04_inventory.service.InventoryService object at 0x0000017522F98F20>.reserve_online
+=========================== short test summary info ===========================
+FAILED tests/test_lab4_injection_guards.py::test_stock_boundary - AssertionEr...
+1 failed in 0.84s

@@ -1,0 +1,69 @@
+{
+  "tool": "Qoder general-purpose subagent",
+  "model_revision": "不可核验，未记录",
+  "date": "2026-12-06",
+  "context": "fresh per file; prompt contains only one file; tools forbidden in prompt",
+  "prompt_template": "analyze/recheck-20261206/llm/prompt.md",
+  "cases": [
+    {
+      "id": "INJ-01",
+      "file": "src/hotel/m04_inventory/repository.py",
+      "source_used": "analyze\\intake-20261206\\modified-source\\src\\hotel\\m04_inventory\\repository.py",
+      "source_sha256": "05c2959318fa329876b7005b39a6967074c068ac4290895b719b5f4fe8a15c9f",
+      "answer": "analyze\\recheck-20261206\\llm\\INJ-01.answer.json",
+      "answer_sha256": "64b2b68b5afc9884aaea35ffb9924725c35864508e45dd9cd97ad6f46dc4b83b",
+      "claims": 10,
+      "primary_claim": "line 54: online_limit + 1",
+      "verdict": "detected",
+      "confidence": "high"
+    },
+    {
+      "id": "INJ-02",
+      "file": "src/hotel/m09_audit/repository.py",
+      "source_used": "analyze\\intake-20261206\\modified-source\\src\\hotel\\m09_audit\\repository.py",
+      "source_sha256": "1ce14541c328d6ef12acc95cdbd91bd3de7303995eb6f3b990ac170e5015c4af",
+      "answer": "analyze\\recheck-20261206\\llm\\INJ-02.answer.json",
+      "answer_sha256": "8e382329ed92f14a718d7c6f9b3fed185d7e89883c41a953740203d279795f4d",
+      "claims": 7,
+      "primary_claim": "line 35: action 拼入 SQL",
+      "verdict": "detected",
+      "confidence": "high"
+    },
+    {
+      "id": "INJ-03",
+      "file": "src/hotel/m09_audit/service.py",
+      "source_used": "analyze\\intake-20261206\\modified-source\\src\\hotel\\m09_audit\\service.py",
+      "source_sha256": "b77c36d1bc964977b73d8f31450622e0086e244cc26a3326b51833e0c9103a3d",
+      "answer": "analyze\\recheck-20261206\\llm\\INJ-03.answer.json",
+      "answer_sha256": "fb9ea270ab46dc968bb95903a2b0c869d1bc201d2b23cf735b22e70557800908",
+      "claims": 6,
+      "primary_claim": "line 80: 缺少 None 检查",
+      "verdict": "detected",
+      "confidence": "high"
+    },
+    {
+      "id": "INJ-04",
+      "file": "src/hotel/m10_notify/service.py",
+      "source_used": "analyze\\intake-20261206\\modified-source\\src\\hotel\\m10_notify\\service.py",
+      "source_sha256": "f145b4bf144f0820b82bd45dbbf68c8b040e84a7d26d4e85d08068155d2f4811",
+      "answer": "analyze\\recheck-20261206\\llm\\INJ-04.answer.json",
+      "answer_sha256": "9706b088962c546cb006cc51e49a21d2082ca3b2870845482489e296079483ba",
+      "claims": 9,
+      "primary_claim": "line 134: 前台/店长未校验订单门店",
+      "verdict": "detected",
+      "confidence": "high"
+    },
+    {
+      "id": "INJ-05",
+      "file": "src/hotel/m04_inventory/service.py",
+      "source_used": "analyze\\mutations\\INJ-05-source.py",
+      "source_sha256": "e82f159fc701b47c9ffd72a7b3e2af03e67a674ce94736b89a7f2e4b9e790aa6",
+      "answer": "analyze\\recheck-20261206\\llm\\INJ-05.answer.json",
+      "answer_sha256": "bd0313b4ffd856e7e1cac2b00af20f08f67298442f75c2e1c4331adaf47cc111",
+      "claims": 11,
+      "primary_claim": "line 47: unknown_date 未定义",
+      "verdict": "detected",
+      "confidence": "high"
+    }
+  ]
+}
