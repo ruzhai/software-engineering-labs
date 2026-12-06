@@ -314,7 +314,7 @@ if end < start:
 
 业务测试放在 Linux，Tk 界面测试放在 Windows，并继续采用每个场景独立进程的方式。另设一个 Linux 任务进行 60 秒 Atheris 冒烟测试。每个任务上传日志或 JUnit 等结果，方便查看失败原因。
 
-提交 `d87d694` 对应的[运行 47641127323](https://github.com/ruzhai/software-engineering-labs/actions/runs/47641127323)三个任务均成功：
+提交 `cfe9510` 对应的[运行 47643508906](https://github.com/ruzhai/software-engineering-labs/actions/runs/47643508906)三个任务均成功：
 
 | 任务 | 结果 |
 |---|---|
@@ -322,7 +322,7 @@ if end < start:
 | Windows Tk 界面测试 | 18 项通过 |
 | Atheris 冒烟测试 | 运行完成 |
 
-业务任务的 JUnit、覆盖率 JSON/XML 和本轮 Atheris 日志保存在 `records/recheck-20261206/ci-47641127323/`；上一轮运行 `47623566690` 的记录保留在 `ci-47623566690/`。更早的成功运行留作历史记录：页面提示部分 Actions 使用的 Node 版本即将弃用后，相关依赖已更新。下图为首轮运行的总览和业务步骤。
+业务任务的 JUnit、覆盖率 JSON/XML 和本轮 Atheris 日志保存在 `records/recheck-20261206/ci-47643508906/`；上一轮运行 `47641127323` 的记录保留在 `ci-47641127323/`，首轮 `47623566690` 在 `ci-47623566690/`。更早的成功运行留作历史记录：页面提示部分 Actions 使用的 Node 版本即将弃用后，相关依赖已更新。下图为首轮运行的总览和业务步骤。
 
 ![Actions 运行总览](../../process/lab4/records/current/screenshots/ci-summary.png)
 

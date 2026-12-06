@@ -328,6 +328,13 @@
 | `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-business/junit-business.xml` | `d227df9a5b5357617d3046ad17c5610be5d8d79240aef4afea0fd49da4b74f91` |
 | `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-ui/junit-ui.xml` | `560c4e938db16ca2f442ac12bd6a2c84f4eda51ab7db3462be60d8638c367f63` |
 | `docs/process/lab4/records/recheck-20261206/ci-47641127323/run.json` | `31dd8684a9a6fc0a2474e42ec1ef349d78527ab805f024791bcc0ec085b0d2ed` |
+| `docs/process/lab4/records/recheck-20261206/ci-47643508906/fuzz-smoke/fuzz.stderr.txt` | `15a5a29ac908d24f576a55adbe3e3b15a3d037877d3f8def7b8f262ab3896c82` |
+| `docs/process/lab4/records/recheck-20261206/ci-47643508906/fuzz-smoke/fuzz.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/ci-47643508906/junit-business/coverage.json` | `52acf3fc5a58308a717d9bedc25276ce02523fcf2801e29e9549cabfcab483d0` |
+| `docs/process/lab4/records/recheck-20261206/ci-47643508906/junit-business/coverage.xml` | `1f72a6b6ad6eb7f2cd2e49132e81edffdd02ddde1e03b37d6b50f59575018f6b` |
+| `docs/process/lab4/records/recheck-20261206/ci-47643508906/junit-business/junit-business.xml` | `2b12d5b06fbf7c6de48b594d8b7f8437a43d5d82dd258996faa72ed61ff5105c` |
+| `docs/process/lab4/records/recheck-20261206/ci-47643508906/junit-ui/junit-ui.xml` | `2f4fcbd01c6e9fd413951694830910cef220328a379b03a5fc05fc28a9710cdd` |
+| `docs/process/lab4/records/recheck-20261206/ci-47643508906/run.json` | `3f05c426eaff196176d2f0b4ba2f22f7a60f04660d85ea4848694468d07965e4` |
 | `docs/process/lab4/records/recheck-20261206/coverage-full.meta.json` | `12d7b85ed8e291aa55506e3ab0ee29bf84053aecd53926bf870b3039f036220f` |
 | `docs/process/lab4/records/recheck-20261206/coverage-full.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `docs/process/lab4/records/recheck-20261206/coverage-full.stdout.txt` | `3a9ccc7259a80083dd3a58f28dc5b5aeb463a933ce5c06c57ef709c4bc7f7ae0` |
@@ -481,4 +488,4 @@
 | `tools/lab4/run_mutations.py` | `f8a536bee9679d1da7edd948a98935bb4ab008593f1d7dba15701bc8cf591d65` |
 | `tools/lab4/test_process_tree_timeout.py` | `d67fa4cd9975d15366edfc4175944505dd13ac32e8553232b32bdb559e5c7cdf` |
 | `tools/lab4/write_results.py` | `7ceb3ccdb17539dfaf67a0cd820f4e7e660a207da4ca8b34a64d0900141c4fce` |
-| `docs/process/lab4/交付清单.md` | `f02eda03d4dcb3d12ab3bf187651d739e5d1798abb0c47c814d941c45376afe2` |
+| `docs/process/lab4/交付清单.md` | `67830254d9286191ce5165aeb9b8ea4095fb2db15206ec119395612889c433a7` |
