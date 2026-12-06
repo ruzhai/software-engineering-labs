@@ -63,12 +63,12 @@
 | `analyze/Bandit/current/natural.meta.json` | `8e1a7f87e53a0f960a22c69d8b8fa5142e482fe1b9c0789d8e67bef07043bac4` |
 | `analyze/Bandit/current/natural.stderr.txt` | `e12427b29236c5877c1ce4af0591147ee8c5cb45de59de1b7186477628299e24` |
 | `analyze/Bandit/current/natural.stdout.txt` | `44f6e743e169a1b753956efb7cbfcdf29f2dd48698f789d271dc18df2d45cba1` |
-| `analyze/Bandit/false_positive.json` | `a6948c2769b445bfe64ea2c9fb4b5ffa0d2c3c80ba7b4e0ed77ef22e02d69999` |
+| `analyze/Bandit/false_positive.json` | `a8eabc4390a7245f0f5eabad661ae1f6f150d2b2630f3df8da8f7aed2c626d95` |
 | `analyze/Bandit/pending.json` | `a610dbd3d8a6439ba66c7f8472f0204152187838c732434b4b5c093ca6e4436d` |
 | `analyze/Bandit/raw/bandit-version.txt` | `d6c004b5f349332545ba2159947ae803b36e7cc8f901f675ea58c756dd192592` |
 | `analyze/Bandit/raw/bandit.json` | `a3b671a9b08793d8aa07706adc358be256d70fb87d6392b349fefb61f4d6ea8f` |
 | `analyze/Bandit/raw/bandit.stderr` | `959b285cb740c19722fd63e0bb20e9a60f77fd90e2740d4ed87a923444df3823` |
-| `analyze/Bandit/true_positive.json` | `3e791c9140ef204ea21698685a7f133256eeb77c1e40e7d7bd4b2481dcbfd65d` |
+| `analyze/Bandit/true_positive.json` | `14a27d0ecc5eb0dd703e01637c1968921c10105a23255548c00e5ddf0dfde36e` |
 | `analyze/baseline-src.md` | `db6f2b8e13de7e4432483266d01d91512a50c7c33523864658498d58dfc0b7f9` |
 | `analyze/baseline-src.tar.gz` | `c0df9046b142cc5092da3b0bc0a15ab29414458e32811bd45636ab677f947aee` |
 | `analyze/ESBMC/c-good-supported.meta.json` | `041bfb76db071974900a87ab94d12fefef0577a15a4589528728acb240f1b31c` |
@@ -147,10 +147,10 @@
 | `analyze/intake-20261206/src__hotel__m09_audit__service.py.patch` | `f05cf113efe1c3added471e631aa575122d85721075904a147b2bd7d6365432e` |
 | `analyze/intake-20261206/src__hotel__m10_notify__service.py.patch` | `694763a3c321be101c35e9dbedb5be2b69c49f7438d3a323f1cdfb35daeac3cd` |
 | `analyze/LLM/current-audit.md` | `b05508fbd43d7f394f3908dd612e3f58eee1e423cbad8445d086bfbff70f89f0` |
-| `analyze/LLM/false_positive.json` | `5f9fe2643c5f5f1d37bfb9944301f9c7bfacc68c3bce2fda2cea01708b846b89` |
+| `analyze/LLM/false_positive.json` | `e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f` |
 | `analyze/LLM/prompt.md` | `79bcbcf4aa837f373210e3facc2ebf75fa803341b1c47338786b7395760d618d` |
 | `analyze/LLM/raw-response.md` | `92f9499ece552e359431f559493753803416f202b08efa8b02e0fbee1aaac0f2` |
-| `analyze/LLM/true_positive.json` | `bdaf6906fcb8ffc5cb45a88fb97e1d9ccc193a8a3fa03c8539694161ed9825dc` |
+| `analyze/LLM/true_positive.json` | `d558089a67738091681658efe479e8c843f482ff1e04e24c09348aebc160090f` |
 | `analyze/mutations/INJ-01-bandit.stderr.txt` | `e12427b29236c5877c1ce4af0591147ee8c5cb45de59de1b7186477628299e24` |
 | `analyze/mutations/INJ-01-bandit.stdout.txt` | `a694352cbfed11cc86af7562d04a5706f6e69848239041d6ef05970e49666cf3` |
 | `analyze/mutations/INJ-01-pylint.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
@@ -205,8 +205,8 @@
 | `analyze/Pylint/raw/pylint-version.txt` | `f5a3777880d3c247baee1f92b89eea791beb714dea2c59af00f57f12fc761640` |
 | `analyze/Pylint/raw/pylint.json` | `a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f` |
 | `analyze/Pylint/raw/pylint.stderr` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
-| `analyze/Pylint/true_positive.json` | `c0fe483bb89a9c3b3fe26fb2f8c3de07295371ab5594d73d6c836c3b19b92de7` |
-| `analyze/待核验候选.md` | `c4f047ca986ef5b02b49fd498656abab06cdb094cba2e9820c9311d857e7ed95` |
+| `analyze/Pylint/true_positive.json` | `48180a247060acbf17ae965edced78863303071b662da65cc49dc9077f5601a7` |
+| `analyze/待核验候选.md` | `7bbecd9ec725e7a2027eabecf025850dc0436d3a00d7316bd70bd303791dde7a` |
 
 ## 本轮补强（recheck-20261206）
 
@@ -280,8 +280,8 @@
 | `analyze/recheck-20261206/mutations/INJ-05.xml` | `320796b1d10d32b20da95226b5824176d29ea568087e5227f8832c2cb3ac50c7` |
 | `analyze/recheck-20261206/mutations/summary.json` | `93d530a6437684fbebfa855f6e940da4c51ad90669cd1355fbed6996976bff3e` |
 | `analyze/recheck-20261206/pylint-natural.json` | `a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f` |
-| `analyze/recheck-20261206/unified-matrix.json` | `d173caf9fcd70ed567889abeabad505903400a0e17d38e65a37ecb059c1dca3a` |
-| `analyze/recheck-20261206/unified-matrix.md` | `f2941b0d9ba214de0e699a93da16666ebf66d21c0d7011d2b203e77d373d98c4` |
+| `analyze/recheck-20261206/unified-matrix.json` | `ff2416f414ab0b5bfcbc5ae89f98f66d9a87c8c104e102f6ec524fc40c02c9f3` |
+| `analyze/recheck-20261206/unified-matrix.md` | `25d4b9248ca0288ca63b9b0ab4e4bf3d7392109607ed7350e0972ae70483df29` |
 | `docs/process/lab4/records/recheck-20261206/.coverage` | `afe5e01cee8011ab1e4d6c2974724502d29d7dfa7eb83f998a618cbfa0aad8fc` |
 | `docs/process/lab4/records/recheck-20261206/adjacent-regression.meta.json` | `6ce8c83d9f7f40fcaa815c5602ddbc4a37aa62fde09486f72a72a092b3530c94` |
 | `docs/process/lab4/records/recheck-20261206/adjacent-regression.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
@@ -383,4 +383,18 @@
 | `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/coverage.json` | `110df13554b53c0290192dc003baef95e1fcc1b7cd39c66803c12e02f171b105` |
 | `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/summary.json` | `83dd7dc76e2af4c9e3368daa3d16b5fa82922f9bae5300ac10175af5a3ba14f1` |
 | `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation/summary.json` | `864f1d8b57dc569fe24a4ecf1847d6847509e467f6bd1bbf947de56d3ab77351` |
-| `docs/process/lab4/交付清单.md` | `5532d5cc2826d8ef69a212ae4546b568c461f40832f71c543657e7d115295bd1` |
+| `docs/process/lab4/交付清单.md` | `c6091a94773af7dd494e8c36f790b7e8d27b500e4229f7bfc9c8d2a8e00aebc9` |
+
+## 最终 CI 追加（2026-12-06）
+
+提交 `d87d694` 的 [run 47641127323](https://github.com/ruzhai/software-engineering-labs/actions/runs/47641127323) 三任务成功（业务 204、Tk 18、Atheris 冒烟）；上一轮 `ci-47623566690/` 保留不动。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/run.json` | `31dd8684a9a6fc0a2474e42ec1ef349d78527ab805f024791bcc0ec085b0d2ed` |
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/fuzz-smoke/fuzz.stderr.txt` | `ca9ede9ef24408f8669ac25b0c42f57f21a3b143c61b311cc0b71aeb9314ed2b` |
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/fuzz-smoke/fuzz.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-business/coverage.json` | `cd85d14d0fcdcbedb5bb9ff0b36dfcf169952fce8e1cc246b5d9126acf407515` |
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-business/coverage.xml` | `7ace7e247cf0bf7c39c530f35f4272a2792c73ead9ede08e3071ab9812d1d02a` |
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-business/junit-business.xml` | `d227df9a5b5357617d3046ad17c5610be5d8d79240aef4afea0fd49da4b74f91` |
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-ui/junit-ui.xml` | `560c4e938db16ca2f442ac12bd6a2c84f4eda51ab7db3462be60d8638c367f63` |
