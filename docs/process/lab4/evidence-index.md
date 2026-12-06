@@ -155,7 +155,7 @@
 | `analyze/LLM/pending.json` | `812843eb93a2a5d0f4e7eff13f25f7f790269cff94f0d51f81c8d316f9e64c08` |
 | `analyze/LLM/prompt.md` | `79bcbcf4aa837f373210e3facc2ebf75fa803341b1c47338786b7395760d618d` |
 | `analyze/LLM/raw-response.md` | `92f9499ece552e359431f559493753803416f202b08efa8b02e0fbee1aaac0f2` |
-| `analyze/LLM/true_positive.json` | `bdb2868faed608b9db28ab86057c4d3157f5e940607da70a5241d14a2eb7c850` |
+| `analyze/LLM/true_positive.json` | `d9cb1db9d8ca852d7b9c499d05cec855fe74ffd019dd616e390c328110e53b81` |
 | `analyze/mutations/INJ-01-bandit.stderr.txt` | `e12427b29236c5877c1ce4af0591147ee8c5cb45de59de1b7186477628299e24` |
 | `analyze/mutations/INJ-01-bandit.stdout.txt` | `a694352cbfed11cc86af7562d04a5706f6e69848239041d6ef05970e49666cf3` |
 | `analyze/mutations/INJ-01-pylint.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
@@ -212,7 +212,7 @@
 | `analyze/Pylint/raw/pylint.stderr` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `analyze/Pylint/true_positive.json` | `14e64e43c4f981814e003a111670142ebd8f9db158dbe9c835b2e309e598e755` |
 | `analyze/recheck-20261206/bandit-natural.json` | `b49f99ecee6b0b02908c2578af2a6f509dff6e4b4341d02238c8f70c4b549085` |
-| `analyze/recheck-20261206/build_matrix.py` | `d66be3c13a0318b54ef51df223a165f594cdf7c580300cc7963c82b32837e261` |
+| `analyze/recheck-20261206/build_matrix.py` | `f67b7e6350bb67c3bf9c9f7cea3c39237e10935ad8427b96c18ee44fc00f9d9d` |
 | `analyze/recheck-20261206/fuzz-mutation/baseline.stderr.txt` | `9227c072dcfed32a08220fc4e509991985aaf7daa26196cb2444efa15e9db574` |
 | `analyze/recheck-20261206/fuzz-mutation/baseline.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `analyze/recheck-20261206/fuzz-mutation/mutant-artifacts/4e07408562bedb8b` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
@@ -250,6 +250,7 @@
 | `analyze/recheck-20261206/llm/INJ-04.answer.json` | `9706b088962c546cb006cc51e49a21d2082ca3b2870845482489e296079483ba` |
 | `analyze/recheck-20261206/llm/INJ-05.answer.json` | `bd0313b4ffd856e7e1cac2b00af20f08f67298442f75c2e1c4331adaf47cc111` |
 | `analyze/recheck-20261206/llm/manifest.json` | `fd72a6d3e360eb30b58fe834c70988870b816c411ddb7b229a0786683866d58e` |
+| `analyze/recheck-20261206/llm/mutant_true_positive.json` | `f78a026977d36bc6e8b902f11125be5fbb7f667fe080b88c80ecbf40b0085f66` |
 | `analyze/recheck-20261206/llm/prompt.md` | `6a96598c87dcaf005a9440fab68d63e0ebd23aaccd20f70ac4a027dbba0996e9` |
 | `analyze/recheck-20261206/mutations/INJ-01-bandit.stderr.txt` | `e12427b29236c5877c1ce4af0591147ee8c5cb45de59de1b7186477628299e24` |
 | `analyze/recheck-20261206/mutations/INJ-01-bandit.stdout.txt` | `68e4f53056971d44fe243d952c6af186d6a155b81abf8d22d7fac6acf4d4cf6f` |
@@ -307,8 +308,8 @@
 | `analyze/recheck-20261206/timeout-tree-test/pytest.meta.json` | `b3edc90feeed1573b52e9c1904454b21ab3e80d48c62e181a23ceebb2eea52bc` |
 | `analyze/recheck-20261206/timeout-tree-test/pytest.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `analyze/recheck-20261206/timeout-tree-test/pytest.stdout.txt` | `914192d0b998765b000418f37d07a01536c2ae674628eb5a10b106f2b50ebb92` |
-| `analyze/recheck-20261206/unified-matrix.json` | `b80e6f2653a4d784310c4fb606cad487773f0a03b6ef331be7d8f6a2d2ddfa2b` |
-| `analyze/recheck-20261206/unified-matrix.md` | `e90d37b9fcb6b8de8455b8f8168aa264f752ce3a33a0cd92850b4be2441907e6` |
+| `analyze/recheck-20261206/unified-matrix.json` | `87c03d4f86436ac7c1dae1ddf609977ce3a17df30b7d0b7cb289c46f9a452f82` |
+| `analyze/recheck-20261206/unified-matrix.md` | `9d5f5e6ed8eb9d54313e0dee7050f14b09449474d3121253bc8a60f8abf5cf67` |
 | `analyze/待核验候选.md` | `9a4b170ca8068867fa6dbd0e946ff05f6a1b5e72679be7f82bd082650868eeb1` |
 | `docs/process/lab4/records/recheck-20261206/.coverage` | `afe5e01cee8011ab1e4d6c2974724502d29d7dfa7eb83f998a618cbfa0aad8fc` |
 | `docs/process/lab4/records/recheck-20261206/adjacent-regression.meta.json` | `6ce8c83d9f7f40fcaa815c5602ddbc4a37aa62fde09486f72a72a092b3530c94` |
@@ -487,5 +488,5 @@
 | `tools/lab4/run_evidence.py` | `d982d1d8cd67ac9939fb51774bceda8726986bd30bd84a2aecddb79a70023226` |
 | `tools/lab4/run_mutations.py` | `f8a536bee9679d1da7edd948a98935bb4ab008593f1d7dba15701bc8cf591d65` |
 | `tools/lab4/test_process_tree_timeout.py` | `d67fa4cd9975d15366edfc4175944505dd13ac32e8553232b32bdb559e5c7cdf` |
-| `tools/lab4/write_results.py` | `7ceb3ccdb17539dfaf67a0cd820f4e7e660a207da4ca8b34a64d0900141c4fce` |
-| `docs/process/lab4/交付清单.md` | `67830254d9286191ce5165aeb9b8ea4095fb2db15206ec119395612889c433a7` |
+| `tools/lab4/write_results.py` | `cd528d2a34ec3d4465c31a69ef0ef1095924ea6c1d52f68c161a445ec4953442` |
+| `docs/process/lab4/交付清单.md` | `f8b3294fe166b2dd773c2ec4c6b2d1c2b718ec0c3fb57c5f9f92bb6d89029309` |

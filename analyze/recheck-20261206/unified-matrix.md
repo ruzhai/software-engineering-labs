@@ -14,7 +14,8 @@
 | N-LLM-02 | LLM | natural | M7 远期维修重算 | detected | 第 60 天原为 10 应为 9；修复后通过 |
 | N-LLM-03 | LLM | natural | M7 提前退房 | detected | 21/22 日占用未归还；修复后释放且保留首晚 |
 | N-LLM-04 | LLM | natural | M4 倒置日期区间 | detected | 入口现已拒绝；属健壮性修复 |
-| N-LLM-05 | LLM | natural | m05_order 订单号碰撞 | pending | orders.order_no 有 UNIQUE 约束，只能否定“重复落库”这一拆分主张；碰撞后事务失败与缺少重试是另一问题，本次未测频率或复现后果 |
+| N-LLM-05 | LLM | natural | M4 线下保留额度类型 | detected | 临时库复现 bool 当 1、float 写入 8.5 上限、字符串 TypeError；修复后 10 项检查通过 |
+| N-LLM-06 | LLM | natural | m05_order 订单号碰撞 | pending | orders.order_no 有 UNIQUE 约束，只能否定“重复落库”这一拆分主张；碰撞后事务失败与缺少重试是另一问题，本次未测频率或复现后果 |
 | N-ES-00 | ESBMC | natural | 四类自然功能缺陷 | not_applicable | 不适用；形式化仅作补充实验 |
 | INJ-01-PY | Pylint | mutant:INJ-01 | M4 条件更新上限 +1 (51-57) | not_detected | 无相关告警 |
 | INJ-01-BA | Bandit | mutant:INJ-01 | M4 条件更新上限 +1 (51-57) | not_detected | 无相关告警 |

@@ -50,7 +50,14 @@ add(id="N-LLM-04", tool="LLM", version="Qoder 子代理/旧会话分析", mode="
     claim="end<start 静默返回空", precondition="调用方传反日期",
     verification="入口现已拒绝；属健壮性修复", verdict="detected",
     evidence=["docs/process/lab4/records/current/natural-red.xml", "docs/process/lab4/records/current/natural-green.xml"])
-add(id="N-LLM-05", tool="LLM", version="旧会话候选", mode="natural", object="m05_order 订单号碰撞",
+add(id="N-LLM-05", tool="LLM", version="Qoder 子代理/旧会话分析", mode="natural", object="M4 线下保留额度类型",
+    claim="set_offline_reserved 只检查 reserved<0，接受 bool/float/字符串", precondition="调用方传入非整数值",
+    verification="临时库复现 bool 当 1、float 写入 8.5 上限、字符串 TypeError；修复后 10 项检查通过",
+    verdict="detected",
+    evidence=["docs/process/lab4/records/recheck-20261206/natural-red-recheck.stdout.txt",
+              "docs/process/lab4/records/recheck-20261206/natural-green-recheck.stdout.txt",
+              "tests/test_lab4_recheck.py"])
+add(id="N-LLM-06", tool="LLM", version="旧会话候选", mode="natural", object="m05_order 订单号碰撞",
     claim="随机订单号可能重复落库", precondition="两次生成相同 order_no",
     verification="orders.order_no 有 UNIQUE 约束，只能否定“重复落库”这一拆分主张；碰撞后事务失败与缺少重试是另一问题，本次未测频率或复现后果",
     verdict="pending", evidence=["src/hotel/core/schema.py", "src/hotel/m05_order/service.py", "analyze/LLM/pending.json"])
@@ -88,7 +95,9 @@ for cid, (obj, lines, claim) in mutants.items():
     add(id=f"{cid}-LLM", tool="LLM", version="Qoder 子代理（每案独立空上下文）", mode=f"mutant:{cid}", object=obj,
         claim=claim, precondition=f"仅提供 {cid} 完整文件，不告知缺陷位置",
         verification="原始回答命中根因，confidence=high",
-        verdict="detected", evidence=[f"analyze/recheck-20261206/llm/{cid}.answer.json", "analyze/recheck-20261206/llm/manifest.json"])
+        verdict="detected", evidence=[f"analyze/recheck-20261206/llm/{cid}.answer.json",
+                                      "analyze/recheck-20261206/llm/manifest.json",
+                                      "analyze/recheck-20261206/llm/mutant_true_positive.json"])
 
 add(id="INJ-01-ES", tool="ESBMC", version="8.8 + Z3 4.13.3", mode="mutant:INJ-01", object="库存条件模型",
     claim="有界整数模型：sold+qty<=limit", precondition="0..100 数值模型，无 SQLite 事务",

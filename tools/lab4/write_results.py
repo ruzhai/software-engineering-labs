@@ -278,8 +278,10 @@ def main():
         llm_tp[ident]["requirement"] = req
         llm_tp[ident]["fix"] = fix
     llm_tp["DEF-05"]["evidence"] = [
-        "docs/process/lab4/records/recheck-20261206/natural-red-recheck.xml",
-        "docs/process/lab4/records/recheck-20261206/natural-green-recheck.xml",
+        "docs/process/lab4/records/recheck-20261206/natural-red-recheck.stdout.txt",
+        "docs/process/lab4/records/recheck-20261206/natural-red-recheck.meta.json",
+        "docs/process/lab4/records/recheck-20261206/natural-green-recheck.stdout.txt",
+        "docs/process/lab4/records/recheck-20261206/natural-green-recheck.meta.json",
         "tests/test_lab4_recheck.py",
     ]
     llm_pending = {

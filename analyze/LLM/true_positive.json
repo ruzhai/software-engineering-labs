@@ -87,8 +87,10 @@
     "reason": "bool 被当作 1、float 可写入并产生 8.5 上限、字符串直接 TypeError；临时库已复现。",
     "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
     "evidence": [
-      "docs/process/lab4/records/recheck-20261206/natural-red-recheck.xml",
-      "docs/process/lab4/records/recheck-20261206/natural-green-recheck.xml",
+      "docs/process/lab4/records/recheck-20261206/natural-red-recheck.stdout.txt",
+      "docs/process/lab4/records/recheck-20261206/natural-red-recheck.meta.json",
+      "docs/process/lab4/records/recheck-20261206/natural-green-recheck.stdout.txt",
+      "docs/process/lab4/records/recheck-20261206/natural-green-recheck.meta.json",
       "tests/test_lab4_recheck.py"
     ],
     "requirement": "REQ-033",

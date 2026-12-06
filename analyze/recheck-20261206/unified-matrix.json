@@ -163,6 +163,22 @@
     {
       "id": "N-LLM-05",
       "tool": "LLM",
+      "version": "Qoder 子代理/旧会话分析",
+      "mode": "natural",
+      "object": "M4 线下保留额度类型",
+      "claim": "set_offline_reserved 只检查 reserved<0，接受 bool/float/字符串",
+      "precondition": "调用方传入非整数值",
+      "verification": "临时库复现 bool 当 1、float 写入 8.5 上限、字符串 TypeError；修复后 10 项检查通过",
+      "verdict": "detected",
+      "evidence": [
+        "docs/process/lab4/records/recheck-20261206/natural-red-recheck.stdout.txt",
+        "docs/process/lab4/records/recheck-20261206/natural-green-recheck.stdout.txt",
+        "tests/test_lab4_recheck.py"
+      ]
+    },
+    {
+      "id": "N-LLM-06",
+      "tool": "LLM",
       "version": "旧会话候选",
       "mode": "natural",
       "object": "m05_order 订单号碰撞",
@@ -232,7 +248,8 @@
       "verdict": "detected",
       "evidence": [
         "analyze/recheck-20261206/llm/INJ-01.answer.json",
-        "analyze/recheck-20261206/llm/manifest.json"
+        "analyze/recheck-20261206/llm/manifest.json",
+        "analyze/recheck-20261206/llm/mutant_true_positive.json"
       ]
     },
     {
@@ -277,7 +294,8 @@
       "verdict": "detected",
       "evidence": [
         "analyze/recheck-20261206/llm/INJ-02.answer.json",
-        "analyze/recheck-20261206/llm/manifest.json"
+        "analyze/recheck-20261206/llm/manifest.json",
+        "analyze/recheck-20261206/llm/mutant_true_positive.json"
       ]
     },
     {
@@ -322,7 +340,8 @@
       "verdict": "detected",
       "evidence": [
         "analyze/recheck-20261206/llm/INJ-03.answer.json",
-        "analyze/recheck-20261206/llm/manifest.json"
+        "analyze/recheck-20261206/llm/manifest.json",
+        "analyze/recheck-20261206/llm/mutant_true_positive.json"
       ]
     },
     {
@@ -367,7 +386,8 @@
       "verdict": "detected",
       "evidence": [
         "analyze/recheck-20261206/llm/INJ-04.answer.json",
-        "analyze/recheck-20261206/llm/manifest.json"
+        "analyze/recheck-20261206/llm/manifest.json",
+        "analyze/recheck-20261206/llm/mutant_true_positive.json"
       ]
     },
     {
@@ -413,7 +433,8 @@
       "verdict": "detected",
       "evidence": [
         "analyze/recheck-20261206/llm/INJ-05.answer.json",
-        "analyze/recheck-20261206/llm/manifest.json"
+        "analyze/recheck-20261206/llm/manifest.json",
+        "analyze/recheck-20261206/llm/mutant_true_positive.json"
       ]
     },
     {
