@@ -343,4 +343,4 @@
 | `docs/process/lab4/records/recheck-20261206/package-accept/mutations.log` | `b55d28537a17d5b9a8546a9680ec445b34a8bdd9a3a0195888cbc826ab63a29d` |
 | `docs/process/lab4/records/recheck-20261206/package-accept/pytest.log` | `0648e1a73b470f0033844decd1696509a51737f068b5d6bf106f99bf4a8e26e8` |
 | `docs/process/lab4/records/recheck-20261206/package-accept/replay.log` | `fdf486f0885be48d675a9ab774cd1da8398d59f129e09d2775fda48b8137adf8` |
-| `docs/process/lab4/records/recheck-20261206/result-summary.json` | `76f9d0993759824e8041afc0f8e6737409e71ae007012d481f85e1c4d8a66658` |
+| `docs/process/lab4/records/recheck-20261206/result-summary.json` | `a228650058e0df09e32e124241d45a8002d31f58e9bc1a738508b311a62ac656` |

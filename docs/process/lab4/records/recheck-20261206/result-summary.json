@@ -26,10 +26,7 @@
     "baseline_kind": "archive"
   },
   "submission_package": {
-    "name": "实验4_241220031_曹继贤.zip",
-    "entries": 486,
-    "bytes": 1521121,
-    "sha256": "fa3000c8ae539f3158f4731b8f0a5227eecdd6f90a6674ece261787f33812d43",
+    "name": "_submission/实验4_241220031_曹继贤.zip",
     "report_pages": 11
   }
 }

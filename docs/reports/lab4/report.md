@@ -450,7 +450,7 @@ jobs:
 
 从 Git 导出源码，在全新虚拟环境中安装，再从独立目录导入程序。导入路径位于新环境的 `site-packages`，数据库建立了 27 张表，注册和登录检查通过。
 
-提交包按要求包含 `project/`、`analyze/`、`test/` 和报告。复核前的包有两个路径问题：工具放在 `test/tools/lab4/` 时，`ROOT = parents[2]` 指向 `test/`；CI 却从 `project/` 调用 `tools/lab4/`，而包内没有该目录。现在 `project/` 保留 CI 所需的工具和模糊语料，所有证据工具支持显式 `--project-root`、`--evidence-root`、`--baseline-archive`，默认查找也能从提交包结构定位项目。最终包共 486 个文件、约 1.52 MB，不包含 `.git`、虚拟环境、数据库和缓存。
+提交包按要求包含 `project/`、`analyze/`、`test/` 和报告。复核前的包有两个路径问题：工具放在 `test/tools/lab4/` 时，`ROOT = parents[2]` 指向 `test/`；CI 却从 `project/` 调用 `tools/lab4/`，而包内没有该目录。现在 `project/` 保留 CI 所需的工具和模糊语料，所有证据工具支持显式 `--project-root`、`--evidence-root`、`--baseline-archive`，默认查找也能从提交包结构定位项目。最终包约 1.52 MB，不包含 `.git`、虚拟环境、数据库和缓存。
 
 无 Git 时，基准源码从 `analyze/baseline-src.tar.gz` 还原，不再依赖 `.git`。本次把压缩包解压到独立临时目录，重新创建虚拟环境并安装。验收使用代码相同的 471 文件构建，之后仅追加本轮 CI 与验收日志、更新报告，依次运行：
 
