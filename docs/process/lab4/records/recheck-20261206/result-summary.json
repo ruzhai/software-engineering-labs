@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-06",
+  "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+  "head_commit": "cca118b37f1f2639d519f47c35c42e40487c7182",
+  "local_business_tests": {
+    "tests": 204,
+    "failures": 0,
+    "seconds": 133.156
+  },
+  "ci": {
+    "run": "https://github.com/ruzhai/software-engineering-labs/actions/runs/47623566690",
+    "conclusion": "success",
+    "business_tests": 204,
+    "ui_tests": 18,
+    "fuzz_smoke": "completed"
+  },
+  "coverage": {
+    "statements": "150/151 = 99.34%",
+    "branches": "27/28 = 96.43%"
+  },
+  "package_acceptance": {
+    "tests": 204,
+    "coverage": "99.34%/96.43%",
+    "replay_exit": 77,
+    "mutations_all_verified": true,
+    "baseline_kind": "archive"
+  },
+  "submission_package": {
+    "name": "实验4_241220031_曹继贤.zip",
+    "entries": 486,
+    "bytes": 1521121,
+    "sha256": "fa3000c8ae539f3158f4731b8f0a5227eecdd6f90a6674ece261787f33812d43",
+    "report_pages": 11
+  }
+}

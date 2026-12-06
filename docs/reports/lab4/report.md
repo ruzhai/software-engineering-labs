@@ -306,7 +306,7 @@ if end < start:
 | 线下保留额度 | 小数/布尔入库，字符串崩溃 | 仅非负整数接受，失败不改库 |
 | 工单立即执行 | 今日库存不随维修变化 | 从实际开始日重算到修复日 |
 
-修复前后日志分别保存在 `natural-red` 和 `natural-green` 记录中，本轮新增结果在 `records/recheck-20261206/`。修复完成后执行完整回归、格式检查和静态检查，Pylint 得分 10.00/10；具体测试项数以最终 CI 为准。
+修复前后日志分别保存在 `natural-red` 和 `natural-green` 记录中，本轮新增结果在 `records/recheck-20261206/`。修复完成后执行完整回归、格式检查和静态检查，本地业务测试 204 项通过，Pylint 得分 10.00/10；最终 CI 的业务测试同样为 204 项。
 
 # 持续集成
 
@@ -314,15 +314,15 @@ if end < start:
 
 业务测试放在 Linux，Tk 界面测试放在 Windows，并继续采用每个场景独立进程的方式。另设一个 Linux 任务进行 60 秒 Atheris 冒烟测试。每个任务上传日志或 JUnit 等结果，方便查看失败原因。
 
-提交 `6663a38` 对应的[第二轮运行](https://github.com/ruzhai/software-engineering-labs/actions/runs/47594144245)结果如下：
+提交 `cca118b` 对应的[运行 47623566690](https://github.com/ruzhai/software-engineering-labs/actions/runs/47623566690)三个任务均成功：
 
 | 任务 | 结果 |
 |---|---|
-| Linux 业务测试 | 194 项通过 |
+| Linux 业务测试 | 204 项通过 |
 | Windows Tk 界面测试 | 18 项通过 |
 | Atheris 冒烟测试 | 运行完成 |
 
-首轮运行成功后，页面提示部分 Actions 使用的 Node 版本即将弃用，随后更新相关依赖并再次运行。两轮结果均成功。下图展示首轮的总览和步骤，第二轮完整结果保存在 `ci-latest.json`、日志和产物目录中。
+业务任务的 JUnit、覆盖率 JSON/XML 和本轮 Atheris 日志保存在 `records/recheck-20261206/ci-47623566690/`。更早的成功运行留作历史记录：页面提示部分 Actions 使用的 Node 版本即将弃用后，相关依赖已更新。下图为首轮运行的总览和业务步骤。
 
 ![Actions 运行总览](../../process/lab4/records/current/screenshots/ci-summary.png)
 
@@ -450,9 +450,9 @@ jobs:
 
 从 Git 导出源码，在全新虚拟环境中安装，再从独立目录导入程序。导入路径位于新环境的 `site-packages`，数据库建立了 27 张表，注册和登录检查通过。
 
-提交包按要求包含 `project/`、`analyze/`、`test/` 和报告。复核前的包有两个路径问题：工具放在 `test/tools/lab4/` 时，`ROOT = parents[2]` 指向 `test/`；CI 却从 `project/` 调用 `tools/lab4/`，而包内没有该目录。现在 `project/` 保留 CI 所需的工具和模糊语料，所有证据工具支持显式 `--project-root`、`--evidence-root`、`--baseline-archive`，默认查找也能从提交包结构定位项目。复核后的包共 471 个文件、约 1.32 MB，不包含 `.git`、虚拟环境、数据库和缓存。
+提交包按要求包含 `project/`、`analyze/`、`test/` 和报告。复核前的包有两个路径问题：工具放在 `test/tools/lab4/` 时，`ROOT = parents[2]` 指向 `test/`；CI 却从 `project/` 调用 `tools/lab4/`，而包内没有该目录。现在 `project/` 保留 CI 所需的工具和模糊语料，所有证据工具支持显式 `--project-root`、`--evidence-root`、`--baseline-archive`，默认查找也能从提交包结构定位项目。最终包共 486 个文件、约 1.52 MB，不包含 `.git`、虚拟环境、数据库和缓存。
 
-无 Git 时，基准源码从 `analyze/baseline-src.tar.gz` 还原，不再依赖 `.git`。本次把压缩包解压到独立临时目录，重新创建虚拟环境并安装，然后依次运行：
+无 Git 时，基准源码从 `analyze/baseline-src.tar.gz` 还原，不再依赖 `.git`。本次把压缩包解压到独立临时目录，重新创建虚拟环境并安装。验收使用代码相同的 471 文件构建，之后仅追加本轮 CI 与验收日志、更新报告，依次运行：
 
 - 业务测试：204 项通过，耗时 108 秒；
 - 覆盖率：语句 99.34%，分支 96.43%，`check_coverage.py` 通过；

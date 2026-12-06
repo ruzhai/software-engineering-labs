@@ -1,0 +1,17 @@
+{
+  "conclusion": "success",
+  "createdAt": "2026-12-06T07:34:54Z",
+  "databaseId": 47623566690,
+  "headSha": "cca118b37f1f2639d519f47c35c42e40487c7182",
+  "updatedAt": "2026-12-06T07:36:19Z",
+  "url": "https://github.com/ruzhai/software-engineering-labs/actions/runs/47623566690",
+  "results": {
+    "business_tests": 204,
+    "business_failures": 0,
+    "ui_tests": 18,
+    "ui_failures": 0,
+    "coverage_statements": "150/151 = 99.34%",
+    "coverage_branches": "27/28 = 96.43%",
+    "fuzz_smoke": "completed"
+  }
+}

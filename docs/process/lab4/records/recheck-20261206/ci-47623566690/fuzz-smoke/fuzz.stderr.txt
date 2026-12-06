@@ -1,0 +1,68 @@
+INFO: Instrumenting datetime
+INFO: Instrumenting hotel
+INFO: Instrumenting hotel.core
+INFO: Instrumenting hotel.core.db
+INFO: Instrumenting __future__
+INFO: Instrumenting sqlite3
+INFO: Instrumenting sqlite3.dbapi2
+INFO: Instrumenting hotel.core.schema
+INFO: Instrumenting hotel.core.errors
+INFO: Instrumenting hotel.m02_store
+INFO: Instrumenting hotel.m02_store.service
+INFO: Instrumenting hotel.core.auth
+INFO: Instrumenting hotel.m01_account
+INFO: Instrumenting hotel.m01_account.model
+INFO: Instrumenting hotel.core.ids
+INFO: Instrumenting uuid
+INFO: Instrumenting platform
+INFO: Instrumenting hotel.m02_store.model
+INFO: Instrumenting hotel.m02_store.repository
+INFO: Instrumenting hotel.m04_inventory
+INFO: Instrumenting hotel.m04_inventory.service
+INFO: Instrumenting hotel.m04_inventory.model
+INFO: Instrumenting hotel.m04_inventory.repository
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 20261206
+INFO:       10 files found in analyze/fuzz/corpus
+INFO: seed corpus: files: 10 min: 1b max: 19b total: 57b rss: 46Mb
+#11	INITED cov: 32 ft: 48 corp: 5/20b exec/s: 0 rss: 46Mb
+#14	NEW    cov: 33 ft: 49 corp: 6/22b lim: 10 exec/s: 0 rss: 46Mb L: 2/10 MS: 3 ChangeBit-InsertByte-CMP- DE: "\000\000"-
+#85	NEW    cov: 34 ft: 51 corp: 7/29b lim: 10 exec/s: 0 rss: 46Mb L: 7/10 MS: 1 ChangeByte-
+#86	REDUCE cov: 34 ft: 51 corp: 7/28b lim: 10 exec/s: 0 rss: 46Mb L: 1/10 MS: 1 EraseBytes-
+#87	NEW    cov: 34 ft: 53 corp: 8/35b lim: 10 exec/s: 0 rss: 46Mb L: 7/10 MS: 1 CopyPart-
+#126	NEW    cov: 34 ft: 55 corp: 9/44b lim: 10 exec/s: 0 rss: 46Mb L: 9/10 MS: 4 ChangeByte-ChangeByte-CopyPart-InsertByte-
+#193	REDUCE cov: 34 ft: 55 corp: 9/43b lim: 10 exec/s: 0 rss: 46Mb L: 6/10 MS: 2 CrossOver-EraseBytes-
+#240	REDUCE cov: 34 ft: 55 corp: 9/41b lim: 10 exec/s: 0 rss: 46Mb L: 7/10 MS: 2 PersAutoDict-EraseBytes- DE: "\000\000"-
+#521	REDUCE cov: 34 ft: 55 corp: 9/38b lim: 10 exec/s: 0 rss: 46Mb L: 4/10 MS: 1 EraseBytes-
+#1328	REDUCE cov: 34 ft: 55 corp: 9/37b lim: 16 exec/s: 0 rss: 46Mb L: 3/10 MS: 2 ChangeBit-EraseBytes-
+#1724	REDUCE cov: 34 ft: 55 corp: 9/36b lim: 16 exec/s: 0 rss: 46Mb L: 2/10 MS: 1 EraseBytes-
+#1746	REDUCE cov: 34 ft: 55 corp: 9/34b lim: 16 exec/s: 0 rss: 46Mb L: 4/10 MS: 2 InsertByte-CrossOver-
+#2282	NEW    cov: 34 ft: 56 corp: 10/46b lim: 20 exec/s: 0 rss: 46Mb L: 12/12 MS: 1 CopyPart-
+#2838	REDUCE cov: 34 ft: 56 corp: 10/43b lim: 24 exec/s: 0 rss: 46Mb L: 9/10 MS: 1 EraseBytes-
+#3974	REDUCE cov: 34 ft: 56 corp: 10/42b lim: 32 exec/s: 0 rss: 46Mb L: 6/10 MS: 1 EraseBytes-
+#16420	REDUCE cov: 34 ft: 57 corp: 11/57b lim: 64 exec/s: 0 rss: 46Mb L: 15/15 MS: 1 CrossOver-
+#24496	NEW    cov: 34 ft: 58 corp: 12/81b lim: 64 exec/s: 0 rss: 46Mb L: 24/24 MS: 1 CopyPart-
+#24499	NEW    cov: 34 ft: 60 corp: 13/116b lim: 64 exec/s: 0 rss: 46Mb L: 35/35 MS: 3 ChangeBit-ShuffleBytes-CopyPart-
+#24805	REDUCE cov: 34 ft: 60 corp: 13/111b lim: 64 exec/s: 0 rss: 46Mb L: 19/35 MS: 1 EraseBytes-
+#33246	REDUCE cov: 34 ft: 60 corp: 13/110b lim: 64 exec/s: 0 rss: 46Mb L: 18/35 MS: 1 EraseBytes-
+#36647	REDUCE cov: 34 ft: 60 corp: 13/109b lim: 64 exec/s: 0 rss: 46Mb L: 17/35 MS: 1 EraseBytes-
+#46608	REDUCE cov: 34 ft: 60 corp: 13/108b lim: 64 exec/s: 0 rss: 46Mb L: 16/35 MS: 1 EraseBytes-
+#58104	REDUCE cov: 34 ft: 60 corp: 13/107b lim: 64 exec/s: 0 rss: 46Mb L: 8/35 MS: 1 EraseBytes-
+#175185	REDUCE cov: 34 ft: 60 corp: 13/106b lim: 64 exec/s: 175185 rss: 46Mb L: 34/34 MS: 1 EraseBytes-
+#208011	REDUCE cov: 34 ft: 60 corp: 13/105b lim: 64 exec/s: 208011 rss: 46Mb L: 33/33 MS: 1 EraseBytes-
+#262144	pulse  cov: 34 ft: 60 corp: 13/105b lim: 64 exec/s: 131072 rss: 46Mb
+#378157	REDUCE cov: 34 ft: 60 corp: 13/104b lim: 64 exec/s: 126052 rss: 46Mb L: 32/32 MS: 1 EraseBytes-
+#524288	pulse  cov: 34 ft: 60 corp: 13/104b lim: 64 exec/s: 131072 rss: 46Mb
+#1048576	pulse  cov: 34 ft: 60 corp: 13/104b lim: 64 exec/s: 116508 rss: 46Mb
+#2097152	pulse  cov: 34 ft: 60 corp: 13/104b lim: 64 exec/s: 110376 rss: 46Mb
+#2916434	REDUCE cov: 34 ft: 62 corp: 14/168b lim: 64 exec/s: 108016 rss: 46Mb L: 64/64 MS: 2 CopyPart-CopyPart-
+#4194304	pulse  cov: 34 ft: 62 corp: 14/168b lim: 64 exec/s: 107546 rss: 46Mb
+#6352309	DONE   cov: 34 ft: 62 corp: 14/168b lim: 64 exec/s: 104136 rss: 46Mb
+###### Recommended dictionary. ######
+"\000\000" # Uses: 541442
+###### End of recommended dictionary. ######
+Done 6352309 runs in 61 second(s)
