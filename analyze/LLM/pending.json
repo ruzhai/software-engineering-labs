@@ -1,0 +1,23 @@
+{
+  "LLM-P-01": {
+    "id": "LLM-P-01",
+    "name": "Missing retry after order-number collision",
+    "File": "src/hotel/m05_order/service.py",
+    "Line": 765,
+    "At": "_make_order_no",
+    "CWE": null,
+    "origin": "natural:previous-LLM-10",
+    "status": "pending",
+    "reason": "原回答主张“订单号碰撞后缺少显式重试”。数据库唯一约束只能否定“重复落库”这一拆分主张，不能反驳原主张本身；本次既未测碰撞频率，也未复现碰撞后的事务失败与用户可见后果。列为待验证，不计入 TP/FP。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "analyze/LLM/raw-response.md",
+      "src/hotel/core/schema.py",
+      "src/hotel/m05_order/service.py"
+    ],
+    "split_claims": {
+      "duplicate_persisted_row": "rejected by UNIQUE constraint",
+      "collision_transaction_failure": "unverified: no frequency measurement or failure reproduction"
+    }
+  }
+}

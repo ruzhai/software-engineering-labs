@@ -1,0 +1,1 @@
+Wrote JSON report to C:\Users\24214\AppData\Local\Temp\lab4accept2\实验4_241220031_曹继贤\analyze\package-accept-r2-targeted-coverage\coverage.json

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.558" timestamp="2026-12-06T18:45:11.139803+08:00" hostname="零号机"><testcase classname="tests.test_lab4_injection_guards" name="test_inventory_query_uses_requested_date" time="1.388"><failure message="NameError: name 'unknown_date' is not defined">tests\test_lab4_injection_guards.py:14: in test_inventory_query_uses_requested_date
+    assert inventory_service.query(shop["room_type"].id, day).inv_date == day
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\hotel\m04_inventory\service.py:47: in query
+    return self.ensure_row(conn, room_type_id, unknown_date)
+                                               ^^^^^^^^^^^^
+E   NameError: name 'unknown_date' is not defined</failure></testcase></testsuite></testsuites>

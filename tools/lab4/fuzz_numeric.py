@@ -22,18 +22,12 @@ def target(data):
     except (ValueError, UnicodeDecodeError):
         return
     COUNTS["parsed_integer"] += 1
-    fuzz_inventory.CONN.execute("BEGIN IMMEDIATE")
     try:
-        try:
-            fuzz_inventory.INVENTORY.reserve_online(
-                fuzz_inventory.CONN, fuzz_inventory.RT.id, fuzz_inventory.DAY, qty
-            )
-        except fuzz_inventory.ValidationError:
-            COUNTS["business_rejections"] += 1
-        else:
-            COUNTS["sqlite_attempts"] += 1
-    finally:
-        fuzz_inventory.CONN.rollback()
+        fuzz_inventory.check_reservation(qty, data)
+    except fuzz_inventory.ValidationError:
+        COUNTS["business_rejections"] += 1
+    else:
+        COUNTS["sqlite_attempts"] += 1
 
 
 def mutate(data, max_size, seed):

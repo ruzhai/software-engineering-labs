@@ -1,0 +1,16 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______________________ test_audit_filter_is_data_not_sql ______________________
+tests\test_lab4_injection_guards.py:37: in test_audit_filter_is_data_not_sql
+    result = audit_service.query_audit(shop["front"], action="x' OR 1=1 --")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\hotel\m09_audit\service.py:41: in query_audit
+    return AuditRepository(conn).list_entries(scope, params, action, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\hotel\m09_audit\repository.py:38: in list_entries
+    rows = self.conn.execute(sql, tuple(query_params)).fetchall()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   sqlite3.ProgrammingError: Incorrect number of bindings supplied. The current statement uses 1, and there are 2 supplied.
+=========================== short test summary info ===========================
+FAILED tests/test_lab4_injection_guards.py::test_audit_filter_is_data_not_sql
+1 failed in 2.52s

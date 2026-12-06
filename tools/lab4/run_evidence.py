@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import time
@@ -51,6 +52,46 @@ def git_identity(project_root: Path) -> dict:
         return {"head": None, "dirty": None, "status": ["no Git history"]}
 
 
+def terminate_tree(process: subprocess.Popen) -> None:
+    if os.name == "nt":
+        subprocess.run(
+            ["taskkill", "/F", "/T", "/PID", str(process.pid)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+        return
+    try:
+        os.killpg(os.getpgid(process.pid), signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        process.kill()
+
+
+def run_with_timeout(command, cwd, env, timeout):
+    kwargs = {
+        "cwd": cwd,
+        "env": env,
+        "stdout": subprocess.PIPE,
+        "stderr": subprocess.PIPE,
+    }
+    if os.name == "nt":
+        kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        kwargs["start_new_session"] = True
+    process = subprocess.Popen(command, **kwargs)
+    try:
+        stdout, stderr = process.communicate(timeout=timeout)
+        return stdout, stderr, process.returncode
+    except subprocess.TimeoutExpired:
+        terminate_tree(process)
+        try:
+            stdout, stderr = process.communicate(timeout=15)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            stdout, stderr = process.communicate()
+        return stdout or b"", (stderr or b"") + b"\nEVIDENCE RUNNER TIMEOUT\n", 124
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -85,14 +126,7 @@ def main():
     }
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
     start = time.monotonic()
-    try:
-        result = subprocess.run(
-            command, cwd=project_root, env=env, capture_output=True, timeout=args.timeout
-        )
-        stdout, stderr, code = result.stdout, result.stderr, result.returncode
-    except subprocess.TimeoutExpired as exc:
-        stdout, stderr, code = exc.stdout or b"", exc.stderr or b"", 124
-        stderr += b"\nEVIDENCE RUNNER TIMEOUT\n"
+    stdout, stderr, code = run_with_timeout(command, project_root, env, args.timeout)
     out.with_suffix(".stdout.txt").write_bytes(stdout)
     out.with_suffix(".stderr.txt").write_bytes(stderr)
     metadata.update(

@@ -168,8 +168,8 @@
       "object": "m05_order 订单号碰撞",
       "claim": "随机订单号可能重复落库",
       "precondition": "两次生成相同 order_no",
-      "verification": "orders.order_no 有 UNIQUE 约束，重复落库被数据库拒绝；碰撞导致事务失败/需重试是另一问题，本次未证明发生频率",
-      "verdict": "false_positive",
+      "verification": "原主张“碰撞后缺少重试”未被数据库唯一约束反驳；重复落库被 UNIQUE 拒绝只否定拆分主张之一。碰撞频率、重试缺失的实际影响均未验证，保留待验证",
+      "verdict": "pending",
       "evidence": [
         "src/hotel/core/schema.py",
         "src/hotel/m05_order/service.py"

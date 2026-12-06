@@ -28,8 +28,15 @@ def wsl_path(path: Path) -> str:
     return f"/mnt/{resolved[0].lower()}{resolved[2:]}"
 
 
-def run_case(python: str, workdir: Path, artifact_dir: Path, output: Path) -> dict:
+HARNESSES = ("fuzz_inventory.py", "fuzz_numeric.py")
+SEED = "oversell-3"
+
+
+def run_case(python: str, workdir: Path, harness: str, artifact_dir: Path, output: Path) -> dict:
     artifact_dir.mkdir(parents=True, exist_ok=True)
+    failures = workdir / "tools/lab4/failures"
+    if failures.is_dir():
+        shutil.rmtree(failures)
     command = [
         "wsl",
         "-d",
@@ -38,8 +45,8 @@ def run_case(python: str, workdir: Path, artifact_dir: Path, output: Path) -> di
         str(workdir),
         "--",
         python,
-        "tools/lab4/fuzz_inventory.py",
-        "oversell-3",
+        f"tools/lab4/{harness}",
+        SEED,
         "-runs=1",
         f"-artifact_prefix={wsl_path(artifact_dir)}/",
     ]
@@ -47,13 +54,14 @@ def run_case(python: str, workdir: Path, artifact_dir: Path, output: Path) -> di
     result = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace")
     output.with_suffix(".stdout.txt").write_text(result.stdout, encoding="utf-8")
     output.with_suffix(".stderr.txt").write_text(result.stderr, encoding="utf-8")
-    failures = workdir / "tools/lab4/failures"
+    copied = []
     if failures.is_dir():
         for sample in failures.iterdir():
             if sample.is_file():
                 shutil.copy2(sample, artifact_dir / sample.name)
+                copied.append(sample.name)
     combined = result.stdout + result.stderr
-    return {
+    result_data = {
         "command": command,
         "exit_code": result.returncode,
         "seconds": round(time.monotonic() - started, 3),
@@ -61,6 +69,9 @@ def run_case(python: str, workdir: Path, artifact_dir: Path, output: Path) -> di
         "stderr_tail": result.stderr[-2000:],
         "artifacts": sorted(path.name for path in artifact_dir.iterdir() if path.is_file()),
     }
+    if harness == "fuzz_numeric.py":
+        result_data["saved_failures"] = sorted(copied)
+    return result_data
 
 
 def main() -> int:
@@ -92,37 +103,61 @@ def main() -> int:
         "baseline_commit": BASELINE,
         "mutant": str(mutant),
         "mutant_sha256": hashlib.sha256(mutant.read_bytes()).hexdigest(),
-        "seed": "oversell-3",
+        "seed": SEED,
+        "harnesses": {},
     }
 
     with tempfile.TemporaryDirectory(prefix="lab4-fuzz-mutation-") as temp:
         workdir = Path(temp)
-        materialize_baseline(
-            workdir, project_root, BASELINE, args.baseline_archive, paths=("src", "tests")
-        )
         shutil.copy2(project_root / "pyproject.toml", workdir / "pyproject.toml")
         (workdir / "tools/lab4").mkdir(parents=True, exist_ok=True)
-        shutil.copy2(
-            project_root / "tools/lab4/fuzz_inventory.py", workdir / "tools/lab4/fuzz_inventory.py"
-        )
+        for harness in HARNESSES:
+            shutil.copy2(project_root / "tools/lab4" / harness, workdir / "tools/lab4" / harness)
         shutil.copy2(evidence_root / "fuzz/corpus/oversell-3", workdir / "oversell-3")
 
-        report["baseline"] = run_case(
-            args.linux_python, workdir, out / "baseline-artifacts", out / "baseline"
+        for harness in HARNESSES:
+            materialize_baseline(
+                workdir, project_root, BASELINE, args.baseline_archive, paths=("src", "tests")
+            )
+            stem = Path(harness).stem
+            entry = {}
+            entry["baseline"] = run_case(
+                args.linux_python,
+                workdir,
+                harness,
+                out / f"baseline-{stem}-artifacts",
+                out / f"baseline-{stem}",
+            )
+            shutil.copy2(mutant, workdir / MUTANT_FILE)
+            entry["mutant"] = run_case(
+                args.linux_python,
+                workdir,
+                harness,
+                out / f"mutant-{stem}-artifacts",
+                out / f"mutant-{stem}",
+            )
+            report["harnesses"][harness] = entry
+
+    def verified(entry: dict) -> bool:
+        baseline = entry["baseline"]
+        mutant_run = entry["mutant"]
+        return (
+            baseline["exit_code"] == 0
+            and not baseline["artifacts"]
+            and mutant_run["exit_code"] != 0
+            and mutant_run["assertion_error"]
+            and bool(mutant_run["artifacts"])
         )
 
-        shutil.copy2(mutant, workdir / MUTANT_FILE)
-        report["mutant_run"] = run_case(
-            args.linux_python, workdir, out / "mutant-artifacts", out / "mutant"
-        )
-
-    baseline_ok = report["baseline"]["exit_code"] == 0 and not report["baseline"]["artifacts"]
-    mutant_ok = (
-        report["mutant_run"]["exit_code"] != 0
-        and report["mutant_run"]["assertion_error"]
-        and bool(report["mutant_run"]["artifacts"])
+    report["per_harness"] = {
+        harness: "verified" if verified(entry) else "harness_failure"
+        for harness, entry in report["harnesses"].items()
+    }
+    report["verdict"] = (
+        "verified"
+        if all(status == "verified" for status in report["per_harness"].values())
+        else "harness_failure"
     )
-    report["verdict"] = "verified" if baseline_ok and mutant_ok else "harness_failure"
     (out / "summary.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )

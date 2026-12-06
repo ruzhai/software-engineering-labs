@@ -1,0 +1,105 @@
+{
+  "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+  "mutant": "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\intake-20261206\\modified-source\\src\\hotel\\m04_inventory\\repository.py",
+  "mutant_sha256": "05c2959318fa329876b7005b39a6967074c068ac4290895b719b5f4fe8a15c9f",
+  "seed": "oversell-3",
+  "harnesses": {
+    "fuzz_inventory.py": {
+      "baseline": {
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu",
+          "--cd",
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4-fuzz-mutation-piw9gj3n",
+          "--",
+          "/opt/hotel-lab4-venv/bin/python",
+          "tools/lab4/fuzz_inventory.py",
+          "oversell-3",
+          "-runs=1",
+          "-artifact_prefix=/mnt/c/Users/24214/AppData/Local/Temp/lab4accept2/\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24/analyze/package-accept-r2/fuzz-mutation/baseline-fuzz_inventory-artifacts/"
+        ],
+        "exit_code": 0,
+        "seconds": 5.859,
+        "assertion_error": false,
+        "stderr_tail": "w\u0000s\u0000l\u0000:\u0000 \u0000\ufffdhKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006tM\ufffdn\u007f\f\ufffdFO*g\\\ufffd\ufffdP0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN\ufffdv \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006t\u00020\n\u0000\n\u0000INFO: Instrumenting datetime\nINFO: Instrumenting hotel\nINFO: Instrumenting hotel.core\nINFO: Instrumenting hotel.core.db\nINFO: Instrumenting __future__\nINFO: Instrumenting sqlite3\nINFO: Instrumenting sqlite3.dbapi2\nINFO: Instrumenting hotel.core.schema\nINFO: Instrumenting hotel.core.errors\nINFO: Instrumenting hotel.m02_store\nINFO: Instrumenting hotel.m02_store.service\nINFO: Instrumenting hotel.core.auth\nINFO: Instrumenting hotel.m01_account\nINFO: Instrumenting hotel.m01_account.model\nINFO: Instrumenting hotel.core.ids\nINFO: Instrumenting uuid\nINFO: Instrumenting platform\nINFO: Instrumenting hotel.m02_store.model\nINFO: Instrumenting hotel.m02_store.repository\nINFO: Instrumenting hotel.m04_inventory\nINFO: Instrumenting hotel.m04_inventory.service\nINFO: Instrumenting hotel.m04_inventory.model\nINFO: Instrumenting hotel.m04_inventory.repository\nINFO: Using built-in libfuzzer\nWARNING: Failed to find function \"__sanitizer_acquire_crash_state\".\nWARNING: Failed to find function \"__sanitizer_print_stack_trace\".\nWARNING: Failed to find function \"__sanitizer_set_death_callback\".\nINFO: Running with entropic power schedule (0xFF, 100).\nINFO: Seed: 923923615\ntools/lab4/fuzz_inventory.py: Running 1 inputs 1 time(s) each.\nRunning: oversell-3\nExecuted oversell-3 in 2 ms\n***\n*** NOTE: fuzzing was not performed, you have only\n***       executed the target code on a fixed set of inputs.\n***\n",
+        "artifacts": []
+      },
+      "mutant": {
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu",
+          "--cd",
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4-fuzz-mutation-piw9gj3n",
+          "--",
+          "/opt/hotel-lab4-venv/bin/python",
+          "tools/lab4/fuzz_inventory.py",
+          "oversell-3",
+          "-runs=1",
+          "-artifact_prefix=/mnt/c/Users/24214/AppData/Local/Temp/lab4accept2/\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24/analyze/package-accept-r2/fuzz-mutation/mutant-fuzz_inventory-artifacts/"
+        ],
+        "exit_code": 77,
+        "seconds": 1.187,
+        "assertion_error": true,
+        "stderr_tail": "w\u0000s\u0000l\u0000:\u0000 \u0000\ufffdhKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006tM\ufffdn\u007f\f\ufffdFO*g\\\ufffd\ufffdP0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN\ufffdv \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006t\u00020\n\u0000\n\u0000INFO: Instrumenting datetime\nINFO: Instrumenting hotel\nINFO: Instrumenting hotel.core\nINFO: Instrumenting hotel.core.db\nINFO: Instrumenting __future__\nINFO: Instrumenting sqlite3\nINFO: Instrumenting sqlite3.dbapi2\nINFO: Instrumenting hotel.core.schema\nINFO: Instrumenting hotel.core.errors\nINFO: Instrumenting hotel.m02_store\nINFO: Instrumenting hotel.m02_store.service\nINFO: Instrumenting hotel.core.auth\nINFO: Instrumenting hotel.m01_account\nINFO: Instrumenting hotel.m01_account.model\nINFO: Instrumenting hotel.core.ids\nINFO: Instrumenting uuid\nINFO: Instrumenting platform\nINFO: Instrumenting hotel.m02_store.model\nINFO: Instrumenting hotel.m02_store.repository\nINFO: Instrumenting hotel.m04_inventory\nINFO: Instrumenting hotel.m04_inventory.service\nINFO: Instrumenting hotel.m04_inventory.model\nINFO: Instrumenting hotel.m04_inventory.repository\nINFO: Using built-in libfuzzer\nWARNING: Failed to find function \"__sanitizer_acquire_crash_state\".\nWARNING: Failed to find function \"__sanitizer_print_stack_trace\".\nWARNING: Failed to find function \"__sanitizer_set_death_callback\".\nINFO: Running with entropic power schedule (0xFF, 100).\nINFO: Seed: 3503403464\ntools/lab4/fuzz_inventory.py: Running 1 inputs 1 time(s) each.\nRunning: oversell-3\n==337== ERROR: libFuzzer: fuzz target exited\nSUMMARY: libFuzzer: fuzz target exited\n",
+        "artifacts": [
+          "4e07408562bedb8b"
+        ]
+      }
+    },
+    "fuzz_numeric.py": {
+      "baseline": {
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu",
+          "--cd",
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4-fuzz-mutation-piw9gj3n",
+          "--",
+          "/opt/hotel-lab4-venv/bin/python",
+          "tools/lab4/fuzz_numeric.py",
+          "oversell-3",
+          "-runs=1",
+          "-artifact_prefix=/mnt/c/Users/24214/AppData/Local/Temp/lab4accept2/\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24/analyze/package-accept-r2/fuzz-mutation/baseline-fuzz_numeric-artifacts/"
+        ],
+        "exit_code": 0,
+        "seconds": 1.546,
+        "assertion_error": false,
+        "stderr_tail": "w\u0000s\u0000l\u0000:\u0000 \u0000\ufffdhKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006tM\ufffdn\u007f\f\ufffdFO*g\\\ufffd\ufffdP0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN\ufffdv \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006t\u00020\n\u0000\n\u0000INFO: Instrumenting datetime\nINFO: Instrumenting hotel\nINFO: Instrumenting hotel.core\nINFO: Instrumenting hotel.core.db\nINFO: Instrumenting __future__\nINFO: Instrumenting sqlite3\nINFO: Instrumenting sqlite3.dbapi2\nINFO: Instrumenting hotel.core.schema\nINFO: Instrumenting hotel.core.errors\nINFO: Instrumenting hotel.m02_store\nINFO: Instrumenting hotel.m02_store.service\nINFO: Instrumenting hotel.core.auth\nINFO: Instrumenting hotel.m01_account\nINFO: Instrumenting hotel.m01_account.model\nINFO: Instrumenting hotel.core.ids\nINFO: Instrumenting uuid\nINFO: Instrumenting platform\nINFO: Instrumenting hotel.m02_store.model\nINFO: Instrumenting hotel.m02_store.repository\nINFO: Instrumenting hotel.m04_inventory\nINFO: Instrumenting hotel.m04_inventory.service\nINFO: Instrumenting hotel.m04_inventory.model\nINFO: Instrumenting hotel.m04_inventory.repository\nINFO: Using built-in libfuzzer\nWARNING: Failed to find function \"__sanitizer_acquire_crash_state\".\nWARNING: Failed to find function \"__sanitizer_print_stack_trace\".\nWARNING: Failed to find function \"__sanitizer_set_death_callback\".\nINFO: found LLVMFuzzerCustomMutator (0x7f3cb86f2830). Disabling -len_control by default.\nINFO: Running with entropic power schedule (0xFF, 100).\nINFO: Seed: 1347355066\ntools/lab4/fuzz_numeric.py: Running 1 inputs 1 time(s) each.\nRunning: oversell-3\nExecuted oversell-3 in 10 ms\n***\n*** NOTE: fuzzing was not performed, you have only\n***       executed the target code on a fixed set of inputs.\n***\n",
+        "artifacts": [],
+        "saved_failures": []
+      },
+      "mutant": {
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu",
+          "--cd",
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4-fuzz-mutation-piw9gj3n",
+          "--",
+          "/opt/hotel-lab4-venv/bin/python",
+          "tools/lab4/fuzz_numeric.py",
+          "oversell-3",
+          "-runs=1",
+          "-artifact_prefix=/mnt/c/Users/24214/AppData/Local/Temp/lab4accept2/\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24/analyze/package-accept-r2/fuzz-mutation/mutant-fuzz_numeric-artifacts/"
+        ],
+        "exit_code": 77,
+        "seconds": 2.11,
+        "assertion_error": true,
+        "stderr_tail": "w\u0000s\u0000l\u0000:\u0000 \u0000\ufffdhKm0R \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006tM\ufffdn\u007f\f\ufffdFO*g\\\ufffd\ufffdP0R \u0000W\u0000S\u0000L\u0000\u00020N\u0000A\u0000T\u0000 \u0000!j\u000f_\u000bN\ufffdv \u0000W\u0000S\u0000L\u0000 \u0000\nN/e\u0001c \u0000l\u0000o\u0000c\u0000a\u0000l\u0000h\u0000o\u0000s\u0000t\u0000 \u0000\ufffdN\u0006t\u00020\n\u0000\n\u0000INFO: Instrumenting datetime\nINFO: Instrumenting hotel\nINFO: Instrumenting hotel.core\nINFO: Instrumenting hotel.core.db\nINFO: Instrumenting __future__\nINFO: Instrumenting sqlite3\nINFO: Instrumenting sqlite3.dbapi2\nINFO: Instrumenting hotel.core.schema\nINFO: Instrumenting hotel.core.errors\nINFO: Instrumenting hotel.m02_store\nINFO: Instrumenting hotel.m02_store.service\nINFO: Instrumenting hotel.core.auth\nINFO: Instrumenting hotel.m01_account\nINFO: Instrumenting hotel.m01_account.model\nINFO: Instrumenting hotel.core.ids\nINFO: Instrumenting uuid\nINFO: Instrumenting platform\nINFO: Instrumenting hotel.m02_store.model\nINFO: Instrumenting hotel.m02_store.repository\nINFO: Instrumenting hotel.m04_inventory\nINFO: Instrumenting hotel.m04_inventory.service\nINFO: Instrumenting hotel.m04_inventory.model\nINFO: Instrumenting hotel.m04_inventory.repository\nINFO: Using built-in libfuzzer\nWARNING: Failed to find function \"__sanitizer_acquire_crash_state\".\nWARNING: Failed to find function \"__sanitizer_print_stack_trace\".\nWARNING: Failed to find function \"__sanitizer_set_death_callback\".\nINFO: found LLVMFuzzerCustomMutator (0x7f2b94fff830). Disabling -len_control by default.\nINFO: Running with entropic power schedule (0xFF, 100).\nINFO: Seed: 2546402859\ntools/lab4/fuzz_numeric.py: Running 1 inputs 1 time(s) each.\nRunning: oversell-3\n==345== ERROR: libFuzzer: fuzz target exited\nSUMMARY: libFuzzer: fuzz target exited\n",
+        "artifacts": [
+          "4e07408562bedb8b"
+        ],
+        "saved_failures": [
+          "4e07408562bedb8b"
+        ]
+      }
+    }
+  },
+  "per_harness": {
+    "fuzz_inventory.py": "verified",
+    "fuzz_numeric.py": "verified"
+  },
+  "verdict": "verified"
+}

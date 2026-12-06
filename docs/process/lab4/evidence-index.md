@@ -344,3 +344,43 @@
 | `docs/process/lab4/records/recheck-20261206/package-accept/pytest.log` | `0648e1a73b470f0033844decd1696509a51737f068b5d6bf106f99bf4a8e26e8` |
 | `docs/process/lab4/records/recheck-20261206/package-accept/replay.log` | `fdf486f0885be48d675a9ab774cd1da8398d59f129e09d2775fda48b8137adf8` |
 | `docs/process/lab4/records/recheck-20261206/result-summary.json` | `a228650058e0df09e32e124241d45a8002d31f58e9bc1a738508b311a62ac656` |
+
+## 收尾追加（2026-12-06）
+
+共享模糊断言、超时进程树验收与证据判定修订。上一轮 `fuzz-mutation/` 记录保留不动，新结果写入 `fuzz-mutation-shared/`。
+
+| 文件 | SHA-256 |
+|---|---|
+| `analyze/Bandit/false_positive.json` | `a8eabc4390a7245f0f5eabad661ae1f6f150d2b2630f3df8da8f7aed2c626d95` |
+| `analyze/LLM/false_positive.json` | `e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f` |
+| `analyze/LLM/pending.json` | `b7ce70c7457a31a02158339b8a53b13b65847805d460dd3276181c96373b6f9e` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/baseline-fuzz_inventory.stderr.txt` | `cb05397ea03af7e4b81792d5d68abe5d9bfbba396cd9b1356cfd52d31f86c8f3` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/baseline-fuzz_inventory.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/baseline-fuzz_numeric.stderr.txt` | `dce6627e28cd0aecf3000fb63e5111a464e9f4a95fea1424513a150a3492be6b` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/baseline-fuzz_numeric.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_inventory-artifacts/4e07408562bedb8b` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_inventory.stderr.txt` | `3c86efe1452f45eb89e03548f5b1e1dccce9646bacd6e0dab83ad77ad6f1c856` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_inventory.stdout.txt` | `5de8328739997d731b8704357f74921651688d9ce16d95b2013c7fbab6190f15` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_numeric-artifacts/4e07408562bedb8b` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_numeric.stderr.txt` | `0959bc99d348cd5dc1a5130f4ec83646dd4d3dbafa592bf8ebf91f646ba4d6cd` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_numeric.stdout.txt` | `1e98d9017e3fbeb8519ca3db457eabeb5e71d4ad164edcff7aa7c9dd84fc6efa` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/summary.json` | `32ebf3509b7a5a38365987e03137d772b6e7625ec2fa076369e8aa62a179df0b` |
+| `analyze/recheck-20261206/timeout-tree-test/pytest.meta.json` | `b3edc90feeed1573b52e9c1904454b21ab3e80d48c62e181a23ceebb2eea52bc` |
+| `analyze/recheck-20261206/timeout-tree-test/pytest.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `analyze/recheck-20261206/timeout-tree-test/pytest.stdout.txt` | `914192d0b998765b000418f37d07a01536c2ae674628eb5a10b106f2b50ebb92` |
+| `analyze/recheck-20261206/unified-matrix.json` | `ff2416f414ab0b5bfcbc5ae89f98f66d9a87c8c104e102f6ec524fc40c02c9f3` |
+| `analyze/recheck-20261206/unified-matrix.md` | `25d4b9248ca0288ca63b9b0ab4e4bf3d7392109607ed7350e0972ae70483df29` |
+| `analyze/待核验候选.md` | `7bbecd9ec725e7a2027eabecf025850dc0436d3a00d7316bd70bd303791dde7a` |
+| `tools/lab4/fuzz_inventory.py` | `834172b53a30eac814d2f44a0432bbcc056ec535573c7558fce0706739999ca8` |
+| `tools/lab4/fuzz_mutation_check.py` | `50e058d1eb4b510a8f9254578b205d9574d8f378b9525020c24c81e6f50695a5` |
+| `tools/lab4/fuzz_numeric.py` | `de6819c411ec8996b75170cee4a375ce06653b8ff86c18e98805f29a417ba2bb` |
+| `tools/lab4/run_evidence.py` | `dcc042692002502306d05bec4db4fc920d89be3f7193a690e23774aab08898c2` |
+| `tools/lab4/test_process_tree_timeout.py` | `e1c58fe373841cf4f62e53828de736e7a1b63692aafc826aba706e93b008a43a` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/acceptance.json` | `a9bbb02134cf3127368475f8e5cc1c4a9696d68e086c34beeb2ef90d2a776e74` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/pytest.meta.json` | `69ab507af08c106d5b42b7d0a789b6d0dd4694cca6c3717023b60c5c7afd9330` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/pytest.stdout.txt` | `b4ed52ebdea9f32a8bcff13722dee9b8776a2fbce659aff98c05730caae8959d` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/check-coverage.stdout.txt` | `0a2572e8f7bf0102ea29fc06b076de1fc81d93cd606845b004668a1c7cb858b9` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/coverage.json` | `110df13554b53c0290192dc003baef95e1fcc1b7cd39c66803c12e02f171b105` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/summary.json` | `83dd7dc76e2af4c9e3368daa3d16b5fa82922f9bae5300ac10175af5a3ba14f1` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation/summary.json` | `864f1d8b57dc569fe24a4ecf1847d6847509e467f6bd1bbf947de56d3ab77351` |
+| `docs/process/lab4/交付清单.md` | `5532d5cc2826d8ef69a212ae4546b568c461f40832f71c543657e7d115295bd1` |

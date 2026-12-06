@@ -14,7 +14,7 @@
 | N-LLM-02 | LLM | natural | M7 远期维修重算 | detected | 第 60 天原为 10 应为 9；修复后通过 |
 | N-LLM-03 | LLM | natural | M7 提前退房 | detected | 21/22 日占用未归还；修复后释放且保留首晚 |
 | N-LLM-04 | LLM | natural | M4 倒置日期区间 | detected | 入口现已拒绝；属健壮性修复 |
-| N-LLM-05 | LLM | natural | m05_order 订单号碰撞 | false_positive | orders.order_no 有 UNIQUE 约束，重复落库被数据库拒绝；碰撞导致事务失败/需重试是另一问题，本次未证明发生频率 |
+| N-LLM-05 | LLM | natural | m05_order 订单号碰撞 | pending | 原主张“碰撞后缺少重试”未被数据库唯一约束反驳；重复落库被 UNIQUE 拒绝只否定拆分主张之一。碰撞频率与重试缺失的实际影响均未验证 |
 | N-ES-00 | ESBMC | natural | 四类自然功能缺陷 | not_applicable | 不适用；形式化仅作补充实验 |
 | INJ-01-PY | Pylint | mutant:INJ-01 | M4 条件更新上限 +1 (51-57) | not_detected | 无相关告警 |
 | INJ-01-BA | Bandit | mutant:INJ-01 | M4 条件更新上限 +1 (51-57) | not_detected | 无相关告警 |

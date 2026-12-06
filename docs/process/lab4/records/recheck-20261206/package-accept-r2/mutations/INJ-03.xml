@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.771" timestamp="2026-12-06T18:46:16.921248+08:00" hostname="零号机"><testcase classname="tests.test_lab4_injection_guards" name="test_missing_deletion_is_business_error" time="0.607"><failure message="AttributeError: 'NoneType' object has no attribute 'area_id'">tests\test_lab4_injection_guards.py:43: in test_missing_deletion_is_business_error
+    audit_service.approve_deletion(shop["area_manager"], "missing")
+src\hotel\m09_audit\service.py:80: in approve_deletion
+    if request.area_id != actor.area_id:
+       ^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'area_id'</failure></testcase></testsuite></testsuites>

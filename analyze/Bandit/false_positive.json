@@ -32,5 +32,21 @@
       "src/hotel/m09_audit/service.py",
       "tests/test_lab4_injection_guards.py"
     ]
+  },
+  "BA-05": {
+    "id": "BA-05",
+    "name": "Constant retention table and column",
+    "File": "src/hotel/m09_audit/repository.py",
+    "Line": 112,
+    "At": "retention_summary 的表名/列名固定字面量",
+    "CWE": "CWE-89",
+    "origin": "natural",
+    "status": "FP",
+    "reason": "count_older_than 的唯一调用点是 retention_summary，四个表名与列名均为源码字面量，cutoff 参数绑定；没有外部表名/列名入口。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "analyze/recheck-20261206/bandit-natural.json",
+      "src/hotel/m09_audit/service.py"
+    ]
   }
 }

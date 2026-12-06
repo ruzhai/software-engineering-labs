@@ -1,0 +1,19 @@
+
+ === Uncaught Python exception: ===
+OverflowError: Python int too large to convert to SQLite INTEGER
+Traceback (most recent call last):
+  File "/mnt/c/Users/24214/AppData/Local/Temp/lab4-fuzz-baseline-sshd_lqz/tools/lab4/fuzz_inventory.py", line 135, in test_one_input
+    check_reservation(qty, data)
+  File "/mnt/c/Users/24214/AppData/Local/Temp/lab4-fuzz-baseline-sshd_lqz/tools/lab4/fuzz_inventory.py", line 98, in check_reservation
+    _check_online_reservation(qty)
+  File "/mnt/c/Users/24214/AppData/Local/Temp/lab4-fuzz-baseline-sshd_lqz/tools/lab4/fuzz_inventory.py", line 51, in _check_online_reservation
+    accepted = INVENTORY.reserve_online(CONN, RT.id, DAY, qty)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/24214/AppData/Local/Temp/lab4-fuzz-baseline-sshd_lqz/src/hotel/m04_inventory/service.py", line 106, in reserve_online
+    return InventoryRepository(conn).try_reserve_online(room_type_id, on_date, qty)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/24214/AppData/Local/Temp/lab4-fuzz-baseline-sshd_lqz/src/hotel/m04_inventory/repository.py", line 52, in try_reserve_online
+    cursor = self.conn.execute(
+             ^^^^^^^^^^^^^^^^^^
+OverflowError: Python int too large to convert to SQLite INTEGER
+

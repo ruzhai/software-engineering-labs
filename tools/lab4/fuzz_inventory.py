@@ -54,8 +54,10 @@ def _check_online_reservation(qty: int) -> None:
         return
     after = _row()
     if accepted:
+        assert after[0] == before[0], (before, after, qty)
         assert after[1] == before[1] + qty, (before, after, qty)
         assert after[1] <= after[0], (before, after, qty)
+        assert after[2:] == before[2:], (before, after, qty)
     else:
         assert after == before, "failed reservation changed inventory"
 
@@ -80,7 +82,7 @@ def _check_sequence(values: list[int]) -> None:
         assert final == after_release
 
 
-def _save_failure(data: bytes) -> None:
+def save_failure(data: bytes) -> None:
     import hashlib
 
     target = Path(__file__).resolve().parent / "failures"
@@ -89,37 +91,48 @@ def _save_failure(data: bytes) -> None:
     (target / name).write_bytes(data)
 
 
+def check_reservation(qty: int, sample: bytes) -> None:
+    """One online reservation at the service seam, validated and rolled back."""
+    CONN.execute("BEGIN IMMEDIATE")
+    try:
+        _check_online_reservation(qty)
+    except AssertionError:
+        save_failure(sample)
+        raise
+    finally:
+        CONN.rollback()
+
+
+def check_sequence(values: list[int], sample: bytes) -> None:
+    CONN.execute("BEGIN IMMEDIATE")
+    try:
+        _check_sequence(values)
+    except AssertionError:
+        save_failure(sample)
+        raise
+    finally:
+        CONN.rollback()
+
+
 @atheris.instrument_func
 def test_one_input(data):
     try:
         text = data.decode("ascii")
     except UnicodeDecodeError:
         return
-    CONN.execute("BEGIN IMMEDIATE")
-    try:
-        if text.startswith("s:"):
-            try:
-                values = [int(part) for part in text[2:].split(",")]
-            except ValueError:
-                return
-            if len(values) == 3 and all(1 <= value <= 100 for value in values):
-                try:
-                    _check_sequence(values)
-                except AssertionError:
-                    _save_failure(data)
-                    raise
-            return
+    if text.startswith("s:"):
         try:
-            qty = int(text)
+            values = [int(part) for part in text[2:].split(",")]
         except ValueError:
             return
-        try:
-            _check_online_reservation(qty)
-        except AssertionError:
-            _save_failure(data)
-            raise
-    finally:
-        CONN.rollback()
+        if len(values) == 3 and all(1 <= value <= 100 for value in values):
+            check_sequence(values, data)
+        return
+    try:
+        qty = int(text)
+    except ValueError:
+        return
+    check_reservation(qty, data)
 
 
 if __name__ == "__main__":

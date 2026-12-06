@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-06",
+  "purpose": "收尾修订后的最终提交包无 Git 独立验收",
+  "accepted_package": {
+    "name": "实验4_241220031_曹继贤.zip",
+    "bytes": 1560024,
+    "sha256": "3e3338a28ad7f3f40bcc9db3812a93220a2b1dcafeaa539a73314b027ca70292",
+    "files": 504,
+    "extraction": "python zipfile 解压到临时目录（Git Bash unzip 会破坏中文路径）"
+  },
+  "delivered_package": {
+    "name": "实验4_241220031_曹继贤.zip",
+    "files": 594,
+    "hash_location": "docs/process/lab4/交付清单.md（最终打包时更新，避免包内自引用）"
+  },
+  "equivalence": "验收包与最终包之间，project/src、project/tests、project/tools、project/analyze/fuzz、project/docs、project/.github、pyproject.toml、README.md 共 108 个文件哈希一致；另有 6 个 egg-info 文件只存在于验收环境、不入包。差异仅为新增验收日志、更新后的清单与报告 PDF。",
+  "environment": {
+    "project": "解压包内 project/",
+    "venv": "新建 .venv，pip install -e .[dev,lab4]",
+    "python": "3.12.10",
+    "linux_python": "/opt/hotel-lab4-venv/bin/python（WSL Ubuntu，Atheris 3.1.0）",
+    "git": "无；基准源码来自 analyze/baseline-src.tar.gz"
+  },
+  "baseline": {
+    "kind": "archive",
+    "sha256": "c0df9046b142cc5092da3b0bc0a15ab29414458e32811bd45636ab677f947aee",
+    "commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6"
+  },
+  "steps": {
+    "pytest": {
+      "command": ".venv/Scripts/python -m pytest --ignore=tests/test_ui_runtime.py -q",
+      "exit_code": 0,
+      "tests": 204,
+      "seconds": 190.062
+    },
+    "coverage": {
+      "command": ".venv/Scripts/python -m coverage run --branch --source=hotel.m04_inventory -m pytest --ignore=tests/test_ui_runtime.py -q",
+      "exit_code": 0,
+      "statements": "99.34%",
+      "branches": "96.43%",
+      "totals": {
+        "statements": 151,
+        "missed": 1,
+        "branches": 28,
+        "missed_branches": 1
+      },
+      "report_fail_under_90": "passed",
+      "check_coverage_py": "passed"
+    },
+    "replay_overflow": {
+      "exit_code": 77,
+      "symptom": "OverflowError: Python int too large to convert to SQLite INTEGER"
+    },
+    "mutations": {
+      "exit_code": 0,
+      "all_verified": true,
+      "cases": ["INJ-01", "INJ-02", "INJ-03", "INJ-04", "INJ-05"]
+    },
+    "fuzz_mutation": {
+      "exit_code": 0,
+      "verdict": "verified",
+      "harnesses": {
+        "fuzz_inventory.py": "verified",
+        "fuzz_numeric.py": "verified"
+      },
+      "seed": "oversell-3",
+      "baseline_exit": 0,
+      "mutant_exit": 77,
+      "saved_sample_sha256_prefix": "4e07408562bedb8b"
+    }
+  },
+  "notes": [
+    "验收前一次全文件覆盖率统计只用于确认 204 项测试通过，阈值以 m04 定向统计为准，与 CI 工作流一致。",
+    "日志由包内 test/tools/lab4/run_evidence.py 记录，meta.json 中的临时路径仅表示本次验收位置。",
+    "上一轮验收记录 package-accept/ 保留不动。"
+  ]
+}

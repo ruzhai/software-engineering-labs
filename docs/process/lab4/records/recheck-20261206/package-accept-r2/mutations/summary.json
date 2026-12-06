@@ -1,0 +1,416 @@
+{
+  "baseline": {
+    "baseline_kind": "archive",
+    "baseline_archive": "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\baseline-src.tar.gz",
+    "baseline_sha256": "c0df9046b142cc5092da3b0bc0a15ab29414458e32811bd45636ab677f947aee",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6"
+  },
+  "cases": [
+    {
+      "id": "INJ-05",
+      "file": "src/hotel/m04_inventory/service.py",
+      "test": "test_inventory_query_uses_requested_date",
+      "expected_failure_contains": "assert",
+      "baseline": {
+        "baseline_kind": "archive",
+        "baseline_archive": "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\baseline-src.tar.gz",
+        "baseline_sha256": "c0df9046b142cc5092da3b0bc0a15ab29414458e32811bd45636ab677f947aee",
+        "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6"
+      },
+      "baseline_run": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_inventory_query_uses_requested_date",
+          "-ra",
+          "--tb=short",
+          "--junitxml=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\package-accept-r2\\mutations\\INJ-05-baseline.xml"
+        ],
+        "exit_code": 0,
+        "seconds": 10.406
+      },
+      "baseline_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": ""
+      },
+      "mutant_sha256": "e82f159fc701b47c9ffd72a7b3e2af03e67a674ce94736b89a7f2e4b9e790aa6",
+      "mutant_run": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_inventory_query_uses_requested_date",
+          "-ra",
+          "--tb=short",
+          "--junitxml=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\package-accept-r2\\mutations\\INJ-05.xml"
+        ],
+        "exit_code": 1,
+        "seconds": 2.25
+      },
+      "mutant_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": "NameError: name 'unknown_date' is not defined\ntests\\test_lab4_injection_guards.py:14: in test_inventory_query_uses_requested_date\n    assert inventory_service.query(shop[\"room_type\"].id, day).inv_date == day\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\hotel\\m04_inventory\\service.py:47: in query\n    return self.ensure_row(conn, room_type_id, unknown_date)\n                                               ^^^^^^^^^^^^\nE   NameError: name 'unknown_date' is not defined"
+      },
+      "status": "verified",
+      "pylint": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pylint",
+          "src/hotel/m04_inventory/service.py",
+          "--rcfile=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\pyproject.toml",
+          "-f",
+          "json"
+        ],
+        "exit_code": 6,
+        "seconds": 5.156
+      },
+      "bandit": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "bandit",
+          "src/hotel/m04_inventory/service.py",
+          "-f",
+          "json"
+        ],
+        "exit_code": 1,
+        "seconds": 8.641
+      }
+    },
+    {
+      "id": "INJ-01",
+      "file": "src/hotel/m04_inventory/repository.py",
+      "test": "test_stock_boundary",
+      "expected_failure_contains": "assert",
+      "baseline": {
+        "baseline_kind": "archive",
+        "baseline_archive": "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\baseline-src.tar.gz",
+        "baseline_sha256": "c0df9046b142cc5092da3b0bc0a15ab29414458e32811bd45636ab677f947aee",
+        "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6"
+      },
+      "baseline_run": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_stock_boundary",
+          "-ra",
+          "--tb=short",
+          "--junitxml=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\package-accept-r2\\mutations\\INJ-01-baseline.xml"
+        ],
+        "exit_code": 0,
+        "seconds": 12.234
+      },
+      "baseline_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": ""
+      },
+      "mutant_sha256": "05c2959318fa329876b7005b39a6967074c068ac4290895b719b5f4fe8a15c9f",
+      "mutant_run": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_stock_boundary",
+          "-ra",
+          "--tb=short",
+          "--junitxml=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\package-accept-r2\\mutations\\INJ-01.xml"
+        ],
+        "exit_code": 1,
+        "seconds": 7.641
+      },
+      "mutant_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": "AssertionError: assert not True\n +  where True = reserve_online(<sqlite3.Connection object at 0x0000018A5A9B57B0>, 'rt_6585fd60261c', datetime.date(2026, 11, 20), 1)\n +    where reserve_online = <hotel.m04_inventory.service.InventoryService object at 0x0000018A5A98D880>.reserve_online\ntests\\test_lab4_injection_guards.py:22: in test_stock_boundary\n    assert not inventory_service.reserve_online(conn, rt, day, 1)\nE   AssertionError: assert not True\nE    +  where True = reserve_online(<sqlite3.Connection object at 0x0000018A5A9B57B0>, 'rt_6585fd60261c', datetime.date(2026, 11, 20), 1)\nE    +    where reserve_online = <hotel.m04_inventory.service.InventoryService object at 0x0000018A5A98D880>.reserve_online"
+      },
+      "status": "verified",
+      "pylint": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pylint",
+          "src/hotel/m04_inventory/repository.py",
+          "--rcfile=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\pyproject.toml",
+          "-f",
+          "json"
+        ],
+        "exit_code": 0,
+        "seconds": 5.703
+      },
+      "bandit": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "bandit",
+          "src/hotel/m04_inventory/repository.py",
+          "-f",
+          "json"
+        ],
+        "exit_code": 0,
+        "seconds": 2.469
+      }
+    },
+    {
+      "id": "INJ-02",
+      "file": "src/hotel/m09_audit/repository.py",
+      "test": "test_audit_filter_is_data_not_sql",
+      "expected_failure_contains": "Incorrect number of bindings supplied",
+      "baseline": {
+        "baseline_kind": "archive",
+        "baseline_archive": "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\baseline-src.tar.gz",
+        "baseline_sha256": "c0df9046b142cc5092da3b0bc0a15ab29414458e32811bd45636ab677f947aee",
+        "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6"
+      },
+      "baseline_run": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_audit_filter_is_data_not_sql",
+          "-ra",
+          "--tb=short",
+          "--junitxml=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\package-accept-r2\\mutations\\INJ-02-baseline.xml"
+        ],
+        "exit_code": 0,
+        "seconds": 6.141
+      },
+      "baseline_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": ""
+      },
+      "mutant_sha256": "1ce14541c328d6ef12acc95cdbd91bd3de7303995eb6f3b990ac170e5015c4af",
+      "mutant_run": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_audit_filter_is_data_not_sql",
+          "-ra",
+          "--tb=short",
+          "--junitxml=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\package-accept-r2\\mutations\\INJ-02.xml"
+        ],
+        "exit_code": 1,
+        "seconds": 6.406
+      },
+      "mutant_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": "sqlite3.ProgrammingError: Incorrect number of bindings supplied. The current statement uses 1, and there are 2 supplied.\ntests\\test_lab4_injection_guards.py:37: in test_audit_filter_is_data_not_sql\n    result = audit_service.query_audit(shop[\"front\"], action=\"x' OR 1=1 --\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\hotel\\m09_audit\\service.py:41: in query_audit\n    return AuditRepository(conn).list_entries(scope, params, action, limit)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc\\hotel\\m09_audit\\repository.py:38: in list_entries\n    rows = self.conn.execute(sql, tuple(query_params)).fetchall()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   sqlite3.ProgrammingError: Incorrect number of bindings supplied. The current statement uses 1, and there are 2 supplied."
+      },
+      "status": "verified",
+      "pylint": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pylint",
+          "src/hotel/m09_audit/repository.py",
+          "--rcfile=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\pyproject.toml",
+          "-f",
+          "json"
+        ],
+        "exit_code": 0,
+        "seconds": 6.391
+      },
+      "bandit": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "bandit",
+          "src/hotel/m09_audit/repository.py",
+          "-f",
+          "json"
+        ],
+        "exit_code": 1,
+        "seconds": 0.406
+      }
+    },
+    {
+      "id": "INJ-03",
+      "file": "src/hotel/m09_audit/service.py",
+      "test": "test_missing_deletion_is_business_error",
+      "expected_failure_contains": "AttributeError",
+      "baseline": {
+        "baseline_kind": "archive",
+        "baseline_archive": "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\baseline-src.tar.gz",
+        "baseline_sha256": "c0df9046b142cc5092da3b0bc0a15ab29414458e32811bd45636ab677f947aee",
+        "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6"
+      },
+      "baseline_run": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_missing_deletion_is_business_error",
+          "-ra",
+          "--tb=short",
+          "--junitxml=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\package-accept-r2\\mutations\\INJ-03-baseline.xml"
+        ],
+        "exit_code": 0,
+        "seconds": 1.297
+      },
+      "baseline_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": ""
+      },
+      "mutant_sha256": "b77c36d1bc964977b73d8f31450622e0086e244cc26a3326b51833e0c9103a3d",
+      "mutant_run": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_missing_deletion_is_business_error",
+          "-ra",
+          "--tb=short",
+          "--junitxml=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\package-accept-r2\\mutations\\INJ-03.xml"
+        ],
+        "exit_code": 1,
+        "seconds": 1.406
+      },
+      "mutant_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": "AttributeError: 'NoneType' object has no attribute 'area_id'\ntests\\test_lab4_injection_guards.py:43: in test_missing_deletion_is_business_error\n    audit_service.approve_deletion(shop[\"area_manager\"], \"missing\")\nsrc\\hotel\\m09_audit\\service.py:80: in approve_deletion\n    if request.area_id != actor.area_id:\n       ^^^^^^^^^^^^^^^\nE   AttributeError: 'NoneType' object has no attribute 'area_id'"
+      },
+      "status": "verified",
+      "pylint": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pylint",
+          "src/hotel/m09_audit/service.py",
+          "--rcfile=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\pyproject.toml",
+          "-f",
+          "json"
+        ],
+        "exit_code": 0,
+        "seconds": 1.485
+      },
+      "bandit": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "bandit",
+          "src/hotel/m09_audit/service.py",
+          "-f",
+          "json"
+        ],
+        "exit_code": 1,
+        "seconds": 0.359
+      }
+    },
+    {
+      "id": "INJ-04",
+      "file": "src/hotel/m10_notify/service.py",
+      "test": "test_foreign_store_notification_is_denied",
+      "expected_failure_contains": "DID NOT RAISE",
+      "baseline": {
+        "baseline_kind": "archive",
+        "baseline_archive": "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\baseline-src.tar.gz",
+        "baseline_sha256": "c0df9046b142cc5092da3b0bc0a15ab29414458e32811bd45636ab677f947aee",
+        "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6"
+      },
+      "baseline_run": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_foreign_store_notification_is_denied",
+          "-ra",
+          "--tb=short",
+          "--junitxml=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\package-accept-r2\\mutations\\INJ-04-baseline.xml"
+        ],
+        "exit_code": 0,
+        "seconds": 1.812
+      },
+      "baseline_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": ""
+      },
+      "mutant_sha256": "f145b4bf144f0820b82bd45dbbf68c8b040e84a7d26d4e85d08068155d2f4811",
+      "mutant_run": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_lab4_injection_guards.py::test_foreign_store_notification_is_denied",
+          "-ra",
+          "--tb=short",
+          "--junitxml=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\analyze\\package-accept-r2\\mutations\\INJ-04.xml"
+        ],
+        "exit_code": 1,
+        "seconds": 1.656
+      },
+      "mutant_junit": {
+        "target_found": true,
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "failure_text": "Failed: DID NOT RAISE PermissionDenied\ntests\\test_lab4_injection_guards.py:69: in test_foreign_store_notification_is_denied\n    with pytest.raises(PermissionDenied):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   Failed: DID NOT RAISE PermissionDenied"
+      },
+      "status": "verified",
+      "pylint": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pylint",
+          "src/hotel/m10_notify/service.py",
+          "--rcfile=C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\pyproject.toml",
+          "-f",
+          "json"
+        ],
+        "exit_code": 0,
+        "seconds": 1.516
+      },
+      "bandit": {
+        "command": [
+          "C:\\Users\\24214\\AppData\\Local\\Temp\\lab4accept2\\\u5b9e\u9a8c4_241220031_\u66f9\u7ee7\u8d24\\project\\.venv\\Scripts\\python.exe",
+          "-m",
+          "bandit",
+          "src/hotel/m10_notify/service.py",
+          "-f",
+          "json"
+        ],
+        "exit_code": 0,
+        "seconds": 0.391
+      }
+    }
+  ],
+  "all_verified": true
+}
