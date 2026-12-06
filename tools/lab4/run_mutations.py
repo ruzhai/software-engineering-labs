@@ -10,6 +10,7 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+BASELINE = "7f15722c7163fc6c275d9675a599d22b6674dbc6"
 CASES = [
     ("INJ-05", "src/hotel/m04_inventory/service.py", "test_inventory_query_uses_requested_date"),
     ("INJ-01", "src/hotel/m04_inventory/repository.py", "test_stock_boundary"),
@@ -38,16 +39,18 @@ def main():
     for case_id, filename, test in CASES:
         with tempfile.TemporaryDirectory(prefix="lab4-mutant-") as temp:
             copy = Path(temp)
-            # Reconstruct exactly HEAD, not the subsequently repaired source.
+            # Reconstruct the frozen baseline even after later repair commits.
             for folder in ("src", "tests"):
                 files = subprocess.check_output(
-                    ["git", "ls-files", folder], cwd=ROOT, text=True
+                    ["git", "ls-tree", "-r", "--name-only", BASELINE, "--", folder],
+                    cwd=ROOT,
+                    text=True,
                 ).splitlines()
                 for f in files:
                     target = copy / f
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_bytes(
-                        subprocess.check_output(["git", "show", "HEAD:" + f], cwd=ROOT)
+                        subprocess.check_output(["git", "show", BASELINE + ":" + f], cwd=ROOT)
                     )
             shutil.copy2(ROOT / "pyproject.toml", copy / "pyproject.toml")
             shutil.copy2(
