@@ -2,6 +2,8 @@
 
 当前权威解释见本轮连续执行记录与 report.md；intake 内为接手时原始材料，不作为当前结论。
 
+`records/recheck-20261206/` 保存收尾复验、两轮 CI 产物与无 Git 包验收记录。
+
 | 文件 | SHA-256 |
 |---|---|
 | `docs/process/lab4/records/current/.coverage` | `cfeff770fe3f91d357699306ff74c69bd81fb816167604e82db95d63f6af8fbf` |
@@ -63,12 +65,12 @@
 | `analyze/Bandit/current/natural.meta.json` | `8e1a7f87e53a0f960a22c69d8b8fa5142e482fe1b9c0789d8e67bef07043bac4` |
 | `analyze/Bandit/current/natural.stderr.txt` | `e12427b29236c5877c1ce4af0591147ee8c5cb45de59de1b7186477628299e24` |
 | `analyze/Bandit/current/natural.stdout.txt` | `44f6e743e169a1b753956efb7cbfcdf29f2dd48698f789d271dc18df2d45cba1` |
-| `analyze/Bandit/false_positive.json` | `a8eabc4390a7245f0f5eabad661ae1f6f150d2b2630f3df8da8f7aed2c626d95` |
+| `analyze/Bandit/false_positive.json` | `b676431b2c4da9d31ad56c5a0166e4d29fea98f6bc53ace3024fcc15b498b82e` |
 | `analyze/Bandit/pending.json` | `a610dbd3d8a6439ba66c7f8472f0204152187838c732434b4b5c093ca6e4436d` |
 | `analyze/Bandit/raw/bandit-version.txt` | `d6c004b5f349332545ba2159947ae803b36e7cc8f901f675ea58c756dd192592` |
 | `analyze/Bandit/raw/bandit.json` | `a3b671a9b08793d8aa07706adc358be256d70fb87d6392b349fefb61f4d6ea8f` |
 | `analyze/Bandit/raw/bandit.stderr` | `959b285cb740c19722fd63e0bb20e9a60f77fd90e2740d4ed87a923444df3823` |
-| `analyze/Bandit/true_positive.json` | `14a27d0ecc5eb0dd703e01637c1968921c10105a23255548c00e5ddf0dfde36e` |
+| `analyze/Bandit/true_positive.json` | `f3048fe74f6e4db021324cbcb63f986b114e06152e3bd597e1feb8282720873b` |
 | `analyze/baseline-src.md` | `db6f2b8e13de7e4432483266d01d91512a50c7c33523864658498d58dfc0b7f9` |
 | `analyze/baseline-src.tar.gz` | `c0df9046b142cc5092da3b0bc0a15ab29414458e32811bd45636ab677f947aee` |
 | `analyze/ESBMC/c-good-supported.meta.json` | `041bfb76db071974900a87ab94d12fefef0577a15a4589528728acb240f1b31c` |
@@ -106,6 +108,8 @@
 | `analyze/fuzz/corpus/negative` | `1bad6b8cf97131fceab8543e81f7757195fbb1d36b376ee994ad1cf17699c464` |
 | `analyze/fuzz/corpus/one` | `6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b` |
 | `analyze/fuzz/corpus/overflow` | `c5c29af0c2b1ba23907ca40686689919361601e7740335050476b290f2f87ee8` |
+| `analyze/fuzz/corpus/oversell-3` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
+| `analyze/fuzz/corpus/seq-1-1-1` | `09d6d1a6e92f6e82e7635aa1ff2309057e3c640cf8347f35cc8b6015989f986b` |
 | `analyze/fuzz/corpus/zero` | `5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9` |
 | `analyze/fuzz/crashes/crash-d19055ecd1c9cab3f516f9888c7ca206d006231c` | `c5c29af0c2b1ba23907ca40686689919361601e7740335050476b290f2f87ee8` |
 | `analyze/fuzz/fixed-campaign.meta.json` | `9adecb9506284ed9437ec0f2eabf2b6e968db5579ff7ad242c9d25a737dbab24` |
@@ -148,9 +152,10 @@
 | `analyze/intake-20261206/src__hotel__m10_notify__service.py.patch` | `694763a3c321be101c35e9dbedb5be2b69c49f7438d3a323f1cdfb35daeac3cd` |
 | `analyze/LLM/current-audit.md` | `b05508fbd43d7f394f3908dd612e3f58eee1e423cbad8445d086bfbff70f89f0` |
 | `analyze/LLM/false_positive.json` | `e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f` |
+| `analyze/LLM/pending.json` | `812843eb93a2a5d0f4e7eff13f25f7f790269cff94f0d51f81c8d316f9e64c08` |
 | `analyze/LLM/prompt.md` | `79bcbcf4aa837f373210e3facc2ebf75fa803341b1c47338786b7395760d618d` |
 | `analyze/LLM/raw-response.md` | `92f9499ece552e359431f559493753803416f202b08efa8b02e0fbee1aaac0f2` |
-| `analyze/LLM/true_positive.json` | `d558089a67738091681658efe479e8c843f482ff1e04e24c09348aebc160090f` |
+| `analyze/LLM/true_positive.json` | `bdb2868faed608b9db28ab86057c4d3157f5e940607da70a5241d14a2eb7c850` |
 | `analyze/mutations/INJ-01-bandit.stderr.txt` | `e12427b29236c5877c1ce4af0591147ee8c5cb45de59de1b7186477628299e24` |
 | `analyze/mutations/INJ-01-bandit.stdout.txt` | `a694352cbfed11cc86af7562d04a5706f6e69848239041d6ef05970e49666cf3` |
 | `analyze/mutations/INJ-01-pylint.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
@@ -205,21 +210,40 @@
 | `analyze/Pylint/raw/pylint-version.txt` | `f5a3777880d3c247baee1f92b89eea791beb714dea2c59af00f57f12fc761640` |
 | `analyze/Pylint/raw/pylint.json` | `a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f` |
 | `analyze/Pylint/raw/pylint.stderr` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
-| `analyze/Pylint/true_positive.json` | `48180a247060acbf17ae965edced78863303071b662da65cc49dc9077f5601a7` |
-| `analyze/待核验候选.md` | `7bbecd9ec725e7a2027eabecf025850dc0436d3a00d7316bd70bd303791dde7a` |
-
-## 本轮补强（recheck-20261206）
-
-| 文件 | SHA-256 |
-|---|---|
+| `analyze/Pylint/true_positive.json` | `14e64e43c4f981814e003a111670142ebd8f9db158dbe9c835b2e309e598e755` |
 | `analyze/recheck-20261206/bandit-natural.json` | `b49f99ecee6b0b02908c2578af2a6f509dff6e4b4341d02238c8f70c4b549085` |
-| `analyze/recheck-20261206/build_matrix.py` | `8f7d40b540de98d3fe0e42fab219a97a43ec6a678e39c035b9c526a0811fbd13` |
+| `analyze/recheck-20261206/build_matrix.py` | `d66be3c13a0318b54ef51df223a165f594cdf7c580300cc7963c82b32837e261` |
 | `analyze/recheck-20261206/fuzz-mutation/baseline.stderr.txt` | `9227c072dcfed32a08220fc4e509991985aaf7daa26196cb2444efa15e9db574` |
 | `analyze/recheck-20261206/fuzz-mutation/baseline.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `analyze/recheck-20261206/fuzz-mutation/mutant-artifacts/4e07408562bedb8b` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
 | `analyze/recheck-20261206/fuzz-mutation/mutant.stderr.txt` | `eec0b5d8a210ce4d48d5bd75d1b821ed9377671550546bfd846628cfab73ab1c` |
 | `analyze/recheck-20261206/fuzz-mutation/mutant.stdout.txt` | `6fab7c9543cbd786b9043608ab92f3216b6df440adb4bf694a583c1511cf26ce` |
 | `analyze/recheck-20261206/fuzz-mutation/summary.json` | `969c53a515844e51c198b321c7fb4554a49d21a63689131f2baead0350201159` |
+| `analyze/recheck-20261206/fuzz-mutation-r3/baseline-fuzz_inventory.stderr.txt` | `ddca1933547c83769cb82d9bcddcbbd7af0af3129b9d32d7b791330e28bf8adb` |
+| `analyze/recheck-20261206/fuzz-mutation-r3/baseline-fuzz_inventory.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `analyze/recheck-20261206/fuzz-mutation-r3/baseline-fuzz_numeric.stderr.txt` | `17ed26dd5a140f20b3b1e7f5b9371aed1cefef5e2f10fe71e8384a4c9c2ef4aa` |
+| `analyze/recheck-20261206/fuzz-mutation-r3/baseline-fuzz_numeric.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `analyze/recheck-20261206/fuzz-mutation-r3/mutant-fuzz_inventory-artifacts/4e07408562bedb8b` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
+| `analyze/recheck-20261206/fuzz-mutation-r3/mutant-fuzz_inventory.stderr.txt` | `0834810ad8c0236341f8cd5fd768117f948cf516472fbefb631e828fb060d2a8` |
+| `analyze/recheck-20261206/fuzz-mutation-r3/mutant-fuzz_inventory.stdout.txt` | `2fcc13f8dbbe5a0de67b9d5a275cc6394eb36d4a9b20d3f1aebbec0623650c2f` |
+| `analyze/recheck-20261206/fuzz-mutation-r3/mutant-fuzz_numeric-artifacts/4e07408562bedb8b` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
+| `analyze/recheck-20261206/fuzz-mutation-r3/mutant-fuzz_numeric.stderr.txt` | `9a05bb7d0298d56648494136bc3052b9e62c2d659150714fd7ead009396594e1` |
+| `analyze/recheck-20261206/fuzz-mutation-r3/mutant-fuzz_numeric.stdout.txt` | `0f297b5d9fbeccbcf5a9d9d9c40c4c5c7d571d926a9e8a6e0d14354aa09097d3` |
+| `analyze/recheck-20261206/fuzz-mutation-r3/summary.json` | `2a2420c439af6f80be3c6b1e7f911912b02bba033ba98d32c62abd35f5fc4004` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/baseline-fuzz_inventory.stderr.txt` | `cb05397ea03af7e4b81792d5d68abe5d9bfbba396cd9b1356cfd52d31f86c8f3` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/baseline-fuzz_inventory.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/baseline-fuzz_numeric.stderr.txt` | `dce6627e28cd0aecf3000fb63e5111a464e9f4a95fea1424513a150a3492be6b` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/baseline-fuzz_numeric.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_inventory-artifacts/4e07408562bedb8b` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_inventory.stderr.txt` | `3c86efe1452f45eb89e03548f5b1e1dccce9646bacd6e0dab83ad77ad6f1c856` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_inventory.stdout.txt` | `5de8328739997d731b8704357f74921651688d9ce16d95b2013c7fbab6190f15` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_numeric-artifacts/4e07408562bedb8b` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_numeric.stderr.txt` | `0959bc99d348cd5dc1a5130f4ec83646dd4d3dbafa592bf8ebf91f646ba4d6cd` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_numeric.stdout.txt` | `1e98d9017e3fbeb8519ca3db457eabeb5e71d4ad164edcff7aa7c9dd84fc6efa` |
+| `analyze/recheck-20261206/fuzz-mutation-shared/summary.json` | `32ebf3509b7a5a38365987e03137d772b6e7625ec2fa076369e8aa62a179df0b` |
+| `analyze/recheck-20261206/fuzz-numeric-counts/meta.json` | `0ffefd4c8ff861f54a7ab28cf92de5ff21aa145bf8dce2ed6872bed50e34e23c` |
+| `analyze/recheck-20261206/fuzz-numeric-counts/stderr.txt` | `0b5b48152f554b29b8d28f903504745c8c35f72799a7a2ecbe8fe4ad295cb4de` |
+| `analyze/recheck-20261206/fuzz-numeric-counts/stdout.txt` | `72494f4fa31d14cf47f7dfa21667016dcdfef9dcb64d9b8684b4f71b0038cfcf` |
 | `analyze/recheck-20261206/llm/INJ-01.answer.json` | `64b2b68b5afc9884aaea35ffb9924725c35864508e45dd9cd97ad6f46dc4b83b` |
 | `analyze/recheck-20261206/llm/INJ-02.answer.json` | `8e382329ed92f14a718d7c6f9b3fed185d7e89883c41a953740203d279795f4d` |
 | `analyze/recheck-20261206/llm/INJ-03.answer.json` | `fb9ea270ab46dc968bb95903a2b0c869d1bc201d2b23cf735b22e70557800908` |
@@ -280,8 +304,12 @@
 | `analyze/recheck-20261206/mutations/INJ-05.xml` | `320796b1d10d32b20da95226b5824176d29ea568087e5227f8832c2cb3ac50c7` |
 | `analyze/recheck-20261206/mutations/summary.json` | `93d530a6437684fbebfa855f6e940da4c51ad90669cd1355fbed6996976bff3e` |
 | `analyze/recheck-20261206/pylint-natural.json` | `a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f` |
-| `analyze/recheck-20261206/unified-matrix.json` | `ff2416f414ab0b5bfcbc5ae89f98f66d9a87c8c104e102f6ec524fc40c02c9f3` |
-| `analyze/recheck-20261206/unified-matrix.md` | `25d4b9248ca0288ca63b9b0ab4e4bf3d7392109607ed7350e0972ae70483df29` |
+| `analyze/recheck-20261206/timeout-tree-test/pytest.meta.json` | `b3edc90feeed1573b52e9c1904454b21ab3e80d48c62e181a23ceebb2eea52bc` |
+| `analyze/recheck-20261206/timeout-tree-test/pytest.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `analyze/recheck-20261206/timeout-tree-test/pytest.stdout.txt` | `914192d0b998765b000418f37d07a01536c2ae674628eb5a10b106f2b50ebb92` |
+| `analyze/recheck-20261206/unified-matrix.json` | `b80e6f2653a4d784310c4fb606cad487773f0a03b6ef331be7d8f6a2d2ddfa2b` |
+| `analyze/recheck-20261206/unified-matrix.md` | `e90d37b9fcb6b8de8455b8f8168aa264f752ce3a33a0cd92850b4be2441907e6` |
+| `analyze/待核验候选.md` | `9a4b170ca8068867fa6dbd0e946ff05f6a1b5e72679be7f82bd082650868eeb1` |
 | `docs/process/lab4/records/recheck-20261206/.coverage` | `afe5e01cee8011ab1e4d6c2974724502d29d7dfa7eb83f998a618cbfa0aad8fc` |
 | `docs/process/lab4/records/recheck-20261206/adjacent-regression.meta.json` | `6ce8c83d9f7f40fcaa815c5602ddbc4a37aa62fde09486f72a72a092b3530c94` |
 | `docs/process/lab4/records/recheck-20261206/adjacent-regression.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
@@ -293,6 +321,13 @@
 | `docs/process/lab4/records/recheck-20261206/ci-47623566690/junit-business/junit-business.xml` | `b7b350d53f8845df91a7d495e70e1a83f251fe8ca357371148f04dfb88d14b6c` |
 | `docs/process/lab4/records/recheck-20261206/ci-47623566690/junit-ui/junit-ui.xml` | `162cbcb703c23580ed86baa19b2b25196242a67e0a091deb20e4ac177528deaf` |
 | `docs/process/lab4/records/recheck-20261206/ci-47623566690/run.json` | `b59cd91dac61d41a65ffa59f4a1e1ac531d057fe0a6bc5495ac84696f836e9eb` |
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/fuzz-smoke/fuzz.stderr.txt` | `ca9ede9ef24408f8669ac25b0c42f57f21a3b143c61b311cc0b71aeb9314ed2b` |
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/fuzz-smoke/fuzz.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-business/coverage.json` | `cd85d14d0fcdcbedb5bb9ff0b36dfcf169952fce8e1cc246b5d9126acf407515` |
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-business/coverage.xml` | `7ace7e247cf0bf7c39c530f35f4272a2792c73ead9ede08e3071ab9812d1d02a` |
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-business/junit-business.xml` | `d227df9a5b5357617d3046ad17c5610be5d8d79240aef4afea0fd49da4b74f91` |
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-ui/junit-ui.xml` | `560c4e938db16ca2f442ac12bd6a2c84f4eda51ab7db3462be60d8638c367f63` |
+| `docs/process/lab4/records/recheck-20261206/ci-47641127323/run.json` | `31dd8684a9a6fc0a2474e42ec1ef349d78527ab805f024791bcc0ec085b0d2ed` |
 | `docs/process/lab4/records/recheck-20261206/coverage-full.meta.json` | `12d7b85ed8e291aa55506e3ab0ee29bf84053aecd53926bf870b3039f036220f` |
 | `docs/process/lab4/records/recheck-20261206/coverage-full.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `docs/process/lab4/records/recheck-20261206/coverage-full.stdout.txt` | `3a9ccc7259a80083dd3a58f28dc5b5aeb463a933ce5c06c57ef709c4bc7f7ae0` |
@@ -343,58 +378,107 @@
 | `docs/process/lab4/records/recheck-20261206/package-accept/mutations.log` | `b55d28537a17d5b9a8546a9680ec445b34a8bdd9a3a0195888cbc826ab63a29d` |
 | `docs/process/lab4/records/recheck-20261206/package-accept/pytest.log` | `0648e1a73b470f0033844decd1696509a51737f068b5d6bf106f99bf4a8e26e8` |
 | `docs/process/lab4/records/recheck-20261206/package-accept/replay.log` | `fdf486f0885be48d675a9ab774cd1da8398d59f129e09d2775fda48b8137adf8` |
-| `docs/process/lab4/records/recheck-20261206/result-summary.json` | `a228650058e0df09e32e124241d45a8002d31f58e9bc1a738508b311a62ac656` |
-
-## 收尾追加（2026-12-06）
-
-共享模糊断言、超时进程树验收与证据判定修订。上一轮 `fuzz-mutation/` 记录保留不动，新结果写入 `fuzz-mutation-shared/`。
-
-| 文件 | SHA-256 |
-|---|---|
-| `analyze/Bandit/false_positive.json` | `a8eabc4390a7245f0f5eabad661ae1f6f150d2b2630f3df8da8f7aed2c626d95` |
-| `analyze/LLM/false_positive.json` | `e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f` |
-| `analyze/LLM/pending.json` | `b7ce70c7457a31a02158339b8a53b13b65847805d460dd3276181c96373b6f9e` |
-| `analyze/recheck-20261206/fuzz-mutation-shared/baseline-fuzz_inventory.stderr.txt` | `cb05397ea03af7e4b81792d5d68abe5d9bfbba396cd9b1356cfd52d31f86c8f3` |
-| `analyze/recheck-20261206/fuzz-mutation-shared/baseline-fuzz_inventory.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
-| `analyze/recheck-20261206/fuzz-mutation-shared/baseline-fuzz_numeric.stderr.txt` | `dce6627e28cd0aecf3000fb63e5111a464e9f4a95fea1424513a150a3492be6b` |
-| `analyze/recheck-20261206/fuzz-mutation-shared/baseline-fuzz_numeric.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
-| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_inventory-artifacts/4e07408562bedb8b` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
-| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_inventory.stderr.txt` | `3c86efe1452f45eb89e03548f5b1e1dccce9646bacd6e0dab83ad77ad6f1c856` |
-| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_inventory.stdout.txt` | `5de8328739997d731b8704357f74921651688d9ce16d95b2013c7fbab6190f15` |
-| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_numeric-artifacts/4e07408562bedb8b` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
-| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_numeric.stderr.txt` | `0959bc99d348cd5dc1a5130f4ec83646dd4d3dbafa592bf8ebf91f646ba4d6cd` |
-| `analyze/recheck-20261206/fuzz-mutation-shared/mutant-fuzz_numeric.stdout.txt` | `1e98d9017e3fbeb8519ca3db457eabeb5e71d4ad164edcff7aa7c9dd84fc6efa` |
-| `analyze/recheck-20261206/fuzz-mutation-shared/summary.json` | `32ebf3509b7a5a38365987e03137d772b6e7625ec2fa076369e8aa62a179df0b` |
-| `analyze/recheck-20261206/timeout-tree-test/pytest.meta.json` | `b3edc90feeed1573b52e9c1904454b21ab3e80d48c62e181a23ceebb2eea52bc` |
-| `analyze/recheck-20261206/timeout-tree-test/pytest.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
-| `analyze/recheck-20261206/timeout-tree-test/pytest.stdout.txt` | `914192d0b998765b000418f37d07a01536c2ae674628eb5a10b106f2b50ebb92` |
-| `analyze/recheck-20261206/unified-matrix.json` | `ff2416f414ab0b5bfcbc5ae89f98f66d9a87c8c104e102f6ec524fc40c02c9f3` |
-| `analyze/recheck-20261206/unified-matrix.md` | `25d4b9248ca0288ca63b9b0ab4e4bf3d7392109607ed7350e0972ae70483df29` |
-| `analyze/待核验候选.md` | `7bbecd9ec725e7a2027eabecf025850dc0436d3a00d7316bd70bd303791dde7a` |
-| `tools/lab4/fuzz_inventory.py` | `834172b53a30eac814d2f44a0432bbcc056ec535573c7558fce0706739999ca8` |
-| `tools/lab4/fuzz_mutation_check.py` | `50e058d1eb4b510a8f9254578b205d9574d8f378b9525020c24c81e6f50695a5` |
-| `tools/lab4/fuzz_numeric.py` | `de6819c411ec8996b75170cee4a375ce06653b8ff86c18e98805f29a417ba2bb` |
-| `tools/lab4/run_evidence.py` | `dcc042692002502306d05bec4db4fc920d89be3f7193a690e23774aab08898c2` |
-| `tools/lab4/test_process_tree_timeout.py` | `e1c58fe373841cf4f62e53828de736e7a1b63692aafc826aba706e93b008a43a` |
 | `docs/process/lab4/records/recheck-20261206/package-accept-r2/acceptance.json` | `a9bbb02134cf3127368475f8e5cc1c4a9696d68e086c34beeb2ef90d2a776e74` |
-| `docs/process/lab4/records/recheck-20261206/package-accept-r2/pytest.meta.json` | `69ab507af08c106d5b42b7d0a789b6d0dd4694cca6c3717023b60c5c7afd9330` |
-| `docs/process/lab4/records/recheck-20261206/package-accept-r2/pytest.stdout.txt` | `b4ed52ebdea9f32a8bcff13722dee9b8776a2fbce659aff98c05730caae8959d` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/.coverage` | `7e2980a9a5d7a6a5c8c6331a05b933ca95a22b6e59bd601896f70df704588438` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/check-coverage.meta.json` | `8cdfcdb348cf5c4bd5e279eced947c35883e01de96d268ba9e13206acd1021f7` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/check-coverage.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/check-coverage.stdout.txt` | `0a2572e8f7bf0102ea29fc06b076de1fc81d93cd606845b004668a1c7cb858b9` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/coverage-json.meta.json` | `752dbc5b419b2bfac070ad51e716cb8814fa7fc511d34381c8ea92886ff831b8` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/coverage-json.stderr.txt` | `f8f4729e762e3bf1dbce67d79af2b8820b9af10cb1d6caca7420a2ca0922c58b` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/coverage-json.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/coverage-report.meta.json` | `547a1f54f2e653a06f338b2d3d875a80d04ec6e6b8e5ec7a267b1b1a80fac8a3` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/coverage-report.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/coverage-report.stdout.txt` | `fe9ab5e125e64c8455b05d96f9d44728a596d5694d465f70e9a73d343abf0294` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/coverage-run.meta.json` | `029ef92abb2a44646cf974d5f9600b29347d389badbe11f8ea850c1054db94d1` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/coverage-run.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/coverage-run.stdout.txt` | `b4ed52ebdea9f32a8bcff13722dee9b8776a2fbce659aff98c05730caae8959d` |
 | `docs/process/lab4/records/recheck-20261206/package-accept-r2/coverage/coverage.json` | `110df13554b53c0290192dc003baef95e1fcc1b7cd39c66803c12e02f171b105` |
-| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/summary.json` | `83dd7dc76e2af4c9e3368daa3d16b5fa82922f9bae5300ac10175af5a3ba14f1` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation/baseline-fuzz_inventory.stderr.txt` | `077e343c88f679941fe9b1328c17815f4cd6bc5911aa82416c23a0911d16f454` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation/baseline-fuzz_inventory.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation/baseline-fuzz_numeric.stderr.txt` | `4fd7984219ff31440c5e52b4033ad469038b39e29bc513fb9f58c7cd01de1ee7` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation/baseline-fuzz_numeric.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation/mutant-fuzz_inventory-artifacts/4e07408562bedb8b` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation/mutant-fuzz_inventory.stderr.txt` | `015e46e12eb5e10c12d3aa92bc8a3b3d428f0cd36a2de317dddf7caeae836e66` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation/mutant-fuzz_inventory.stdout.txt` | `c324c964595c627b87377dde0ad6d14611e8396b306340e5585c19dbb5e0b342` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation/mutant-fuzz_numeric-artifacts/4e07408562bedb8b` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation/mutant-fuzz_numeric.stderr.txt` | `3806ec0d9085954f1fb51000532b5a5088cc136d67c621667e628bb1870ac47c` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation/mutant-fuzz_numeric.stdout.txt` | `0cd481bca7ab65af2e2e9d1db8d1f298eb031b71fc7b678fb0af088cc54a198c` |
 | `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation/summary.json` | `864f1d8b57dc569fe24a4ecf1847d6847509e467f6bd1bbf947de56d3ab77351` |
-| `docs/process/lab4/交付清单.md` | `c6091a94773af7dd494e8c36f790b7e8d27b500e4229f7bfc9c8d2a8e00aebc9` |
-
-## 最终 CI 追加（2026-12-06）
-
-提交 `d87d694` 的 [run 47641127323](https://github.com/ruzhai/software-engineering-labs/actions/runs/47641127323) 三任务成功（业务 204、Tk 18、Atheris 冒烟）；上一轮 `ci-47623566690/` 保留不动。
-
-| 文件 | SHA-256 |
-|---|---|
-| `docs/process/lab4/records/recheck-20261206/ci-47641127323/run.json` | `31dd8684a9a6fc0a2474e42ec1ef349d78527ab805f024791bcc0ec085b0d2ed` |
-| `docs/process/lab4/records/recheck-20261206/ci-47641127323/fuzz-smoke/fuzz.stderr.txt` | `ca9ede9ef24408f8669ac25b0c42f57f21a3b143c61b311cc0b71aeb9314ed2b` |
-| `docs/process/lab4/records/recheck-20261206/ci-47641127323/fuzz-smoke/fuzz.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
-| `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-business/coverage.json` | `cd85d14d0fcdcbedb5bb9ff0b36dfcf169952fce8e1cc246b5d9126acf407515` |
-| `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-business/coverage.xml` | `7ace7e247cf0bf7c39c530f35f4272a2792c73ead9ede08e3071ab9812d1d02a` |
-| `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-business/junit-business.xml` | `d227df9a5b5357617d3046ad17c5610be5d8d79240aef4afea0fd49da4b74f91` |
-| `docs/process/lab4/records/recheck-20261206/ci-47641127323/junit-ui/junit-ui.xml` | `560c4e938db16ca2f442ac12bd6a2c84f4eda51ab7db3462be60d8638c367f63` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation.meta.json` | `41e83da6e81c7f7f56426e7b754616c49bad78a4143ec80d3336107e93455bcc` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/fuzz-mutation.stdout.txt` | `822f9c3c1e960069c3e38d6cdca8e7c0cca70501e03ac302da2a31111bf3655d` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-01-bandit.stderr.txt` | `e12427b29236c5877c1ce4af0591147ee8c5cb45de59de1b7186477628299e24` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-01-bandit.stdout.txt` | `293d8a8e8bda9bd35691f7ab4fd50650a8c8a565bb40d574b953395eeb9bf795` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-01-baseline.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-01-baseline.stdout.txt` | `d025e667db8f5bb8c937b783f19dc92e20a694ef7f3318113e5ddc3d14be2363` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-01-baseline.xml` | `2c295db8ecd0ff41078f59a6635dac412086445be4dabe7b3b213c04b345a07f` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-01-pylint.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-01-pylint.stdout.txt` | `a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-01-pytest.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-01-pytest.stdout.txt` | `cbf6f316ed7c945aed1ff2c65533e122cfd7d5adea2d57fc096996c3605873d2` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-01.xml` | `2b68e5de3fac26a968704bbcbb663afbf71dbee263ff75a5e9e0404ded5cc7ec` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-02-bandit.stderr.txt` | `e12427b29236c5877c1ce4af0591147ee8c5cb45de59de1b7186477628299e24` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-02-bandit.stdout.txt` | `ebee40af3c89a2574927d8c5dfe2e479eb420b7673de93b40b97a88ae8a5e883` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-02-baseline.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-02-baseline.stdout.txt` | `bc719ea142cb737865596461b3bcc2cba08341d5b5f8cfedc6806247594771b2` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-02-baseline.xml` | `23f6a4ca1be02f8dd87e8198c24ecd906dbbf11a91f640279fe22849fae88a8a` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-02-pylint.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-02-pylint.stdout.txt` | `a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-02-pytest.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-02-pytest.stdout.txt` | `5b25f70a2db4e72387880d25d8772e2e1665b302de28f7f62d5a6e7cee07c228` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-02.xml` | `cc1cddda873c668847f05979af0dd30527255cb758defe6be571af8f020cf9e1` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-03-bandit.stderr.txt` | `e12427b29236c5877c1ce4af0591147ee8c5cb45de59de1b7186477628299e24` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-03-bandit.stdout.txt` | `4f543f4f761f36dce72b2109fa977af4ab2cb2a065db018af633ca42c9e973f6` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-03-baseline.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-03-baseline.stdout.txt` | `779feb861d7f77335d0f1fe9e218c12a3bdc6f7a067807bdace745133df6a194` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-03-baseline.xml` | `4dd323bcb5be6d46491d71024325cc134aad47964e722963d437744b00f5befc` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-03-pylint.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-03-pylint.stdout.txt` | `a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-03-pytest.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-03-pytest.stdout.txt` | `c400e95ca6b6bb9fa50d686ef4a3c81afb0b25c2b78eaa83b7063faca91f095b` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-03.xml` | `cbfd85fc778583e57d61e4bfd54aadab1be89f621d0124c9fad2dcc8b4d70c13` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-04-bandit.stderr.txt` | `e12427b29236c5877c1ce4af0591147ee8c5cb45de59de1b7186477628299e24` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-04-bandit.stdout.txt` | `4c8d63379ebd025682a2ff1e25db798db76227b7b1eaa830025e5e039251815d` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-04-baseline.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-04-baseline.stdout.txt` | `1e1fcccfb22688cc0923f68aef046b36d8e1054bcf52c783ee41a468d49f2ac0` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-04-baseline.xml` | `bbcc922f84583f0c8073d2061c7e2059d422b92e16483d665f1d7c7ba14b8bb8` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-04-pylint.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-04-pylint.stdout.txt` | `a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-04-pytest.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-04-pytest.stdout.txt` | `815a28127f8d9aa5291cc081e787b61bc3f4d9a9c33044dc01797a233dd8358b` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-04.xml` | `c38d0a253b64bef9595047b02b379d155cfaba8d8dc37028cd8d17b48d4f059c` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-05-bandit.stderr.txt` | `e12427b29236c5877c1ce4af0591147ee8c5cb45de59de1b7186477628299e24` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-05-bandit.stdout.txt` | `7c4ac73dd17ddd5a3aee244adce65e9ef952292aad577961b19195ce72646e8d` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-05-baseline.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-05-baseline.stdout.txt` | `0f825df5d39a1f5bddbcbfee5377958141f705f358b0973767c064ed6505b4ba` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-05-baseline.xml` | `90cd44a8b3033e845e5ec95672a30c4e03f2bd040aa5b5562add83479e882805` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-05-pylint.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-05-pylint.stdout.txt` | `3dd2168ef4927d812cbafdfcf2ef22f3cb20f7932cc769454280be1c41c4e9a0` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-05-pytest.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-05-pytest.stdout.txt` | `9e2bd353bace53c200107d37e8cb3d0bc9c3a3df70cb32dbbbd32f56705d8767` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-05-source.py` | `e82f159fc701b47c9ffd72a7b3e2af03e67a674ce94736b89a7f2e4b9e790aa6` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/INJ-05.xml` | `6c1bb85c27c4b18b07d77f524d385aea8c9e5f531700fe7541a430f3babf17cd` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations/summary.json` | `83dd7dc76e2af4c9e3368daa3d16b5fa82922f9bae5300ac10175af5a3ba14f1` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations.meta.json` | `724616c83b0f9196bf574f0006b462c7f45bbafe4c329196d779ce50f4903a61` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/mutations.stdout.txt` | `b55d28537a17d5b9a8546a9680ec445b34a8bdd9a3a0195888cbc826ab63a29d` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/pytest.meta.json` | `69ab507af08c106d5b42b7d0a789b6d0dd4694cca6c3717023b60c5c7afd9330` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/pytest.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/pytest.stdout.txt` | `b4ed52ebdea9f32a8bcff13722dee9b8776a2fbce659aff98c05730caae8959d` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/replay.meta.json` | `3b81a575b256c66312b54092bb3593b4cff7a34132903f0477c11a96b684b71f` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/replay.stderr.txt` | `57139522522339029eb4e04df53e23c74492857fe8a14c73cabf060a1fe95e30` |
+| `docs/process/lab4/records/recheck-20261206/package-accept-r2/replay.stdout.txt` | `405aa6172a25dff58f174b1a1140b80843bb29b3f44fcc5f3a6cb857d45e3619` |
+| `docs/process/lab4/records/recheck-20261206/result-summary.json` | `a228650058e0df09e32e124241d45a8002d31f58e9bc1a738508b311a62ac656` |
+| `tools/lab4/build_submission.py` | `eaa49262ee046b849ba0a07c2ab5a8ef11b2ecfd5650e178ca792bc641f7e19a` |
+| `tools/lab4/check_coverage.py` | `40b388dcdd44e8556d96b8c4860038ec03338dfc89bd815d9d902431a3c09a48` |
+| `tools/lab4/common.py` | `5faff79800b0e6eb8bb6db3c74ec9772bf9857f5c2d1ed46ea66f949cc79e80d` |
+| `tools/lab4/fuzz_inventory.py` | `06fb0c1b5f70b4ead42771c43e643b239213bf4b3f751b6029b571692d062f0b` |
+| `tools/lab4/fuzz_mutation_check.py` | `50e058d1eb4b510a8f9254578b205d9574d8f378b9525020c24c81e6f50695a5` |
+| `tools/lab4/fuzz_numeric.py` | `2d39e7961fd83b4446d5f87cf73bcd79d08775192208de5484db0485605bdba8` |
+| `tools/lab4/replay_formal_counterexample.py` | `5c1465982420f13d49279ce38a789c8dfa5f13fc38e69f687b9e80b858eddad1` |
+| `tools/lab4/replay_fuzz_baseline.py` | `db9b873cdb5ce0fb1d97d75917354eab33609240ce40222c5a9599cafb2efc5a` |
+| `tools/lab4/run_evidence.py` | `d982d1d8cd67ac9939fb51774bceda8726986bd30bd84a2aecddb79a70023226` |
+| `tools/lab4/run_mutations.py` | `f8a536bee9679d1da7edd948a98935bb4ab008593f1d7dba15701bc8cf591d65` |
+| `tools/lab4/test_process_tree_timeout.py` | `d67fa4cd9975d15366edfc4175944505dd13ac32e8553232b32bdb559e5c7cdf` |
+| `tools/lab4/write_results.py` | `7ceb3ccdb17539dfaf67a0cd820f4e7e660a207da4ca8b34a64d0900141c4fce` |
+| `docs/process/lab4/交付清单.md` | `f02eda03d4dcb3d12ab3bf187651d739e5d1798abb0c47c814d941c45376afe2` |

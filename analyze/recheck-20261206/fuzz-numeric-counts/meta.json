@@ -1,0 +1,22 @@
+{
+  "command": [
+    "wsl",
+    "-d",
+    "Ubuntu",
+    "--cd",
+    "/mnt/d/桌面放置/大三上/软件工程",
+    "--",
+    "/opt/hotel-lab4-venv/bin/python",
+    "tools/lab4/fuzz_numeric.py",
+    "-runs=100000"
+  ],
+  "exit_code": 0,
+  "counts": {
+    "calls": 100000,
+    "parsed_integer": 80985,
+    "sqlite_attempts": 26868,
+    "business_rejections": 54117
+  },
+  "check": "parsed_integer == sqlite_attempts + business_rejections",
+  "note": "check_reservation 返回 business_rejection 后由 fuzz_numeric 单独计数，无效数量不再计入 sqlite_attempts。"
+}

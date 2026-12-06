@@ -8,7 +8,7 @@
     "CWE": "CWE-89",
     "origin": "injected:INJ-02",
     "status": "TP",
-    "reason": "B608 在自然版本同一第 32 行构造点也存在；工具没有新增告警，因此不声称精准识别新增注入。只能说明“该查询被标记为动态构造”，变异版本的实际可利用性由 INJ-02 guard 复现。",
+    "reason": "整个查询后续拼入外部 action，guard 观察到注入值改变 SQL 文本并导致绑定数不匹配。重要限制：B608 在自然版本同一构造点也存在，工具没有新增告警；本次只证明查询报错，未证明成功越权读取。",
     "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
     "evidence": [
       "analyze/mutations/INJ-02-bandit.stdout.txt",

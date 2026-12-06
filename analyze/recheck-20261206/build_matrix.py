@@ -52,8 +52,8 @@ add(id="N-LLM-04", tool="LLM", version="Qoder 子代理/旧会话分析", mode="
     evidence=["docs/process/lab4/records/current/natural-red.xml", "docs/process/lab4/records/current/natural-green.xml"])
 add(id="N-LLM-05", tool="LLM", version="旧会话候选", mode="natural", object="m05_order 订单号碰撞",
     claim="随机订单号可能重复落库", precondition="两次生成相同 order_no",
-    verification="orders.order_no 有 UNIQUE 约束，重复落库被数据库拒绝；碰撞导致事务失败/需重试是另一问题，本次未证明发生频率",
-    verdict="false_positive", evidence=["src/hotel/core/schema.py", "src/hotel/m05_order/service.py"])
+    verification="orders.order_no 有 UNIQUE 约束，只能否定“重复落库”这一拆分主张；碰撞后事务失败与缺少重试是另一问题，本次未测频率或复现后果",
+    verdict="pending", evidence=["src/hotel/core/schema.py", "src/hotel/m05_order/service.py", "analyze/LLM/pending.json"])
 add(id="N-ES-00", tool="ESBMC", version="8.8 + Z3 4.13.3", mode="natural", object="四类自然功能缺陷",
     claim="有界 C 模型验证库存条件", precondition="仅限数值模型，不覆盖 SQLite 事务/Python 语义",
     verification="不适用；形式化仅作补充实验", verdict="not_applicable",
@@ -75,7 +75,7 @@ for cid, (obj, lines, claim) in mutants.items():
         evidence=[f"{base}-pylint.stdout.txt", f"{base}.xml"] + (["analyze/mutations/INJ-05.xml"] if cid == "INJ-05" else []))
     if cid == "INJ-02":
         bverdict = "same_site_hint"
-        bver = "B608 仍在原第 32 行构造点；自然版本同一位置也告警，不能据此声称识别新增注入。变异版本的可利用性由 guard 证明"
+        bver = "B608 仍在原第 32 行构造点；自然版本同一位置也告警，不能据此声称识别新增注入。guard 只证明注入值进入 SQL 并导致查询绑定数错误，未证明成功越权"
     elif cid in ("INJ-03", "INJ-05"):
         bverdict = "not_detected"
         bver = "仅 B101 assert 通用提示，与植入根因无关"

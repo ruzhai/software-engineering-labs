@@ -168,11 +168,12 @@
       "object": "m05_order 订单号碰撞",
       "claim": "随机订单号可能重复落库",
       "precondition": "两次生成相同 order_no",
-      "verification": "原主张“碰撞后缺少重试”未被数据库唯一约束反驳；重复落库被 UNIQUE 拒绝只否定拆分主张之一。碰撞频率、重试缺失的实际影响均未验证，保留待验证",
+      "verification": "orders.order_no 有 UNIQUE 约束，只能否定“重复落库”这一拆分主张；碰撞后事务失败与缺少重试是另一问题，本次未测频率或复现后果",
       "verdict": "pending",
       "evidence": [
         "src/hotel/core/schema.py",
-        "src/hotel/m05_order/service.py"
+        "src/hotel/m05_order/service.py",
+        "analyze/LLM/pending.json"
       ]
     },
     {
@@ -257,7 +258,7 @@
       "object": "M9 action 直接拼 SQL (32-38)",
       "claim": "安全规则扫描结果",
       "precondition": "目标 guard 在基准通过",
-      "verification": "B608 仍在原第 32 行构造点；自然版本同一位置也告警，不能据此声称识别新增注入。变异版本的可利用性由 guard 证明",
+      "verification": "B608 仍在原第 32 行构造点；自然版本同一位置也告警，不能据此声称识别新增注入。guard 只证明注入值进入 SQL 并导致查询绑定数错误，未证明成功越权",
       "verdict": "same_site_hint",
       "evidence": [
         "analyze/recheck-20261206/mutations/INJ-02-bandit.stdout.txt",

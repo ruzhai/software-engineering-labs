@@ -114,9 +114,8 @@ def main():
             "return self.ensure_row(conn, room_type_id, unknown_date)",
             "injected:INJ-05",
             "TP",
-            "E0602 对应 NameError，隔离副本中的 guard 实际失败。W0613 属同一根因伴随报告，不重复计数。",
+            "E0602 对应用户源码中的未定义名称，隔离副本 guard 实际失败。CWE-457 是未初始化变量的 C/C++ 语义，Python NameError 不宜硬套，故留空。W0613 为同一根因伴随报告，不重复计数。",
             ["analyze/mutations/INJ-05-pylint.stdout.txt", "analyze/mutations/INJ-05.xml"],
-            "CWE-457",
         )
     }
     dump("analyze/Pylint/true_positive.json", pylint_tp)
@@ -130,11 +129,25 @@ def main():
             'sql = f"SELECT * FROM audit_log WHERE {scope_sql}"',
             "injected:INJ-02",
             "TP",
-            "整个查询后续拼入外部 action，guard 复现注入。重要限制：B608 在自然版本同一构造点也存在，工具没有新增告警；这是含漏洞查询被标记，不是精准定位了新增行。",
+            "整个查询后续拼入外部 action，guard 观察到注入值改变 SQL 文本并导致绑定数不匹配。重要限制：B608 在自然版本同一构造点也存在，工具没有新增告警；本次只证明查询报错，未证明成功越权读取。",
             ["analyze/mutations/INJ-02-bandit.stdout.txt", "analyze/mutations/INJ-02.xml"],
             "CWE-89",
         )
     }
+    bandit_tp["BA-01"]["comparison_mode"] = "mutant-vs-natural: same-site warning"
+    bandit_tp["BA-04"] = entry(
+        "BA-04",
+        "Public demo password",
+        "src/hotel/seed.py",
+        14,
+        'DEMO_PASSWORD = "secret1"',
+        "natural",
+        "TP",
+        "Bandit 真实检出硬编码演示密码。当前仅用于本地演示种子且 README 公开账号，故按低风险处理；若部署到生产或真实凭据环境，应视为高风险并移除。严重度依环境而定。",
+        ["analyze/Bandit/current/natural.json", "README.md"],
+        "CWE-259",
+    )
+    bandit_tp["BA-04"]["severity_scope"] = "environment-dependent"
     bandit_fp = {}
     specs = [
         (
@@ -169,17 +182,20 @@ def main():
             ],
             cwe,
         )
-    bandit_fp["BA-04"] = entry(
-        "BA-04",
-        "Public demo password",
-        "src/hotel/seed.py",
-        14,
-        'DEMO_PASSWORD = "secret1"',
+    bandit_fp["BA-05"] = entry(
+        "BA-05",
+        "Constant retention table and column",
+        "src/hotel/m09_audit/repository.py",
+        112,
+        "retention_summary 的表名/列名固定字面量",
         "natural",
         "FP",
-        "仅在明确的本地演示种子范围内判定，README 已公开演示账号；不推广到生产凭据。",
-        ["analyze/Bandit/current/natural.json", "README.md"],
-        "CWE-259",
+        "count_older_than 的唯一调用点是 retention_summary，四个表名与列名均为源码字面量，cutoff 参数绑定；没有外部表名/列名入口。",
+        [
+            "analyze/recheck-20261206/bandit-natural.json",
+            "src/hotel/m09_audit/service.py",
+        ],
+        "CWE-89",
     )
     dump("analyze/Bandit/true_positive.json", bandit_tp)
     dump("analyze/Bandit/false_positive.json", bandit_fp)
@@ -232,6 +248,16 @@ def main():
             "结束日早于开始日时静默空结果，无法区别无数据与输入错误；此项为接口健壮性修复。",
             "入口先校验 end >= start，错误不创建库存行。",
         ),
+        (
+            "DEF-05",
+            "线下保留额度未校验整数类型",
+            "src/hotel/m04_inventory/service.py",
+            63,
+            "set_offline_reserved 只判断 reserved < 0",
+            "REQ-033",
+            "bool 被当作 1、float 可写入并产生 8.5 上限、字符串直接 TypeError；临时库已复现。",
+            "与数量入口一致：非负整数、排除 bool、上限 2^31-1，错误字段 reserved。",
+        ),
     ]
     for ident, name, file, line, at, req, symptom, fix in defects:
         llm_tp[ident] = entry(
@@ -251,25 +277,37 @@ def main():
         )
         llm_tp[ident]["requirement"] = req
         llm_tp[ident]["fix"] = fix
-    llm_fp = {
-        "LLM-FP-01": entry(
-            "LLM-FP-01",
-            "Possible duplicate order number",
-            "src/hotel/m05_order/service.py",
-            765,
-            "_make_order_no",
-            "natural:previous-LLM-10",
-            "FP",
-            "原候选没有证明重复订单落库路径；orders.order_no 有 UNIQUE 约束，冲突由事务回滚。拒绝将极低概率碰撞直接当作唯一性失效。未宣称重试体验已完备。",
-            [
-                "analyze/LLM/raw-response.md",
-                "src/hotel/core/schema.py",
+    llm_tp["DEF-05"]["evidence"] = [
+        "docs/process/lab4/records/recheck-20261206/natural-red-recheck.xml",
+        "docs/process/lab4/records/recheck-20261206/natural-green-recheck.xml",
+        "tests/test_lab4_recheck.py",
+    ]
+    llm_pending = {
+        "LLM-P-01": {
+            **entry(
+                "LLM-P-01",
+                "Missing retry after order-number collision",
                 "src/hotel/m05_order/service.py",
-            ],
-        )
+                765,
+                "_make_order_no",
+                "natural:previous-LLM-10",
+                "pending",
+                "原主张是“碰撞后缺少显式重试”。数据库唯一约束只能否定“重复落库”这一拆分主张，不能反驳原主张；本次未测碰撞频率，也未复现碰撞后的事务失败与用户可见后果，因此列为待验证，不计 TP/FP。",
+                [
+                    "analyze/LLM/raw-response.md",
+                    "src/hotel/core/schema.py",
+                    "src/hotel/m05_order/service.py",
+                ],
+            ),
+            "split_claims": {
+                "duplicate_persisted_row": "rejected by UNIQUE constraint",
+                "collision_transaction_failure": "unverified: no frequency measurement or failure reproduction",
+            },
+        }
     }
     dump("analyze/LLM/true_positive.json", llm_tp)
-    dump("analyze/LLM/false_positive.json", llm_fp)
+    dump("analyze/LLM/false_positive.json", {})
+    dump("analyze/LLM/pending.json", llm_pending)
     dump(
         "analyze/ESBMC/true_positive.json",
         {
@@ -311,7 +349,7 @@ def main():
 
 纠正：每工具至多深入核验 5 条报告，合并计算 TP/FP；“关闭规则”不是误报证据；assert 警告不自动证明真实漏洞；无法复现不自动判 FP。旧材料的数量、版本与某些结论不一致，本轮不沿用。
 
-选样：Pylint 1 TP/0 FP（植入未定义变量）；Bandit 1 TP/3 FP；大模型 4 TP/1 FP；ESBMC 1 TP/0 FP。其余候选待核验。误报比例为已核验样本内 FP/(TP+FP)：分别 0/1、3/4、1/5、0/1；不同选样与适用范围不能直接用于总体排名。
+选样：Pylint 1 TP/0 FP（植入未定义变量）；Bandit 2 TP/3 FP；大模型 5 TP/0 FP；ESBMC 1 TP/0 FP。订单号“碰撞后缺少重试”列为待验证，不计 TP/FP。误报比例为已核验样本内 FP/(TP+FP)：分别 0/1、3/5、0/5、0/1；不同选样与适用范围不能直接用于总体排名。
 
 Bandit 的 SQL 植入版本有可复现漏洞，但同一 B608 报告在自然版本已经存在，因此不能声称工具精准识别了新插入行。Pylint 在四类业务/数据流植入上没有报告，在 INJ-05 报 E0602。大模型分析已看过候选与代码，不是盲测。
 
@@ -320,7 +358,7 @@ Bandit 的 SQL 植入版本有可复现漏洞，但同一 B608 报告在自然�
     write("docs/process/lab4/records/stage2-自然版本分析.md", corrected)
     write(
         "analyze/待核验候选.md",
-        "# 未完成核验的候选\n\n旧候选清单在 intake-20261206/previous-interpretations/。本轮未将 B101 直接认定为漏洞，也未将 B112 直接认定为无害；需要验证受支持调用的可达性。审计 limit 上界属于接口资源策略，需要先定义契约。其余历史 LLM 语义意见不进入当前 TP/FP 统计。\n",
+        "# 未完成核验的候选\n\n旧候选清单在 intake-20261206/previous-interpretations/。本轮未将 B101 直接认定为漏洞，也未将 B112 直接认定为无害；需要验证受支持调用的可达性。审计 limit 上界属于接口资源策略，需要先定义契约。其余历史 LLM 语义意见不进入当前 TP/FP 统计。\n\n## LLM-P-01 订单号碰撞后缺少重试\n\n原主张是“碰撞后缺少显式重试”。数据库唯一约束只否定“重复落库”这一拆分主张，不能反驳原主张；本次未测碰撞频率，也未复现碰撞后的事务失败与用户可见后果。状态为待验证，不计 TP/FP，详见 `analyze/LLM/pending.json`。\n",
     )
 
     formal = """# 阶段 3：实际 ESBMC 适配与反例回放
@@ -357,7 +395,7 @@ Python 路线卡在 AST 转换并由证据 runner 超时结束；子进程额外
 | 5 覆盖 | 目标专项 {target['tests']} 项通过；语句 {statements:.2f}%，分支 {branches:.2f}% | current/coverage.json、htmlcov/ |
 | 6 集成 | 2 条十模块生命周期（正常/通知失败）与 1 条多晚回滚 | tests/test_lab4_integration.py、target-tests.xml |
 | 7 模糊 | 原版大数样本 exit77，修复后重放 exit0；长跑 {fuzz_result} | analyze/fuzz/ |
-| 8 修复 | 四类自然问题，二十个失败场景转绿；本地完整 {final['tests']} 项通过，新增 guard 另5项通过 | natural-red/green、final-tests.xml |
+| 8 修复 | 六类自然问题（含两项复验补充），二十个失败场景转绿；本地完整 {final['tests']} 项通过，新增 guard 另5项通过 | natural-red/green、final-tests.xml |
 | 9 收尾 | 干净安装验证（27表、注册登录）通过；生成证据报告、个人体验任务和提交包 | current/clean-install.log、docs/reports/lab4/ |
 
 ## 安装与环境
@@ -448,7 +486,7 @@ Pylint 按项目配置扫描 src，结果0条；原配置关闭的设计/文档�
 
 选样遵守“每工具合计至多5条”，优先不同来源和后果。Pylint 核验1条植入 E0602：日期变量被改为 unknown_date，既有静态报告又有 NameError 失败测试，判 TP。自然版本0报告，无 FP 可供核验，JSON 为空，不虚构误报。
 
-Bandit 核验1 TP、3 FP。INJ-02 含 action 拼接漏洞，实际 guard 复现；但 B608 在原版同一 SQL 构造点也有，故工具只是标记了后来变得危险的查询，并未精准辨认新增漏洞行。原版固定角色 scope、固定删除表白名单和本地公开演示密码三个报告，在说明的调用范围内判 FP。B101 只说明优化模式移除 assert，未证明正常调用能破坏不变量，留待核验；B112 的广泛吞异常也不直接定性。
+Bandit 核验2 TP、3 FP。INJ-02 含 action 拼接漏洞，guard 观察到注入值改变 SQL 文本并导致绑定数错误；但 B608 在原版同一 SQL 构造点也有，故工具只是标记了后来变得危险的查询，并未精准辨认新增漏洞行，也未证明成功越权。另检出本地演示密码，按环境限定 TP。原版固定角色 scope、固定删除表白名单和固定保留表白名单/列名三个 B608 报告，在说明的调用范围内判 FP。B101 只说明优化模式移除 assert，未证明正常调用能破坏不变量，留待核验；B112 的广泛吞异常也不直接定性。
 
 接手前材料曾把“规则被关闭”当成误报，把多个 assert 直接当成漏洞，并按5条TP加5条FP选样。本轮纠正统计和理由，旧材料归档保存，不计入当前结论。
 
@@ -456,7 +494,7 @@ Bandit 核验1 TP、3 FP。INJ-02 含 action 拼接漏洞，实际 guard 复现�
 
 由当前编码助手分析需求和相关代码，产品没有可核验精确修订标识，因此仅记可见产品身份与日期。提示目标、输入范围、原始旧输出和当前分析分别保存在 analyze/LLM/。上下文已经包含历史候选，不属于独立盲测，不计算大模型盲测检出率。
 
-本轮四类自然问题经过失败测试确认，详见修复部分；另核验旧候选“订单号可能重复”为 FP：数据库 UNIQUE 与事务兜底保证不会重复落库，不能把随机碰撞可能性直接当作唯一性已失效。其余口径争议保留待核验。
+本轮自然问题经过失败测试确认，详见修复部分；旧候选“订单号碰撞后缺少重试”列为待验证：数据库 UNIQUE 只能否定“重复落库”这一拆分主张，碰撞频率与失败后果本次未测。其余口径争议保留待核验。
 
 ## 形式化工具的使用与边界
 
@@ -481,8 +519,8 @@ INJ-01：库存条件多允许一间；INJ-02：外部 action 拼入 SQL；INJ-0
 | 工具 | 核验TP | 核验FP | 样本内误报比例 | 解释 |
 |---|---|---|---|---|
 | Pylint | 1 | 0 | 0/1 | 擅长未定义变量等静态错误，业务边界可漏检 |
-| Bandit | 1 | 3 | 3/4 | 规则给出安全线索，需追踪输入与调用约束 |
-| 大模型 | 4 | 1 | 1/5 | 能联系业务规则，结论必须由复现核验 |
+| Bandit | 2 | 3 | 3/5 | 规则给出安全线索，需追踪输入与调用约束；一条演示密码按环境限定 TP |
+| 大模型 | 5 | 0 | 0/5 | 能联系业务规则，结论必须由复现核验；另 1 条重试候选待验证 |
 | ESBMC | 1 | 0 | 0/1 | 约束范围内反例明确，适配成本和范围需交代 |
 
 比例采用 FP/(TP+FP)，是所选报告的误报占比，不是有完整负例总体的严格假阳性率。样本、来源和能力范围不同，不据此排工具总排名。推荐规则扫描定位线索、语义审计提出候选、真实数据库测试确认后果，再对小范围关键性质做形式化补充。
@@ -608,11 +646,24 @@ Atheris3.1.0 在 WSL Python3.12 运行，目标为真实 InventoryService.reserv
             "personal_reflection": "pending_user",
         },
     )
-    evidence = "# 实验四证据索引\n\n当前权威解释见本轮连续执行记录与 report.md；intake 内为接手时原始材料，不作为当前结论。\n\n| 文件 | SHA-256 |\n|---|---|\n"
-    for folder in [REC, ROOT / "analyze"]:
+    evidence = (
+        "# 实验四证据索引\n\n当前权威解释见本轮连续执行记录与 report.md；"
+        "intake 内为接手时原始材料，不作为当前结论。\n\n"
+        "`records/recheck-20261206/` 保存收尾复验、两轮 CI 产物与无 Git 包验收记录。\n\n"
+        "| 文件 | SHA-256 |\n|---|---|\n"
+    )
+    for folder in [
+        REC,
+        ROOT / "analyze",
+        ROOT / "docs/process/lab4/records/recheck-20261206",
+        ROOT / "tools/lab4",
+    ]:
         for p in sorted(folder.rglob("*")):
             if p.is_file() and "htmlcov" not in p.parts and "__pycache__" not in p.parts:
                 evidence += f"| `{p.relative_to(ROOT).as_posix()}` | `{hashlib.sha256(p.read_bytes()).hexdigest()}` |\n"
+    checklist = ROOT / "docs/process/lab4/交付清单.md"
+    if checklist.is_file():
+        evidence += f"| `docs/process/lab4/交付清单.md` | `{hashlib.sha256(checklist.read_bytes()).hexdigest()}` |\n"
     write("docs/process/lab4/evidence-index.md", evidence)
     write(
         "docs/process/lab4/README.md",

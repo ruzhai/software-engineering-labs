@@ -8,7 +8,7 @@
     "CWE": null,
     "origin": "natural:previous-LLM-10",
     "status": "pending",
-    "reason": "原回答主张“订单号碰撞后缺少显式重试”。数据库唯一约束只能否定“重复落库”这一拆分主张，不能反驳原主张本身；本次既未测碰撞频率，也未复现碰撞后的事务失败与用户可见后果。列为待验证，不计入 TP/FP。",
+    "reason": "原主张是“碰撞后缺少显式重试”。数据库唯一约束只能否定“重复落库”这一拆分主张，不能反驳原主张；本次未测碰撞频率，也未复现碰撞后的事务失败与用户可见后果，因此列为待验证，不计 TP/FP。",
     "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
     "evidence": [
       "analyze/LLM/raw-response.md",

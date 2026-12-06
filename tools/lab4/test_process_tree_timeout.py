@@ -37,6 +37,7 @@ def test_timeout_kills_descendants(tmp_path):
     )
     assert code == 124
     assert b"EVIDENCE RUNNER TIMEOUT" in stderr
+    assert b"EVIDENCE RUNNER CLEANUP:" in stderr
     assert time.monotonic() - started < 15
 
     time.sleep(3)

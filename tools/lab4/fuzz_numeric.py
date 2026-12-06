@@ -22,9 +22,7 @@ def target(data):
     except (ValueError, UnicodeDecodeError):
         return
     COUNTS["parsed_integer"] += 1
-    try:
-        fuzz_inventory.check_reservation(qty, data)
-    except fuzz_inventory.ValidationError:
+    if fuzz_inventory.check_reservation(qty, data) == "business_rejection":
         COUNTS["business_rejections"] += 1
     else:
         COUNTS["sqlite_attempts"] += 1

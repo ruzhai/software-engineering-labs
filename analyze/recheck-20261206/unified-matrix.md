@@ -14,13 +14,13 @@
 | N-LLM-02 | LLM | natural | M7 远期维修重算 | detected | 第 60 天原为 10 应为 9；修复后通过 |
 | N-LLM-03 | LLM | natural | M7 提前退房 | detected | 21/22 日占用未归还；修复后释放且保留首晚 |
 | N-LLM-04 | LLM | natural | M4 倒置日期区间 | detected | 入口现已拒绝；属健壮性修复 |
-| N-LLM-05 | LLM | natural | m05_order 订单号碰撞 | pending | 原主张“碰撞后缺少重试”未被数据库唯一约束反驳；重复落库被 UNIQUE 拒绝只否定拆分主张之一。碰撞频率与重试缺失的实际影响均未验证 |
+| N-LLM-05 | LLM | natural | m05_order 订单号碰撞 | pending | orders.order_no 有 UNIQUE 约束，只能否定“重复落库”这一拆分主张；碰撞后事务失败与缺少重试是另一问题，本次未测频率或复现后果 |
 | N-ES-00 | ESBMC | natural | 四类自然功能缺陷 | not_applicable | 不适用；形式化仅作补充实验 |
 | INJ-01-PY | Pylint | mutant:INJ-01 | M4 条件更新上限 +1 (51-57) | not_detected | 无相关告警 |
 | INJ-01-BA | Bandit | mutant:INJ-01 | M4 条件更新上限 +1 (51-57) | not_detected | 无相关告警 |
 | INJ-01-LLM | LLM | mutant:INJ-01 | M4 条件更新上限 +1 | detected | 原始回答命中根因，confidence=high |
 | INJ-02-PY | Pylint | mutant:INJ-02 | M9 action 直接拼 SQL (32-38) | not_detected | 无相关告警 |
-| INJ-02-BA | Bandit | mutant:INJ-02 | M9 action 直接拼 SQL (32-38) | same_site_hint | B608 仍在原第 32 行构造点；自然版本同一位置也告警，不能据此声称识别新增注入。变异版本的可利用性由 guard 证明 |
+| INJ-02-BA | Bandit | mutant:INJ-02 | M9 action 直接拼 SQL (32-38) | same_site_hint | B608 仍在原第 32 行构造点；自然版本同一位置也告警，不能据此声称识别新增注入。guard 只证明注入值进入 SQL 并导致查询绑定数错误，未证明成功越权 |
 | INJ-02-LLM | LLM | mutant:INJ-02 | M9 action 直接拼 SQL | detected | 原始回答命中根因，confidence=high |
 | INJ-03-PY | Pylint | mutant:INJ-03 | M9 审批缺少 None 检查 (79-81) | not_detected | 无相关告警 |
 | INJ-03-BA | Bandit | mutant:INJ-03 | M9 审批缺少 None 检查 (79-81) | not_detected | 仅 B101 assert 通用提示，与植入根因无关 |

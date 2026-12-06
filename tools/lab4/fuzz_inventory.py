@@ -45,13 +45,13 @@ def _row() -> tuple[int, int, int, int]:
     return tuple(row)
 
 
-def _check_online_reservation(qty: int) -> None:
+def _check_online_reservation(qty: int) -> str:
     before = _row()
     try:
         accepted = INVENTORY.reserve_online(CONN, RT.id, DAY, qty)
     except ValidationError:
         assert _row() == before, "rejected input changed inventory"
-        return
+        return "business_rejection"
     after = _row()
     if accepted:
         assert after[0] == before[0], (before, after, qty)
@@ -60,6 +60,7 @@ def _check_online_reservation(qty: int) -> None:
         assert after[2:] == before[2:], (before, after, qty)
     else:
         assert after == before, "failed reservation changed inventory"
+    return "accepted" if accepted else "rejected_by_capacity"
 
 
 def _check_sequence(values: list[int]) -> None:
@@ -91,16 +92,17 @@ def save_failure(data: bytes) -> None:
     (target / name).write_bytes(data)
 
 
-def check_reservation(qty: int, sample: bytes) -> None:
-    """One online reservation at the service seam, validated and rolled back."""
+def check_reservation(qty: int, sample: bytes) -> str:
+    """Run one reservation, return 'business_rejection' or the reservation outcome."""
     CONN.execute("BEGIN IMMEDIATE")
     try:
-        _check_online_reservation(qty)
+        result = _check_online_reservation(qty)
     except AssertionError:
         save_failure(sample)
         raise
     finally:
         CONN.rollback()
+    return result
 
 
 def check_sequence(values: list[int], sample: bytes) -> None:

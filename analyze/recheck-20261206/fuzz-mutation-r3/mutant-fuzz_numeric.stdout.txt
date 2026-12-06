@@ -1,0 +1,16 @@
+
+ === Uncaught Python exception: ===
+AssertionError: ((2, 0, 0, 0), (2, 3, 0, 0), 3)
+Traceback (most recent call last):
+  File "/mnt/c/Users/24214/AppData/Local/Temp/lab4-fuzz-mutation-hlttu_z0/tools/lab4/fuzz_numeric.py", line 25, in target
+    if fuzz_inventory.check_reservation(qty, data) == "business_rejection":
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/24214/AppData/Local/Temp/lab4-fuzz-mutation-hlttu_z0/tools/lab4/fuzz_inventory.py", line 99, in check_reservation
+    result = _check_online_reservation(qty)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/24214/AppData/Local/Temp/lab4-fuzz-mutation-hlttu_z0/tools/lab4/fuzz_inventory.py", line 59, in _check_online_reservation
+    assert after[1] <= after[0], (before, after, qty)
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: ((2, 0, 0, 0), (2, 3, 0, 0), 3)
+
+LAB4_COUNTS={"calls": 1, "parsed_integer": 1, "sqlite_attempts": 0, "business_rejections": 0}
