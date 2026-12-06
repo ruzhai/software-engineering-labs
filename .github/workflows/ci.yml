@@ -1,0 +1,112 @@
+name: Lab4 CI
+
+# 触发条件：推送到 main/lab4、向 main 发 PR、手动运行
+on:
+  push:
+    branches: [main, lab4]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  business-tests:
+    name: Business tests (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install project
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,lab4]"
+
+      # Tk 场景在无桌面的 Linux 上不稳定，单独放到 Windows 任务
+      - name: Run business tests
+        run: |
+          mkdir -p artifacts
+          python -m coverage run --branch --data-file=artifacts/.coverage \
+            --source=hotel.m04_inventory -m pytest --ignore=tests/test_ui_runtime.py -ra --tb=short \
+            --junitxml=artifacts/junit-business.xml
+          python -m coverage report --data-file=artifacts/.coverage --fail-under=90
+          python -m coverage xml --data-file=artifacts/.coverage -o artifacts/coverage.xml
+          python -m coverage json --data-file=artifacts/.coverage -o artifacts/coverage.json
+          python tools/lab4/check_coverage.py artifacts/coverage.json
+
+      - name: Upload JUnit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-business
+          path: artifacts/
+          if-no-files-found: warn
+
+  ui-tests:
+    name: Tk UI tests (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install project
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      # 每个 Tk 场景在独立子进程中运行；实际验证 runner 的 Tk 能力
+      - name: Run Tk UI scenarios
+        shell: bash
+        run: |
+          mkdir -p artifacts
+          python -m pytest tests/test_ui_runtime.py -ra --tb=short \
+            --junitxml=artifacts/junit-ui.xml
+
+      - name: Upload JUnit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-ui
+          path: artifacts/
+          if-no-files-found: warn
+
+  fuzz-smoke:
+    name: Atheris smoke (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install fuzzer
+        run: python -m pip install atheris==3.1.0
+      - name: Replay regression seed and fuzz for 60 seconds
+        run: |
+          mkdir -p artifacts/fuzz
+          python tools/lab4/fuzz_inventory.py analyze/fuzz/corpus \
+            -max_total_time=60 -seed=20261206 -max_len=64 \
+            -artifact_prefix=artifacts/fuzz/ > artifacts/fuzz.stdout.txt 2> artifacts/fuzz.stderr.txt
+      - name: Upload fuzz evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-smoke
+          path: artifacts/

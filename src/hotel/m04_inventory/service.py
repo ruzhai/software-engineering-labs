@@ -47,6 +47,8 @@ class InventoryService:
             return self.ensure_row(conn, room_type_id, on_date)
 
     def list_between(self, room_type_id: str, start: date, end: date) -> list[DailyInventory]:
+        if end < start:
+            raise ValidationError("结束日期不能早于开始日期", field="end")
         with UnitOfWork(self._db) as conn:
             repo = InventoryRepository(conn)
             for offset in range((end - start).days + 1):
@@ -100,28 +102,28 @@ class InventoryService:
     def reserve_online(
         self, conn: sqlite3.Connection, room_type_id: str, on_date: date, qty: int
     ) -> bool:
-        if qty <= 0:
-            raise ValidationError("间数必须为正整数", field="qty")
+        self._validate_quantity(qty)
         self.ensure_row(conn, room_type_id, on_date)
         return InventoryRepository(conn).try_reserve_online(room_type_id, on_date, qty)
 
     def release_online(
         self, conn: sqlite3.Connection, room_type_id: str, on_date: date, qty: int
     ) -> None:
+        self._validate_quantity(qty)
         self.ensure_row(conn, room_type_id, on_date)
         InventoryRepository(conn).release_online(room_type_id, on_date, qty)
 
     def reserve_offline(
         self, conn: sqlite3.Connection, room_type_id: str, on_date: date, qty: int
     ) -> bool:
-        if qty <= 0:
-            raise ValidationError("间数必须为正整数", field="qty")
+        self._validate_quantity(qty)
         self.ensure_row(conn, room_type_id, on_date)
         return InventoryRepository(conn).try_reserve_offline(room_type_id, on_date, qty)
 
     def release_offline(
         self, conn: sqlite3.Connection, room_type_id: str, on_date: date, qty: int
     ) -> None:
+        self._validate_quantity(qty)
         self.ensure_row(conn, room_type_id, on_date)
         InventoryRepository(conn).release_offline(room_type_id, on_date, qty)
 
@@ -131,6 +133,12 @@ class InventoryService:
         if store_id is None:
             raise NotFound("房型不存在", field="room_type_id")
         return store_id
+
+    @staticmethod
+    def _validate_quantity(qty: int) -> None:
+        # bool 是 int 子类；在 SQLite 绑定前拒绝小数、布尔值和超大整数。
+        if not isinstance(qty, int) or isinstance(qty, bool) or not 0 < qty <= 2**31 - 1:
+            raise ValidationError("间数必须为正整数且不超过 2147483647", field="qty")
 
     def release_order(self, conn: sqlite3.Connection, order) -> None:
         """订单归还原销售渠道，不能把线下库存归还给线上。"""

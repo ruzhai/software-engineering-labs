@@ -11,6 +11,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pylint>=3", "black>=24"]
+lab4 = ["coverage==7.18.0", "bandit==1.9.4"]
 
 [project.scripts]
 hotel-seed = "hotel.seed:main"

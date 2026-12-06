@@ -171,6 +171,21 @@ class RoomService:
                 state.set_room_status(room_id, RoomStatus.CHECKED_OUT.value)
                 state.set_room_status(room_id, RoomStatus.CLEANING.value)
 
+            # REQ-013：保留已使用房晚，从退房日释放后续未使用库存。
+            # 入住当日已使用的首晚保留；退款仍由现有支付规则单独处理。
+            unused_from = max(self._clock.today(), order.check_in_date + timedelta(days=1))
+            release = (
+                self._inventory.release_offline
+                if order.sales_channel == "OFFLINE"
+                else self._inventory.release_online
+            )
+            for item in order.items:
+                if item.stay_date >= unused_from:
+                    release(conn, item.room_type_id, item.stay_date, item.qty)
+            conn.execute(
+                "DELETE FROM occupancy WHERE order_id = ? AND stay_date >= ?",
+                (order_id, unused_from.isoformat()),
+            )
             repo.update_status(order_id, OrderStatus.CHECKED_OUT, checked_out_at=self._clock.now())
             record_audit(
                 conn,
@@ -357,9 +372,16 @@ class RoomService:
     # ---------- 内部 ----------
 
     def _recompute_from(self, conn: sqlite3.Connection, room_type_id: str, start: date) -> None:
-        self._recompute_between(
-            conn, room_type_id, start, start + timedelta(days=REPAIR_HORIZON_DAYS)
-        )
+        horizon = start + timedelta(days=REPAIR_HORIZON_DAYS)
+        self._recompute_between(conn, room_type_id, start, horizon)
+        # 已有远期库存也可能售卖，不能只修正未来 30 天。
+        # 只遍历实际存在的日期，避免为稀疏远期数据创建大量中间记录。
+        rows = conn.execute(
+            "SELECT inv_date FROM daily_inventory WHERE room_type_id = ? AND inv_date > ?",
+            (room_type_id, horizon.isoformat()),
+        ).fetchall()
+        for row in rows:
+            self._inventory.recompute(conn, room_type_id, date.fromisoformat(row["inv_date"]))
 
     def _recompute_between(
         self, conn: sqlite3.Connection, room_type_id: str, start: date, end: date
