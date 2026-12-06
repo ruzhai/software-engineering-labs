@@ -1,0 +1,18 @@
+{
+  "PY-01": {
+    "id": "PY-01",
+    "name": "Undefined variable",
+    "File": "src/hotel/m04_inventory/service.py",
+    "Line": 47,
+    "At": "return self.ensure_row(conn, room_type_id, unknown_date)",
+    "CWE": "CWE-457",
+    "origin": "injected:INJ-05",
+    "status": "TP",
+    "reason": "E0602 对应 NameError，隔离副本中的 guard 实际失败。W0613 属同一根因伴随报告，不重复计数。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "analyze/mutations/INJ-05-pylint.stdout.txt",
+      "analyze/mutations/INJ-05.xml"
+    ]
+  }
+}

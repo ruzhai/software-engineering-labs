@@ -1,0 +1,5 @@
+INJ-05 guard exit 1
+INJ-01 guard exit 1
+INJ-02 guard exit 1
+INJ-03 guard exit 1
+INJ-04 guard exit 1

@@ -1,0 +1,22 @@
+editable project: Binary file (standard input) matches
+--- pip freeze ---
+astroid==4.4.0
+black==26.10.1
+click==8.5.1
+colorama==0.4.6
+dill==0.4.1
+-e git+ssh://git@github.com/ruzhai/software-engineering-labs.git@7f15722c7163fc6c275d9675a599d22b6674dbc6#egg=hotel_booking
+iniconfig==2.3.1
+isort==9.0.2
+mccabe==0.7.0
+mypy_extensions==1.2.0
+packaging==26.4
+pathspec==1.1.1
+pillow==13.0.0
+platformdirs==4.14.9
+pluggy==1.7.0
+Pygments==2.21.0
+pylint==4.1.5
+pytest==9.2.0
+pytokens==0.4.1
+tomlkit==0.15.3

@@ -1,0 +1,6 @@
+pylint command: .venv/Scripts/python.exe -m pylint src
+
+--------------------------------------------------------------------
+Your code has been rated at 10.00/10 (previous run: 10.00/10, +0.00)
+
+pylint exit: 0

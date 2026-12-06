@@ -1,0 +1,52 @@
+{
+  "BA-02": {
+    "id": "BA-02",
+    "name": "Constant role scope",
+    "File": "src/hotel/m09_audit/repository.py",
+    "Line": 32,
+    "At": "动态 SQL 的内部常量片段",
+    "CWE": "CWE-89",
+    "origin": "natural",
+    "status": "FP",
+    "reason": "scope_sql 来自 _scope_of 固定片段，外部 action/limit 均参数绑定；原版注入 guard 通过。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "analyze/Bandit/current/natural.json",
+      "src/hotel/m09_audit/service.py",
+      "tests/test_lab4_injection_guards.py"
+    ]
+  },
+  "BA-03": {
+    "id": "BA-03",
+    "name": "Constant deletion table",
+    "File": "src/hotel/m09_audit/repository.py",
+    "Line": 107,
+    "At": "动态 SQL 的内部常量片段",
+    "CWE": "CWE-89",
+    "origin": "natural",
+    "status": "FP",
+    "reason": "ORDER_DELETE_STEPS 为源码固定白名单，order_id 参数绑定；当前调用链不接受外部表名。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "analyze/Bandit/current/natural.json",
+      "src/hotel/m09_audit/service.py",
+      "tests/test_lab4_injection_guards.py"
+    ]
+  },
+  "BA-04": {
+    "id": "BA-04",
+    "name": "Public demo password",
+    "File": "src/hotel/seed.py",
+    "Line": 14,
+    "At": "DEMO_PASSWORD = \"secret1\"",
+    "CWE": "CWE-259",
+    "origin": "natural",
+    "status": "FP",
+    "reason": "仅在明确的本地演示种子范围内判定，README 已公开演示账号；不推广到生产凭据。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "analyze/Bandit/current/natural.json",
+      "README.md"
+    ]
+  }
+}

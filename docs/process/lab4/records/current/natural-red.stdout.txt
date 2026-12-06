@@ -1,0 +1,140 @@
+FFFFFFFFFFFFFFFFFFFF                                                     [100%]
+================================== FAILURES ===================================
+_ test_release_rejects_invalid_quantity_without_changing_inventory[-1-online] _
+tests\test_lab4_regressions.py:25: in test_release_rejects_invalid_quantity_without_changing_inventory
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+_ test_release_rejects_invalid_quantity_without_changing_inventory[-1-offline] _
+tests\test_lab4_regressions.py:25: in test_release_rejects_invalid_quantity_without_changing_inventory
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+_ test_release_rejects_invalid_quantity_without_changing_inventory[0-online] __
+tests\test_lab4_regressions.py:25: in test_release_rejects_invalid_quantity_without_changing_inventory
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+_ test_release_rejects_invalid_quantity_without_changing_inventory[0-offline] _
+tests\test_lab4_regressions.py:25: in test_release_rejects_invalid_quantity_without_changing_inventory
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+_ test_release_rejects_invalid_quantity_without_changing_inventory[True-online] _
+tests\test_lab4_regressions.py:25: in test_release_rejects_invalid_quantity_without_changing_inventory
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+_ test_release_rejects_invalid_quantity_without_changing_inventory[True-offline] _
+tests\test_lab4_regressions.py:25: in test_release_rejects_invalid_quantity_without_changing_inventory
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+_ test_release_rejects_invalid_quantity_without_changing_inventory[1.5-online] _
+tests\test_lab4_regressions.py:25: in test_release_rejects_invalid_quantity_without_changing_inventory
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+_ test_release_rejects_invalid_quantity_without_changing_inventory[1.5-offline] _
+tests\test_lab4_regressions.py:25: in test_release_rejects_invalid_quantity_without_changing_inventory
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+_ test_release_rejects_invalid_quantity_without_changing_inventory[9223372036854775808-online] _
+tests\test_lab4_regressions.py:27: in test_release_rejects_invalid_quantity_without_changing_inventory
+    getattr(inventory_service, "release_" + channel)(conn, rt, DAY, qty)
+src\hotel\m04_inventory\service.py:112: in release_online
+    InventoryRepository(conn).release_online(room_type_id, on_date, qty)
+src\hotel\m04_inventory\repository.py:60: in release_online
+    self.conn.execute(
+E   OverflowError: Python int too large to convert to SQLite INTEGER
+_ test_release_rejects_invalid_quantity_without_changing_inventory[9223372036854775808-offline] _
+tests\test_lab4_regressions.py:27: in test_release_rejects_invalid_quantity_without_changing_inventory
+    getattr(inventory_service, "release_" + channel)(conn, rt, DAY, qty)
+src\hotel\m04_inventory\service.py:126: in release_offline
+    InventoryRepository(conn).release_offline(room_type_id, on_date, qty)
+src\hotel\m04_inventory\repository.py:75: in release_offline
+    self.conn.execute(
+E   OverflowError: Python int too large to convert to SQLite INTEGER
+_____ test_reserve_rejects_non_integer_or_overflow_quantity[True-online] ______
+tests\test_lab4_regressions.py:36: in test_reserve_rejects_non_integer_or_overflow_quantity
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+_____ test_reserve_rejects_non_integer_or_overflow_quantity[True-offline] _____
+tests\test_lab4_regressions.py:36: in test_reserve_rejects_non_integer_or_overflow_quantity
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+______ test_reserve_rejects_non_integer_or_overflow_quantity[1.5-online] ______
+tests\test_lab4_regressions.py:36: in test_reserve_rejects_non_integer_or_overflow_quantity
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+_____ test_reserve_rejects_non_integer_or_overflow_quantity[1.5-offline] ______
+tests\test_lab4_regressions.py:36: in test_reserve_rejects_non_integer_or_overflow_quantity
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+_ test_reserve_rejects_non_integer_or_overflow_quantity[9223372036854775808-online] _
+tests\test_lab4_regressions.py:38: in test_reserve_rejects_non_integer_or_overflow_quantity
+    getattr(inventory_service, "reserve_" + channel)(conn, rt, DAY, qty)
+src\hotel\m04_inventory\service.py:106: in reserve_online
+    return InventoryRepository(conn).try_reserve_online(room_type_id, on_date, qty)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\hotel\m04_inventory\repository.py:52: in try_reserve_online
+    cursor = self.conn.execute(
+E   OverflowError: Python int too large to convert to SQLite INTEGER
+_ test_reserve_rejects_non_integer_or_overflow_quantity[9223372036854775808-offline] _
+tests\test_lab4_regressions.py:38: in test_reserve_rejects_non_integer_or_overflow_quantity
+    getattr(inventory_service, "reserve_" + channel)(conn, rt, DAY, qty)
+src\hotel\m04_inventory\service.py:120: in reserve_offline
+    return InventoryRepository(conn).try_reserve_offline(room_type_id, on_date, qty)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\hotel\m04_inventory\repository.py:67: in try_reserve_offline
+    cursor = self.conn.execute(
+E   OverflowError: Python int too large to convert to SQLite INTEGER
+__________ test_repair_updates_existing_inventory_beyond_thirty_days __________
+tests\test_lab4_regressions.py:51: in test_repair_updates_existing_inventory_beyond_thirty_days
+    assert inventory_service.query(rt, distant).online_limit == 9
+E   AssertionError: assert 10 == 9
+E    +  where 10 = DailyInventory(room_type_id='rt_fd7d7b5985f5', inv_date=datetime.date(2027, 1, 13), online_limit=10, online_sold=0, offline_reserved=0, offline_sold=0).online_limit
+E    +    where DailyInventory(room_type_id='rt_fd7d7b5985f5', inv_date=datetime.date(2027, 1, 13), online_limit=10, online_sold=0, offline_reserved=0, offline_sold=0) = query('rt_fd7d7b5985f5', datetime.date(2027, 1, 13))
+E    +      where query = <hotel.m04_inventory.service.InventoryService object at 0x000002819F5A3E60>.query
+_ test_early_checkout_releases_only_unused_nights_in_original_channel[ONLINE] _
+tests\test_lab4_regressions.py:84: in test_early_checkout_releases_only_unused_nights_in_original_channel
+    assert getattr(row, sold) == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = getattr(DailyInventory(room_type_id='rt_132695482114', inv_date=datetime.date(2026, 11, 21), online_limit=10, online_sold=1, offline_reserved=0, offline_sold=0), 'online_sold')
+_ test_early_checkout_releases_only_unused_nights_in_original_channel[OFFLINE] _
+tests\test_lab4_regressions.py:84: in test_early_checkout_releases_only_unused_nights_in_original_channel
+    assert getattr(row, sold) == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = getattr(DailyInventory(room_type_id='rt_23cc7509742b', inv_date=datetime.date(2026, 11, 21), online_limit=8, online_sold=0, offline_reserved=2, offline_sold=1), 'offline_sold')
+__________________ test_reversed_inventory_range_is_rejected __________________
+tests\test_lab4_regressions.py:95: in test_reversed_inventory_range_is_rejected
+    with pytest.raises(ValidationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValidationError
+=========================== short test summary info ===========================
+FAILED tests/test_lab4_regressions.py::test_release_rejects_invalid_quantity_without_changing_inventory[-1-online]
+FAILED tests/test_lab4_regressions.py::test_release_rejects_invalid_quantity_without_changing_inventory[-1-offline]
+FAILED tests/test_lab4_regressions.py::test_release_rejects_invalid_quantity_without_changing_inventory[0-online]
+FAILED tests/test_lab4_regressions.py::test_release_rejects_invalid_quantity_without_changing_inventory[0-offline]
+FAILED tests/test_lab4_regressions.py::test_release_rejects_invalid_quantity_without_changing_inventory[True-online]
+FAILED tests/test_lab4_regressions.py::test_release_rejects_invalid_quantity_without_changing_inventory[True-offline]
+FAILED tests/test_lab4_regressions.py::test_release_rejects_invalid_quantity_without_changing_inventory[1.5-online]
+FAILED tests/test_lab4_regressions.py::test_release_rejects_invalid_quantity_without_changing_inventory[1.5-offline]
+FAILED tests/test_lab4_regressions.py::test_release_rejects_invalid_quantity_without_changing_inventory[9223372036854775808-online]
+FAILED tests/test_lab4_regressions.py::test_release_rejects_invalid_quantity_without_changing_inventory[9223372036854775808-offline]
+FAILED tests/test_lab4_regressions.py::test_reserve_rejects_non_integer_or_overflow_quantity[True-online]
+FAILED tests/test_lab4_regressions.py::test_reserve_rejects_non_integer_or_overflow_quantity[True-offline]
+FAILED tests/test_lab4_regressions.py::test_reserve_rejects_non_integer_or_overflow_quantity[1.5-online]
+FAILED tests/test_lab4_regressions.py::test_reserve_rejects_non_integer_or_overflow_quantity[1.5-offline]
+FAILED tests/test_lab4_regressions.py::test_reserve_rejects_non_integer_or_overflow_quantity[9223372036854775808-online]
+FAILED tests/test_lab4_regressions.py::test_reserve_rejects_non_integer_or_overflow_quantity[9223372036854775808-offline]
+FAILED tests/test_lab4_regressions.py::test_repair_updates_existing_inventory_beyond_thirty_days
+FAILED tests/test_lab4_regressions.py::test_early_checkout_releases_only_unused_nights_in_original_channel[ONLINE]
+FAILED tests/test_lab4_regressions.py::test_early_checkout_releases_only_unused_nights_in_original_channel[OFFLINE]
+FAILED tests/test_lab4_regressions.py::test_reversed_inventory_range_is_rejected
+20 failed in 12.54s

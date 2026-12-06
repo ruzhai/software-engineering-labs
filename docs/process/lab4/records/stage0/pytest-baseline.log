@@ -1,0 +1,10 @@
+started: 2026-12-05T23:04:53+08:00
+cwd: /d/桌面放置/大三上/软件工程
+commit: 7f15722c7163fc6c275d9675a599d22b6674dbc6
+command: .venv/Scripts/python.exe -m pytest -ra --tb=short --junitxml=docs/process/lab4/records/stage0/pytest-baseline.xml
+........................................................................ [ 43%]
+........................................................................ [ 86%]
+......................                                                   [100%]
+166 passed in 142.70s (0:02:22)
+finished: 2026-12-05T23:07:17+08:00
+exit_code: 0

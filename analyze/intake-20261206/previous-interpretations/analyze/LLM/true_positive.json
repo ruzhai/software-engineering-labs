@@ -1,0 +1,62 @@
+{
+  "LLM-TP-01": {
+    "CWE": null,
+    "name": "release_online 缺少正数校验",
+    "File": "src/hotel/m04_inventory/service.py",
+    "Line": 108,
+    "At": "def release_online(self, conn, room_type_id, on_date, qty):",
+    "tool": "LLM（当前编码助手，prompt 见 analyze/LLM/prompt.md）",
+    "rule_id": null,
+    "origin": "natural",
+    "commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "status": "TP",
+    "reason": "reserve_online/reserve_offline 都拒绝 qty<=0，但 release_online/release_offline 没有同样校验；仓储用 MAX(online_sold - qty, 0)，qty 为负时变成加法，已售数量反而增加。当前唯一内部调用方 release_order 传入订单明细的正数 qty，因此可达性低，但公共方法边界不一致是真实缺陷。",
+    "evidence": ["analyze/LLM/raw-response.md", "src/hotel/m04_inventory/repository.py:59"],
+    "test": "新增单测：release_online(qty=-5) 应抛 ValidationError"
+  },
+  "LLM-TP-02": {
+    "CWE": null,
+    "name": "release_offline 缺少正数校验",
+    "File": "src/hotel/m04_inventory/service.py",
+    "Line": 122,
+    "At": "def release_offline(self, conn, room_type_id, on_date, qty):",
+    "tool": "LLM（当前编码助手，prompt 见 analyze/LLM/prompt.md）",
+    "rule_id": null,
+    "origin": "natural",
+    "commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "status": "TP",
+    "reason": "与 release_online 同源：线下释放同样直接透传 qty，负数会把 offline_sold 加回去，可能突破 offline_reserved 并让后续线下可售数量错误。",
+    "evidence": ["analyze/LLM/raw-response.md", "src/hotel/m04_inventory/repository.py:74"],
+    "test": "新增单测：release_offline(qty=-5) 应抛 ValidationError"
+  },
+  "LLM-TP-03": {
+    "CWE": "CWE-770",
+    "name": "审计查询 limit 未约束",
+    "File": "src/hotel/m09_audit/service.py",
+    "Line": 36,
+    "At": "def query_audit(self, actor: Session, *, action: str | None = None, limit: int = 100) -> list[AuditEntry]:",
+    "tool": "LLM（当前编码助手，prompt 见 analyze/LLM/prompt.md）",
+    "rule_id": null,
+    "origin": "natural",
+    "commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "status": "TP",
+    "reason": "limit 直接进入 SQLite LIMIT 参数且无上下界。已实测 SQLite 对 LIMIT -1 返回全部行，0 返回空；传入极大值或 -1 可绕过“最多 100 条”的预期，造成大结果集与内存压力。",
+    "evidence": ["analyze/LLM/raw-response.md", "src/hotel/m09_audit/repository.py:38"],
+    "test": "新增单测：query_audit(limit=-1) 应抛 ValidationError 或被钳制"
+  },
+  "LLM-TP-04": {
+    "CWE": null,
+    "name": "list_between 未校验日期区间",
+    "File": "src/hotel/m04_inventory/service.py",
+    "Line": 49,
+    "At": "def list_between(self, room_type_id: str, start: date, end: date) -> list[DailyInventory]:",
+    "tool": "LLM（当前编码助手，prompt 见 analyze/LLM/prompt.md）",
+    "rule_id": null,
+    "origin": "natural",
+    "commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "status": "TP",
+    "reason": "同模块的定价批量接口 set_prices 对 end < start 抛 ValidationError，而库存 list_between 直接 range 为空并返回空列表。调用方无法区分“区间非法”和“区间内无记录”，属真实的接口一致性缺陷。",
+    "evidence": ["analyze/LLM/raw-response.md", "src/hotel/m03_pricing/service.py:118"],
+    "test": "新增单测：list_between(start=11-20, end=11-19) 应抛 ValidationError"
+  }
+}

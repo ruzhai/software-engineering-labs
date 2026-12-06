@@ -1,0 +1,13 @@
+diff --git a/src/hotel/m09_audit/service.py b/src/hotel/m09_audit/service.py
+index 4e49ce6..7113d83 100644
+--- a/src/hotel/m09_audit/service.py
++++ b/src/hotel/m09_audit/service.py
+@@ -77,8 +77,6 @@ class AuditService:
+             ensure_active(conn, actor)
+             repo = AuditRepository(conn)
+             request = repo.get_deletion_request(request_id)
+-            if request is None:
+-                raise NotFound("删除申请不存在", field="request_id")
+             if request.area_id != actor.area_id:
+                 raise PermissionDenied("只能审批本片区的删除申请")
+             if request.status is not DeletionStatus.PENDING:

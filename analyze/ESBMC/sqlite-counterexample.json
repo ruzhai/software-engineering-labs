@@ -1,0 +1,16 @@
+{
+  "original": {
+    "accepted": false,
+    "limit": 64,
+    "sold_before": 19,
+    "qty": 46,
+    "sold_after": 19
+  },
+  "injected": {
+    "accepted": true,
+    "limit": 64,
+    "sold_before": 19,
+    "qty": 46,
+    "sold_after": 65
+  }
+}

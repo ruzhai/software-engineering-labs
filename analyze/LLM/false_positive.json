@@ -1,0 +1,19 @@
+{
+  "LLM-FP-01": {
+    "id": "LLM-FP-01",
+    "name": "Possible duplicate order number",
+    "File": "src/hotel/m05_order/service.py",
+    "Line": 765,
+    "At": "_make_order_no",
+    "CWE": null,
+    "origin": "natural:previous-LLM-10",
+    "status": "FP",
+    "reason": "原候选没有证明重复订单落库路径；orders.order_no 有 UNIQUE 约束，冲突由事务回滚。拒绝将极低概率碰撞直接当作唯一性失效。未宣称重试体验已完备。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "analyze/LLM/raw-response.md",
+      "src/hotel/core/schema.py",
+      "src/hotel/m05_order/service.py"
+    ]
+  }
+}

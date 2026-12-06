@@ -1,0 +1,10 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+__________________ test_foreign_store_notification_is_denied __________________
+tests\test_lab4_injection_guards.py:69: in test_foreign_store_notification_is_denied
+    with pytest.raises(PermissionDenied):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE PermissionDenied
+=========================== short test summary info ===========================
+FAILED tests/test_lab4_injection_guards.py::test_foreign_store_notification_is_denied
+1 failed in 1.06s

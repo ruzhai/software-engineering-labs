@@ -1,0 +1,4 @@
+command: pytest tests/test_ui_runtime.py
+..................                                                       [100%]
+18 passed in 41.96s
+exit:0

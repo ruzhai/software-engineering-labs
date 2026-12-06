@@ -1,0 +1,14 @@
+diff --git a/src/hotel/m10_notify/service.py b/src/hotel/m10_notify/service.py
+index 07522af..444d4d4 100644
+--- a/src/hotel/m10_notify/service.py
++++ b/src/hotel/m10_notify/service.py
+@@ -132,8 +132,7 @@ class NotificationService:
+                 if order["customer_id"] != actor.user_id:
+                     raise PermissionDenied("只能查看自己的通知")
+             elif actor.role in (Role.FRONT_DESK, Role.STORE_MANAGER):
+-                if order["store_id"] != actor.store_id:
+-                    raise PermissionDenied("只能查看本店通知")
++                pass
+             else:
+                 raise PermissionDenied("当前角色不能查看通知")
+             return NotificationRepository(conn).list_by_order(order_id)

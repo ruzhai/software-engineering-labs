@@ -1,0 +1,17 @@
+clean export: git archive HEAD
+venv: _clean_check/venv
+install: pip install _clean_check/project
+run cwd: _clean_check/run
+--- pip list ---
+Package       Version
+------------- -------
+hotel-booking 0.1.0
+packaging     26.4
+pip           26.3
+setuptools    84.2.1
+wheel         0.48.0
+--- smoke ---
+hotel_file= D:\桌面放置\大三上\软件工程\_clean_check\venv\Lib\site-packages\hotel\__init__.py
+tables= 27
+login_ok= True
+CLEAN_INSTALL_OK

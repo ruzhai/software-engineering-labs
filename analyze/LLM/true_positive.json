@@ -1,0 +1,78 @@
+{
+  "DEF-01": {
+    "id": "DEF-01",
+    "name": "库存数量校验不完整",
+    "File": "src/hotel/m04_inventory/service.py",
+    "Line": 108,
+    "At": "release_online/release_offline 缺少正整数校验；reserve 只检查 <= 0",
+    "CWE": null,
+    "origin": "natural",
+    "status": "TP",
+    "reason": "负数释放反增已售；浮点/布尔值被接受；大整数触发原始 SQLite OverflowError。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "docs/process/lab4/records/current/natural-red.xml",
+      "docs/process/lab4/records/current/natural-green.xml",
+      "tests/test_lab4_regressions.py"
+    ],
+    "requirement": "REQ-027/REQ-013",
+    "fix": "四个扣减/释放入口共用严格正整数与范围校验，且在数据库绑定前执行。"
+  },
+  "DEF-02": {
+    "id": "DEF-02",
+    "name": "维修重算遗漏远期库存",
+    "File": "src/hotel/m07_room/service.py",
+    "Line": 358,
+    "At": "start + timedelta(days=REPAIR_HORIZON_DAYS)",
+    "CWE": null,
+    "origin": "natural",
+    "status": "TP",
+    "reason": "先建立第 60 天库存，再登记持续至第 65 天的维修，第 60 天上限仍为 10 而应为 9。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "docs/process/lab4/records/current/natural-red.xml",
+      "docs/process/lab4/records/current/natural-green.xml",
+      "tests/test_lab4_regressions.py"
+    ],
+    "requirement": "REQ-034",
+    "fix": "除短期窗口外，更新所有已存在的远期库存日期；修复回空闲也重算，避免稀疏日期造成巨大区间遍历。"
+  },
+  "DEF-03": {
+    "id": "DEF-03",
+    "name": "提前退房未释放未用房晚",
+    "File": "src/hotel/m07_room/service.py",
+    "Line": 151,
+    "At": "check_out 只变更房态与订单状态",
+    "CWE": null,
+    "origin": "natural",
+    "status": "TP",
+    "reason": "20 日入住、23 日离店，21 日退房后 21/22 日线上或线下已售仍为 1，占房记录仍覆盖未用房晚。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "docs/process/lab4/records/current/natural-red.xml",
+      "docs/process/lab4/records/current/natural-green.xml",
+      "tests/test_lab4_regressions.py"
+    ],
+    "requirement": "REQ-013",
+    "fix": "同一事务按原销售渠道归还未用晚次，删除未来 occupancy，保留已用首晚和历史订单金额。"
+  },
+  "DEF-04": {
+    "id": "DEF-04",
+    "name": "倒置库存日期区间静默返回空",
+    "File": "src/hotel/m04_inventory/service.py",
+    "Line": 49,
+    "At": "range((end - start).days + 1)",
+    "CWE": null,
+    "origin": "natural",
+    "status": "TP",
+    "reason": "结束日早于开始日时静默空结果，无法区别无数据与输入错误；此项为接口健壮性修复。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "docs/process/lab4/records/current/natural-red.xml",
+      "docs/process/lab4/records/current/natural-green.xml",
+      "tests/test_lab4_regressions.py"
+    ],
+    "requirement": "REQ-027/服务入口一致性",
+    "fix": "入口先校验 end >= start，错误不创建库存行。"
+  }
+}

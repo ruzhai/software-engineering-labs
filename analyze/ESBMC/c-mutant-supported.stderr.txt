@@ -1,0 +1,52 @@
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/inventory_mutant.c
+Converting
+WARNING: no definition for external symbol __security_cookie declared at file C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vcruntime.h line 394 column 1
+Generating GOTO Program
+GOTO program creation time: 0.179s
+GOTO program processing time: 0.001s
+Starting Bounded Model Checking
+Symex completed in: 0.000s (28 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 14 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (14 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.003s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file analyze/ESBMC/inventory_mutant.c line 6 column 3 function main thread 0
+----------------------------------------------------
+  limit = 64 (00000000 00000000 00000000 01000000)
+
+State 2 file analyze/ESBMC/inventory_mutant.c line 6 column 3 function main thread 0
+----------------------------------------------------
+  sold = 19 (00000000 00000000 00000000 00010011)
+
+State 3 file analyze/ESBMC/inventory_mutant.c line 6 column 3 function main thread 0
+----------------------------------------------------
+  qty = 46 (00000000 00000000 00000000 00101110)
+
+State 7 file analyze/ESBMC/inventory_mutant.c line 10 column 32 function main thread 0
+----------------------------------------------------
+  sold = 65 (00000000 00000000 00000000 01000001)
+
+State 8 file analyze/ESBMC/inventory_mutant.c line 11 column 3 function main thread 0
+----------------------------------------------------
+Violated property:
+  file analyze/ESBMC/inventory_mutant.c line 11 column 3 function main
+  assertion sold >= 0 && sold <= limit
+  sold >= 0 && sold <= limit
+
+
+** Results:
+analyze/ESBMC/inventory_mutant.c, function main
+  FAILED       [main.assertion.1]  line 11  assertion sold >= 0 && sold <= limit
+
+** 1 of 1 properties failed
+
+VERIFICATION FAILED

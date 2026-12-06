@@ -1,0 +1,14 @@
+diff --git a/src/hotel/m09_audit/repository.py b/src/hotel/m09_audit/repository.py
+index 99c510a..944bffe 100644
+--- a/src/hotel/m09_audit/repository.py
++++ b/src/hotel/m09_audit/repository.py
+@@ -32,8 +32,7 @@ class AuditRepository:
+         sql = f"SELECT * FROM audit_log WHERE {scope_sql}"
+         query_params = list(params)
+         if action:
+-            sql += " AND action = ?"
+-            query_params.append(action)
++            sql += f" AND action = '{action}'"
+         sql += " ORDER BY created_at DESC LIMIT ?"
+         query_params.append(limit)
+         rows = self.conn.execute(sql, tuple(query_params)).fetchall()

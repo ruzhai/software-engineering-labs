@@ -1,0 +1,76 @@
+{
+  "baseline": {
+    "tests": 166,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "red": {
+    "tests": 20,
+    "failures": 20,
+    "errors": 0,
+    "skipped": 0
+  },
+  "final_local": {
+    "tests": 211,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "target_tests": {
+    "tests": 52,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "statements_percent": 97.31543624161074,
+  "branches_percent": 88.46153846153847,
+  "bandit_count": 19,
+  "bandit_rules": {
+    "B101": 14,
+    "B112": 1,
+    "B608": 3,
+    "B105": 1
+  },
+  "ci_url": "https://github.com/ruzhai/software-engineering-labs/actions/runs/47594144245",
+  "ci_head": "6663a3864c15b5e084f10ed7bfcefaef08689155",
+  "ci_conclusion": "success",
+  "ci_junit": [
+    [
+      "docs/process/lab4/records/current/ci-latest-artifacts/junit-business/junit-business.xml",
+      {
+        "tests": 194,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    [
+      "docs/process/lab4/records/current/ci-latest-artifacts/junit-ui/junit-ui.xml",
+      {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  ],
+  "fuzz": "Done 207543836 runs in 601 second(s)",
+  "structured_fuzz": {
+    "result": "Done 1704335 runs in 21 second(s)",
+    "counts": {
+      "calls": 1700000,
+      "parsed_integer": 1364651,
+      "sqlite_attempts": 451541,
+      "business_rejections": 913110
+    },
+    "campaign_result": "Done 14346108 runs in 181 second(s)"
+  },
+  "clean_install": {
+    "tables": 27,
+    "login_ok": true,
+    "result": "CLEAN_INSTALL_OK",
+    "evidence": "docs/process/lab4/records/current/clean-install.log"
+  },
+  "personal_reflection": "pending_user"
+}

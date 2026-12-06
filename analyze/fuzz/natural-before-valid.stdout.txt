@@ -1,0 +1,14 @@
+
+ === Uncaught Python exception: ===
+OverflowError: Python int too large to convert to SQLite INTEGER
+Traceback (most recent call last):
+  File "/mnt/d/桌面放置/大三上/软件工程/tools/lab4/fuzz_inventory.py", line 45, in test_one_input
+    INVENTORY.reserve_online(CONN, RT.id, DAY, qty)
+  File "/mnt/d/桌面放置/大三上/软件工程/src/hotel/m04_inventory/service.py", line 106, in reserve_online
+    return InventoryRepository(conn).try_reserve_online(room_type_id, on_date, qty)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/桌面放置/大三上/软件工程/src/hotel/m04_inventory/repository.py", line 52, in try_reserve_online
+    cursor = self.conn.execute(
+             ^^^^^^^^^^^^^^^^^^
+OverflowError: Python int too large to convert to SQLite INTEGER
+

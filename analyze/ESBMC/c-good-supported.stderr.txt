@@ -1,0 +1,25 @@
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/ESBMC/inventory_good.c
+Converting
+WARNING: no definition for external symbol __security_cookie declared at file C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.51.36231\include\vcruntime.h line 394 column 1
+Generating GOTO Program
+GOTO program creation time: 0.205s
+GOTO program processing time: 0.001s
+Starting Bounded Model Checking
+Symex completed in: 0.001s (28 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 14 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (14 assignments)
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.001s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.010s
+BMC program time: 0.030s
+
+** Results:
+analyze/ESBMC/inventory_good.c, function main
+  PASSED       [main.assertion.1]  line 12  assertion sold >= 0 && sold <= limit
+
+** 0 of 1 properties failed, 1 passed
+
+VERIFICATION SUCCESSFUL

@@ -1,0 +1,18 @@
+{
+  "ES-01": {
+    "id": "ES-01",
+    "name": "Bounded inventory assertion",
+    "File": "analyze/ESBMC/inventory_mutant.c",
+    "Line": 11,
+    "At": "assert(sold >= 0 && sold <= limit)",
+    "CWE": null,
+    "origin": "injected:INJ-01-model",
+    "status": "TP",
+    "reason": "limit=64,sold=19,qty=46 导致 sold=65；真实 SQLite 原仓储拒绝，植入仓储接受。仅证明模型范围与对应反例。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "analyze/ESBMC/c-mutant-supported.stderr.txt",
+      "analyze/ESBMC/sqlite-counterexample.json"
+    ]
+  }
+}

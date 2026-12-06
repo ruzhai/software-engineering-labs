@@ -1,0 +1,52 @@
+INFO: Instrumenting datetime
+INFO: Instrumenting hotel
+INFO: Instrumenting hotel.core
+INFO: Instrumenting hotel.core.db
+INFO: Instrumenting __future__
+INFO: Instrumenting sqlite3
+INFO: Instrumenting sqlite3.dbapi2
+INFO: Instrumenting hotel.core.schema
+INFO: Instrumenting hotel.core.errors
+INFO: Instrumenting hotel.m02_store
+INFO: Instrumenting hotel.m02_store.service
+INFO: Instrumenting hotel.core.auth
+INFO: Instrumenting hotel.m01_account
+INFO: Instrumenting hotel.m01_account.model
+INFO: Instrumenting hotel.core.ids
+INFO: Instrumenting uuid
+INFO: Instrumenting platform
+INFO: Instrumenting hotel.m02_store.model
+INFO: Instrumenting hotel.m02_store.repository
+INFO: Instrumenting hotel.m04_inventory
+INFO: Instrumenting hotel.m04_inventory.service
+INFO: Instrumenting hotel.m04_inventory.model
+INFO: Instrumenting hotel.m04_inventory.repository
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 20261206
+INFO:        4 files found in analyze/fuzz/corpus
+INFO: seed corpus: files: 4 min: 1b max: 19b total: 23b rss: 46Mb
+#5	INITED cov: 22 ft: 22 corp: 3/21b exec/s: 0 rss: 46Mb
+#8	NEW    cov: 23 ft: 23 corp: 4/40b lim: 19 exec/s: 0 rss: 46Mb L: 19/19 MS: 3 CrossOver-ShuffleBytes-ChangeByte-
+#24	REDUCE cov: 23 ft: 23 corp: 4/34b lim: 19 exec/s: 0 rss: 46Mb L: 13/19 MS: 1 CrossOver-
+#31	REDUCE cov: 23 ft: 23 corp: 4/25b lim: 19 exec/s: 0 rss: 46Mb L: 10/13 MS: 2 ShuffleBytes-EraseBytes-
+#72	REDUCE cov: 23 ft: 23 corp: 4/22b lim: 19 exec/s: 0 rss: 46Mb L: 10/10 MS: 1 EraseBytes-
+#85	REDUCE cov: 23 ft: 23 corp: 4/21b lim: 19 exec/s: 0 rss: 46Mb L: 9/10 MS: 3 ChangeASCIIInt-ChangeBit-EraseBytes-
+#187	REDUCE cov: 23 ft: 23 corp: 4/18b lim: 19 exec/s: 0 rss: 46Mb L: 6/10 MS: 2 CrossOver-EraseBytes-
+#246	REDUCE cov: 23 ft: 23 corp: 4/17b lim: 19 exec/s: 0 rss: 46Mb L: 5/10 MS: 4 ChangeBit-CMP-ChangeBit-EraseBytes- DE: "\000\000"-
+#503	REDUCE cov: 23 ft: 23 corp: 4/15b lim: 19 exec/s: 0 rss: 46Mb L: 3/10 MS: 2 ChangeBinInt-EraseBytes-
+#519	REDUCE cov: 23 ft: 23 corp: 4/14b lim: 19 exec/s: 0 rss: 46Mb L: 2/10 MS: 1 EraseBytes-
+#686	REDUCE cov: 23 ft: 23 corp: 4/13b lim: 19 exec/s: 0 rss: 46Mb L: 1/10 MS: 2 EraseBytes-ChangeByte-
+#1048576	pulse  cov: 23 ft: 23 corp: 4/13b lim: 64 exec/s: 349525 rss: 46Mb
+#2097152	pulse  cov: 23 ft: 23 corp: 4/13b lim: 64 exec/s: 349525 rss: 46Mb
+#4194304	pulse  cov: 23 ft: 23 corp: 4/13b lim: 64 exec/s: 349525 rss: 46Mb
+#8388608	pulse  cov: 23 ft: 23 corp: 4/13b lim: 64 exec/s: 335544 rss: 46Mb
+#16777216	pulse  cov: 23 ft: 23 corp: 4/13b lim: 64 exec/s: 328965 rss: 46Mb
+#19695104	DONE   cov: 23 ft: 23 corp: 4/13b lim: 64 exec/s: 322870 rss: 46Mb
+###### Recommended dictionary. ######
+"\000\000" # Uses: 1587418
+###### End of recommended dictionary. ######
+Done 19695104 runs in 61 second(s)

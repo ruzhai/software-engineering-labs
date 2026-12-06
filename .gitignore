@@ -17,6 +17,7 @@ dist/
 *.db-wal
 *.db-shm
 *.sqlite3
+.coverage
 data/
 *.egg-info/
 .pytest_cache/

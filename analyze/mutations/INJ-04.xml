@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.959" timestamp="2026-12-06T09:34:12.820565+08:00" hostname="零号机"><testcase classname="tests.test_lab4_injection_guards" name="test_foreign_store_notification_is_denied" time="0.788"><failure message="Failed: DID NOT RAISE PermissionDenied">tests\test_lab4_injection_guards.py:69: in test_foreign_store_notification_is_denied
+    with pytest.raises(PermissionDenied):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE PermissionDenied</failure></testcase></testsuite></testsuites>

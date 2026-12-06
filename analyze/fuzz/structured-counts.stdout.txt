@@ -1,0 +1,17 @@
+LAB4_COUNTS={"calls": 100000, "parsed_integer": 80594, "sqlite_attempts": 26864, "business_rejections": 53730}
+LAB4_COUNTS={"calls": 200000, "parsed_integer": 161299, "sqlite_attempts": 53383, "business_rejections": 107916}
+LAB4_COUNTS={"calls": 300000, "parsed_integer": 241684, "sqlite_attempts": 79887, "business_rejections": 161797}
+LAB4_COUNTS={"calls": 400000, "parsed_integer": 322414, "sqlite_attempts": 106447, "business_rejections": 215967}
+LAB4_COUNTS={"calls": 500000, "parsed_integer": 402879, "sqlite_attempts": 132775, "business_rejections": 270104}
+LAB4_COUNTS={"calls": 600000, "parsed_integer": 483358, "sqlite_attempts": 159072, "business_rejections": 324286}
+LAB4_COUNTS={"calls": 700000, "parsed_integer": 564104, "sqlite_attempts": 185579, "business_rejections": 378525}
+LAB4_COUNTS={"calls": 800000, "parsed_integer": 644198, "sqlite_attempts": 212172, "business_rejections": 432026}
+LAB4_COUNTS={"calls": 900000, "parsed_integer": 724217, "sqlite_attempts": 238637, "business_rejections": 485580}
+LAB4_COUNTS={"calls": 1000000, "parsed_integer": 804297, "sqlite_attempts": 265355, "business_rejections": 538942}
+LAB4_COUNTS={"calls": 1100000, "parsed_integer": 884167, "sqlite_attempts": 291822, "business_rejections": 592345}
+LAB4_COUNTS={"calls": 1200000, "parsed_integer": 964363, "sqlite_attempts": 318204, "business_rejections": 646159}
+LAB4_COUNTS={"calls": 1300000, "parsed_integer": 1044474, "sqlite_attempts": 344944, "business_rejections": 699530}
+LAB4_COUNTS={"calls": 1400000, "parsed_integer": 1124463, "sqlite_attempts": 371751, "business_rejections": 752712}
+LAB4_COUNTS={"calls": 1500000, "parsed_integer": 1204424, "sqlite_attempts": 398264, "business_rejections": 806160}
+LAB4_COUNTS={"calls": 1600000, "parsed_integer": 1284303, "sqlite_attempts": 424876, "business_rejections": 859427}
+LAB4_COUNTS={"calls": 1700000, "parsed_integer": 1364651, "sqlite_attempts": 451541, "business_rejections": 913110}

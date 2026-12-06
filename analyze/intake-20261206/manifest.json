@@ -1,0 +1,22 @@
+[
+  {
+    "path": "src/hotel/m04_inventory/repository.py",
+    "incoming_sha256": "05c2959318fa329876b7005b39a6967074c068ac4290895b719b5f4fe8a15c9f",
+    "head_sha256": "d081246428bf4d4965a042b645c1602d8eaad915785667221750cc7a35e85d92"
+  },
+  {
+    "path": "src/hotel/m09_audit/repository.py",
+    "incoming_sha256": "1ce14541c328d6ef12acc95cdbd91bd3de7303995eb6f3b990ac170e5015c4af",
+    "head_sha256": "a659d01ef5f86fb71ec241803646da34196d7b860e103183e5435fc889aa1d04"
+  },
+  {
+    "path": "src/hotel/m09_audit/service.py",
+    "incoming_sha256": "b77c36d1bc964977b73d8f31450622e0086e244cc26a3326b51833e0c9103a3d",
+    "head_sha256": "b198b84af38c9029fb33315c6350afbcc5452199e883d0668fd65d2a6b72020a"
+  },
+  {
+    "path": "src/hotel/m10_notify/service.py",
+    "incoming_sha256": "f145b4bf144f0820b82bd45dbbf68c8b040e84a7d26d4e85d08068155d2f4811",
+    "head_sha256": "d006771f2c61123647ccf921e580a25895b5c2cdb28aa171edc18586ee6112c0"
+  }
+]

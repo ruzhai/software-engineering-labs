@@ -1,0 +1,18 @@
+{
+  "BA-01": {
+    "id": "BA-01",
+    "name": "SQL construction with injected action",
+    "File": "src/hotel/m09_audit/repository.py",
+    "Line": 32,
+    "At": "sql = f\"SELECT * FROM audit_log WHERE {scope_sql}\"",
+    "CWE": "CWE-89",
+    "origin": "injected:INJ-02",
+    "status": "TP",
+    "reason": "整个查询后续拼入外部 action，guard 复现注入。重要限制：B608 在自然版本同一构造点也存在，工具没有新增告警；这是含漏洞查询被标记，不是精准定位了新增行。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "analyze/mutations/INJ-02-bandit.stdout.txt",
+      "analyze/mutations/INJ-02.xml"
+    ]
+  }
+}

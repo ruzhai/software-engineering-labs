@@ -1,0 +1,13 @@
+diff --git a/src/hotel/m04_inventory/repository.py b/src/hotel/m04_inventory/repository.py
+index 63b06d0..49b3184 100644
+--- a/src/hotel/m04_inventory/repository.py
++++ b/src/hotel/m04_inventory/repository.py
+@@ -51,7 +51,7 @@ class InventoryRepository:
+         # 条件更新是防超卖的关键：影响行数为 0 说明这一晚已经不够了。
+         cursor = self.conn.execute(
+             "UPDATE daily_inventory SET online_sold = online_sold + ?"
+-            " WHERE room_type_id = ? AND inv_date = ? AND online_sold + ? <= online_limit",
++            " WHERE room_type_id = ? AND inv_date = ? AND online_sold + ? <= online_limit + 1",
+             (qty, room_type_id, on_date.isoformat(), qty),
+         )
+         return cursor.rowcount == 1

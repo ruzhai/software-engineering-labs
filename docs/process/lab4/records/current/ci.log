@@ -1,0 +1,776 @@
+Tk UI tests (Windows)	Set up job	﻿2026-12-06T01:34:55.1443905Z Current runner version: '2.338.2'
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1499405Z ##[group]Runner Image Provisioner
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1500269Z Hosted Compute Agent
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1500870Z Version: 20261111.635
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1501501Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1502376Z Build Date: 2026-11-11T01:49:01Z
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1503218Z Worker ID: {0b2f27c7-7ecf-4b6d-9710-ae4d9157f990}
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1503920Z Region: eastus2
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1504483Z Cloud: Azure
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1504982Z ##[endgroup]
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1506199Z ##[group]Operating System
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1506815Z Microsoft Windows Server 2025
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1507337Z 10.0.26100
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1507817Z Datacenter
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1508354Z ##[endgroup]
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1508928Z ##[group]Runner Image
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1509674Z Image: windows-2025-vs2026
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1510198Z Version: 20261129.326.1
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1511278Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1513358Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1514250Z ##[endgroup]
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1515221Z ##[group]GITHUB_TOKEN Permissions
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1517749Z Contents: read
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1518278Z Metadata: read
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1518795Z ##[endgroup]
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1521059Z Secret source: Actions
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1522209Z Cache mode: write
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1523080Z Prepare workflow directory
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1840890Z Prepare all required actions
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.1913197Z Getting action download info
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.3649913Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.4848156Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.6180307Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Tk UI tests (Windows)	Set up job	2026-12-06T01:34:55.9214628Z Complete job name: Tk UI tests (Windows)
+Tk UI tests (Windows)	Checkout repository	﻿2026-12-06T01:34:56.0862902Z ##[group]Run actions/checkout@v4
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0864302Z with:
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0864803Z   repository: ruzhai/software-engineering-labs
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0868995Z   token: ***
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0869451Z   ssh-strict: true
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0869892Z   ssh-user: git
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0870347Z   persist-credentials: true
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0870822Z   clean: true
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0871249Z   sparse-checkout-cone-mode: true
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0871777Z   fetch-depth: 1
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0872228Z   fetch-tags: false
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0872672Z   show-progress: true
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0873105Z   lfs: false
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0873492Z   submodules: false
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0874001Z   set-safe-directory: true
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0874497Z   allow-unsafe-pr-checkout: false
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.0875338Z ##[endgroup]
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.2647101Z Syncing repository: ruzhai/software-engineering-labs
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.2648958Z ##[group]Getting Git version info
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.2649911Z Working directory is 'D:\a\software-engineering-labs\software-engineering-labs'
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.3353437Z [command]"C:\Program Files\Git\bin\git.exe" version
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.6568061Z git version 2.56.1.windows.1
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.6630995Z ##[endgroup]
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.6655158Z Temporarily overriding HOME='D:\a\_temp\642d2d16-5fc4-423d-bc75-a821d8924f56' before making global git config changes
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.6657544Z Adding repository directory to the temporary git global config as a safe directory
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.6668272Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\software-engineering-labs\software-engineering-labs
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.7461681Z Deleting the contents of 'D:\a\software-engineering-labs\software-engineering-labs'
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.7469012Z ##[group]Initializing the repository
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.7479237Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\software-engineering-labs\software-engineering-labs
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.8550747Z Initialized empty Git repository in D:/a/software-engineering-labs/software-engineering-labs/.git/
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.8607994Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/ruzhai/software-engineering-labs
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.9282362Z ##[endgroup]
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.9284659Z ##[group]Disabling automatic garbage collection
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.9289891Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.9687289Z ##[endgroup]
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.9689527Z ##[group]Setting up auth
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:56.9700124Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:57.0119575Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:58.4763993Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:58.5159920Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:59.1016525Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:59.1414114Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:59.8061225Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:59.8586825Z ##[endgroup]
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:59.8587872Z ##[group]Fetching the repository
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:34:59.8601834Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +dfb7d29a7d42d2cd7d83821097272dcaf21d1ef4:refs/remotes/origin/lab4
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:01.6044341Z From https://github.com/ruzhai/software-engineering-labs
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:01.6045783Z  * [new ref]         dfb7d29a7d42d2cd7d83821097272dcaf21d1ef4 -> origin/lab4
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:01.6094439Z ##[endgroup]
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:01.6095068Z ##[group]Determining the checkout info
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:01.6097753Z ##[endgroup]
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:01.6111799Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:01.6795237Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:01.7189059Z ##[group]Checking out the ref
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:01.7198424Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B lab4 refs/remotes/origin/lab4
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:01.9934339Z Switched to a new branch 'lab4'
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:01.9953018Z branch 'lab4' set up to track 'origin/lab4'.
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:02.0040913Z ##[endgroup]
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:02.0522348Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+Tk UI tests (Windows)	Checkout repository	2026-12-06T01:35:02.0899507Z dfb7d29a7d42d2cd7d83821097272dcaf21d1ef4
+Tk UI tests (Windows)	Set up Python	﻿2026-12-06T01:35:02.1423184Z ##[group]Run actions/setup-python@v5
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.1423774Z with:
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.1424095Z   python-version: 3.12
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.1424422Z   cache: pip
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.1424723Z   check-latest: false
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.1427383Z   token: ***
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.1427758Z   update-environment: true
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.1428292Z   allow-prereleases: false
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.1428629Z   freethreaded: false
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.1428934Z ##[endgroup]
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.3060148Z ##[group]Installed versions
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.3253899Z (node:7888) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.3254739Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.3255471Z Successfully set up CPython (3.12.10)
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:02.3256860Z ##[endgroup]
+Tk UI tests (Windows)	Set up Python	2026-12-06T01:35:05.0318974Z pip cache is not found
+Tk UI tests (Windows)	Install project	﻿2026-12-06T01:35:05.0667877Z ##[group]Run python -m pip install --upgrade pip
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:05.0668547Z ^[[36;1mpython -m pip install --upgrade pip^[[0m
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:05.0669002Z ^[[36;1mpython -m pip install -e ".[dev]"^[[0m
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:05.0688832Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:05.0689364Z env:
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:05.0689750Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:05.0690287Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:05.0690863Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:05.0691350Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:05.0691818Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:05.0692201Z ##[endgroup]
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:11.2026435Z Requirement already satisfied: pip in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (26.3)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:13.0668439Z Obtaining file:///D:/a/software-engineering-labs/software-engineering-labs
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:13.0701494Z   Installing build dependencies: started
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:16.0405203Z   Installing build dependencies: finished with status 'done'
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:16.0421088Z   Checking if build backend supports build_editable: started
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:16.5834124Z   Checking if build backend supports build_editable: finished with status 'done'
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:16.5860007Z   Getting requirements to build editable: started
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:17.8308824Z   Getting requirements to build editable: finished with status 'done'
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:17.8344825Z   Preparing editable metadata (pyproject.toml): started
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:18.2017730Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:19.0633021Z Collecting pytest>=8 (from hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:19.2814667Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:19.3994470Z Collecting pylint>=3 (from hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:19.4176927Z   Downloading pylint-4.1.5-py3-none-any.whl.metadata (12 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:19.6389869Z Collecting black>=24 (from hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:19.6485916Z   Downloading black-26.10.1-cp312-cp312-win_amd64.whl.metadata (108 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:19.7151725Z Requirement already satisfied: click>=8.0.0 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from black>=24->hotel-booking==0.1.0) (8.5.1)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:19.8147076Z Collecting mypy-extensions>=0.4.3 (from black>=24->hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:19.8228810Z   Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:19.8407748Z Requirement already satisfied: packaging>=22.0 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from black>=24->hotel-booking==0.1.0) (26.4)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:19.9322147Z Collecting pathspec>=1.0.0 (from black>=24->hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:19.9442908Z   Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:19.9645611Z Requirement already satisfied: platformdirs>=2 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from black>=24->hotel-booking==0.1.0) (4.14.9)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.0899155Z Collecting pytokens~=0.4.0 (from black>=24->hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.0995387Z   Downloading pytokens-0.4.1-cp312-cp312-win_amd64.whl.metadata (3.9 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.3084534Z Collecting astroid<=4.4,>=4.3.4 (from pylint>=3->hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.3189733Z   Downloading astroid-4.4.0-py3-none-any.whl.metadata (4.3 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.3355856Z Requirement already satisfied: colorama>=0.4.5 in C:\hostedtoolcache\windows\Python\3.12.10\x64\Lib\site-packages (from pylint>=3->hotel-booking==0.1.0) (0.4.6)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.4515921Z Collecting dill>=0.3.6 (from pylint>=3->hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.4595533Z   Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.6600360Z Collecting isort!=5.13,<10,>=5 (from pylint>=3->hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.6696031Z   Downloading isort-9.0.2-cp312-cp312-win_amd64.whl.metadata (11 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.7515970Z Collecting mccabe<0.8,>=0.6 (from pylint>=3->hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.7598611Z   Downloading mccabe-0.7.0-py2.py3-none-any.whl.metadata (5.0 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.8424277Z Collecting tomlkit>=0.10.1 (from pylint>=3->hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.8514989Z   Downloading tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.9583114Z Collecting iniconfig>=2 (from pytest>=8->hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:20.9715267Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.0729989Z Collecting pluggy<2,>=1.6 (from pytest>=8->hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.0813117Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.2241434Z Collecting pygments>=2.15 (from pytest>=8->hotel-booking==0.1.0)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.2335962Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.2680531Z Downloading black-26.10.1-cp312-cp312-win_amd64.whl (1.6 MB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.4146405Z    ---------------------------------------- 1.6/1.6 MB 10.9 MB/s  0:00:00
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.4257671Z Downloading pytokens-0.4.1-cp312-cp312-win_amd64.whl (103 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.4507821Z Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.4794464Z Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.5060951Z Downloading pylint-4.1.5-py3-none-any.whl (591 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.5479481Z    ---------------------------------------- 591.8/591.8 kB 10.6 MB/s  0:00:00
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.5562393Z Downloading astroid-4.4.0-py3-none-any.whl (303 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.5942726Z Downloading isort-9.0.2-cp312-cp312-win_amd64.whl (880 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.6423776Z    ---------------------------------------- 880.4/880.4 kB 19.3 MB/s  0:00:00
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.6744639Z Downloading mccabe-0.7.0-py2.py3-none-any.whl (7.3 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.6959533Z Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.7203510Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.7560961Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.7811620Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.8011927Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.8532904Z    ---------------------------------------- 1.3/1.3 MB 21.5 MB/s  0:00:00
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.8611096Z Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.9682895Z Building wheels for collected packages: hotel-booking
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:21.9752716Z   Building editable for hotel-booking (pyproject.toml): started
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:22.3891353Z   Building editable for hotel-booking (pyproject.toml): finished with status 'done'
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:22.3928691Z   Created wheel for hotel-booking: filename=hotel_booking-0.1.0-0.editable-py3-none-any.whl size=1703 sha256=680f7e9d7958ad11b3e86548eb31800efe36e9b66534915b2676a45556a49a90
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:22.3930277Z   Stored in directory: C:\Users\runneradmin\AppData\Local\Temp\pip-ephem-wheel-cache-t338rxc2\wheels\bd\22\a5\c3b7dcb751650124500461871307cc827d2d28163585ba8a7d
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:22.3952924Z Successfully built hotel-booking
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:22.4484584Z Installing collected packages: tomlkit, pytokens, pygments, pluggy, pathspec, mypy-extensions, mccabe, iniconfig, hotel-booking, dill, astroid, pytest, isort, black, pylint
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:27.6459801Z 
+Tk UI tests (Windows)	Install project	2026-12-06T01:35:27.6483194Z Successfully installed astroid-4.4.0 black-26.10.1 dill-0.4.1 hotel-booking-0.1.0 iniconfig-2.3.1 isort-9.0.2 mccabe-0.7.0 mypy-extensions-1.2.0 pathspec-1.1.1 pluggy-1.7.0 pygments-2.21.0 pylint-4.1.5 pytest-9.2.0 pytokens-0.4.1 tomlkit-0.15.3
+Tk UI tests (Windows)	Run Tk UI scenarios	﻿2026-12-06T01:35:27.8166006Z ##[group]Run mkdir -p artifacts
+Tk UI tests (Windows)	Run Tk UI scenarios	2026-12-06T01:35:27.8166532Z ^[[36;1mmkdir -p artifacts^[[0m
+Tk UI tests (Windows)	Run Tk UI scenarios	2026-12-06T01:35:27.8166986Z ^[[36;1mpython -m pytest tests/test_ui_runtime.py -ra --tb=short \^[[0m
+Tk UI tests (Windows)	Run Tk UI scenarios	2026-12-06T01:35:27.8167505Z ^[[36;1m  --junitxml=artifacts/junit-ui.xml^[[0m
+Tk UI tests (Windows)	Run Tk UI scenarios	2026-12-06T01:35:27.8180041Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+Tk UI tests (Windows)	Run Tk UI scenarios	2026-12-06T01:35:27.8180561Z env:
+Tk UI tests (Windows)	Run Tk UI scenarios	2026-12-06T01:35:27.8180957Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+Tk UI tests (Windows)	Run Tk UI scenarios	2026-12-06T01:35:27.8181517Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+Tk UI tests (Windows)	Run Tk UI scenarios	2026-12-06T01:35:27.8182079Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+Tk UI tests (Windows)	Run Tk UI scenarios	2026-12-06T01:35:27.8182579Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+Tk UI tests (Windows)	Run Tk UI scenarios	2026-12-06T01:35:27.8183100Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+Tk UI tests (Windows)	Run Tk UI scenarios	2026-12-06T01:35:27.8183528Z ##[endgroup]
+Tk UI tests (Windows)	Run Tk UI scenarios	2026-12-06T01:36:05.8685003Z ..................                                                       [100%]
+Tk UI tests (Windows)	Run Tk UI scenarios	2026-12-06T01:36:05.8685777Z 18 passed in 37.10s
+Tk UI tests (Windows)	Upload JUnit results	﻿2026-12-06T01:36:05.9289272Z ##[group]Run actions/upload-artifact@v4
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9290279Z with:
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9291000Z   name: junit-ui
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9291326Z   path: artifacts/
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9291643Z   if-no-files-found: warn
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9291986Z   compression-level: 6
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9292290Z   overwrite: false
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9292577Z   include-hidden-files: false
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9292923Z env:
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9293286Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9293843Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9294433Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9294896Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9295398Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:05.9295799Z ##[endgroup]
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.1258645Z (node:6616) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.1260075Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.1323351Z With the provided path, there will be 1 file uploaded
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.1327766Z Artifact name is valid!
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.1329629Z Root directory input is valid!
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.3616005Z Beginning upload of artifact content to blob storage
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.3804943Z (node:6616) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.4455771Z Uploaded bytes 748
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.4642430Z Finished uploading artifact content to blob storage!
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.4643602Z SHA256 digest of uploaded artifact zip is 9f4c86440c5ac9579642d1d8406ff30bf4aeb5890af19613360955997e84f630
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.4646928Z Finalizing artifact upload
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.7833044Z Artifact junit-ui.zip successfully finalized. Artifact ID 15963597411
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.7834314Z Artifact junit-ui has been successfully uploaded! Final size is 748 bytes. Artifact ID is 15963597411
+Tk UI tests (Windows)	Upload JUnit results	2026-12-06T01:36:06.7844700Z Artifact download URL: https://github.com/ruzhai/software-engineering-labs/actions/runs/47593798042/artifacts/15963597411
+Tk UI tests (Windows)	Post Set up Python	﻿2026-12-06T01:36:06.8231041Z Post job cleanup.
+Tk UI tests (Windows)	Post Set up Python	2026-12-06T01:36:06.9764969Z (node:4152) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Tk UI tests (Windows)	Post Set up Python	2026-12-06T01:36:06.9766899Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Tk UI tests (Windows)	Post Set up Python	2026-12-06T01:36:07.0707384Z [command]"C:\Program Files\Git\usr\bin\tar.exe" --posix -cf cache.tzst --exclude cache.tzst -P -C D:/a/software-engineering-labs/software-engineering-labs --files-from manifest.txt --force-local --use-compress-program "zstd -T0"
+Tk UI tests (Windows)	Post Set up Python	2026-12-06T01:36:07.3629589Z (node:4152) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Tk UI tests (Windows)	Post Set up Python	2026-12-06T01:36:07.5405172Z Sent 6828121 of 6828121 (100.0%), 34.6 MBs/sec
+Tk UI tests (Windows)	Post Set up Python	2026-12-06T01:36:07.6147286Z Cache saved with the key: setup-python-Windows-x64-python-3.12.10-pip-79f4cd49e433c1c9a044fd569454bf57590559c4f01d7d92e9af37cfee8c4cdf
+Tk UI tests (Windows)	Post Checkout repository	﻿2026-12-06T01:36:07.6493302Z Post job cleanup.
+Tk UI tests (Windows)	Post Checkout repository	2026-12-06T01:36:07.8281136Z [command]"C:\Program Files\Git\bin\git.exe" version
+Tk UI tests (Windows)	Post Checkout repository	2026-12-06T01:36:07.8650023Z git version 2.56.1.windows.1
+Tk UI tests (Windows)	Post Checkout repository	2026-12-06T01:36:07.8724615Z Temporarily overriding HOME='D:\a\_temp\c8d3b1d2-b2f9-4646-9d96-e9e54af77e8a' before making global git config changes
+Tk UI tests (Windows)	Post Checkout repository	2026-12-06T01:36:07.8725978Z Adding repository directory to the temporary git global config as a safe directory
+Tk UI tests (Windows)	Post Checkout repository	2026-12-06T01:36:07.8734301Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\software-engineering-labs\software-engineering-labs
+Tk UI tests (Windows)	Post Checkout repository	2026-12-06T01:36:07.9176864Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+Tk UI tests (Windows)	Post Checkout repository	2026-12-06T01:36:07.9625247Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+Tk UI tests (Windows)	Post Checkout repository	2026-12-06T01:36:08.5629444Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Tk UI tests (Windows)	Post Checkout repository	2026-12-06T01:36:08.5969155Z http.https://github.com/.extraheader
+Tk UI tests (Windows)	Post Checkout repository	2026-12-06T01:36:08.6021004Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+Tk UI tests (Windows)	Post Checkout repository	2026-12-06T01:36:08.6398797Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+Tk UI tests (Windows)	Post Checkout repository	2026-12-06T01:36:09.1907699Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+Tk UI tests (Windows)	Post Checkout repository	2026-12-06T01:36:09.2300763Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+Tk UI tests (Windows)	Complete job	﻿2026-12-06T01:36:09.8354114Z Cleaning up orphan processes
+Tk UI tests (Windows)	Complete job	2026-12-06T01:36:09.9161145Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Business tests (Linux)	Set up job	﻿2026-12-06T01:34:55.3638382Z Current runner version: '2.338.2'
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3675857Z ##[group]Runner Image Provisioner
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3677319Z Hosted Compute Agent
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3678389Z Version: 20261111.635
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3679609Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3681019Z Build Date: 2026-11-11T01:49:01Z
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3682272Z Worker ID: {74dc7ac3-ae8d-4690-89de-d520fcb61885}
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3683713Z Region: centralus
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3685029Z Cloud: Azure
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3686018Z ##[endgroup]
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3688335Z ##[group]Operating System
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3689438Z Ubuntu
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3690430Z 26.04.1
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3691546Z LTS
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3692476Z ##[endgroup]
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3693586Z ##[group]Runner Image
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3694843Z Image: ubuntu-26.04
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3695991Z Version: 20261129.15.1
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3698061Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3701211Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3703032Z ##[endgroup]
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3705371Z ##[group]GITHUB_TOKEN Permissions
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3708359Z Contents: read
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3709965Z Metadata: read
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3710951Z ##[endgroup]
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3713812Z Secret source: Actions
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3715795Z Cache mode: write
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.3717366Z Prepare workflow directory
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.4087266Z Prepare all required actions
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.4158372Z Getting action download info
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.6305446Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.7184333Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.7776902Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Business tests (Linux)	Set up job	2026-12-06T01:34:55.9666983Z Complete job name: Business tests (Linux)
+Business tests (Linux)	Checkout repository	﻿2026-12-06T01:34:56.0541995Z ##[group]Run actions/checkout@v4
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0542981Z with:
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0543516Z   repository: ruzhai/software-engineering-labs
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0547476Z   token: ***
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0547945Z   ssh-strict: true
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0548419Z   ssh-user: git
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0548894Z   persist-credentials: true
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0549413Z   clean: true
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0549884Z   sparse-checkout-cone-mode: true
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0550444Z   fetch-depth: 1
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0550908Z   fetch-tags: false
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0551388Z   show-progress: true
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0551867Z   lfs: false
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0552303Z   submodules: false
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0552776Z   set-safe-directory: true
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0553312Z   allow-unsafe-pr-checkout: false
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.0554136Z ##[endgroup]
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3478613Z Syncing repository: ruzhai/software-engineering-labs
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3481774Z ##[group]Getting Git version info
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3483199Z Working directory is '/home/runner/work/software-engineering-labs/software-engineering-labs'
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3485306Z [command]/usr/bin/git version
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3486089Z git version 2.56.1
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3488625Z ##[endgroup]
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3493674Z Temporarily overriding HOME='/home/runner/work/_temp/730ba3c8-5f0b-4be9-818f-db38415fb5da' before making global git config changes
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3495954Z Adding repository directory to the temporary git global config as a safe directory
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3498231Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/software-engineering-labs/software-engineering-labs
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3565424Z Deleting the contents of '/home/runner/work/software-engineering-labs/software-engineering-labs'
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3569580Z ##[group]Initializing the repository
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3583332Z [command]/usr/bin/git init /home/runner/work/software-engineering-labs/software-engineering-labs
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3700997Z hint: Using 'master' as the name for the initial branch. This default branch name
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3702884Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3704189Z hint: to use in all of your new repositories, which will suppress this warning,
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3705881Z hint: call:
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3706976Z hint:
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3707902Z hint: 	git config --global init.defaultBranch <name>
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3708602Z hint:
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3709381Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3711263Z hint: 'development'. The just-created branch can be renamed via this command:
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3712747Z hint:
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3713552Z hint: 	git branch -m <name>
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3714524Z hint:
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3715851Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3733074Z Initialized empty Git repository in /home/runner/work/software-engineering-labs/software-engineering-labs/.git/
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3746531Z [command]/usr/bin/git remote add origin https://github.com/ruzhai/software-engineering-labs
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3823829Z ##[endgroup]
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3825679Z ##[group]Disabling automatic garbage collection
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3827801Z [command]/usr/bin/git config --local gc.auto 0
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3866686Z ##[endgroup]
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3868055Z ##[group]Setting up auth
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3873278Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.3918592Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.4542879Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.4585965Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.4904938Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.4943368Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.5229704Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.5273847Z ##[endgroup]
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.5275929Z ##[group]Fetching the repository
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:56.5285852Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +dfb7d29a7d42d2cd7d83821097272dcaf21d1ef4:refs/remotes/origin/lab4
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.4717782Z From https://github.com/ruzhai/software-engineering-labs
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.4721016Z  * [new ref]         dfb7d29a7d42d2cd7d83821097272dcaf21d1ef4 -> origin/lab4
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.4726760Z ##[endgroup]
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.4728790Z ##[group]Determining the checkout info
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.4730705Z ##[endgroup]
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.4732231Z [command]/usr/bin/git sparse-checkout disable
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.4792130Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.4823407Z ##[group]Checking out the ref
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.4827436Z [command]/usr/bin/git checkout --progress --force -B lab4 refs/remotes/origin/lab4
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.6111205Z Switched to a new branch 'lab4'
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.6118109Z branch 'lab4' set up to track 'origin/lab4'.
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.6131306Z ##[endgroup]
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.6180909Z [command]/usr/bin/git log -1 --format=%H
+Business tests (Linux)	Checkout repository	2026-12-06T01:34:57.6206831Z dfb7d29a7d42d2cd7d83821097272dcaf21d1ef4
+Business tests (Linux)	Set up Python	﻿2026-12-06T01:34:57.6603208Z ##[group]Run actions/setup-python@v5
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.6604865Z with:
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.6605743Z   python-version: 3.12
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.6606715Z   cache: pip
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.6607603Z   check-latest: false
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.6617603Z   token: ***
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.6618531Z   update-environment: true
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.6619638Z   allow-prereleases: false
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.6620706Z   freethreaded: false
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.6621660Z ##[endgroup]
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.8035363Z ##[group]Installed versions
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.8166489Z (node:2374) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.8169942Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.8172130Z Successfully set up CPython (3.12.16)
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.8174375Z ##[endgroup]
+Business tests (Linux)	Set up Python	2026-12-06T01:34:57.9483020Z [command]/opt/hostedtoolcache/Python/3.12.16/x64/bin/pip cache dir
+Business tests (Linux)	Set up Python	2026-12-06T01:34:58.2727199Z /home/runner/.cache/pip
+Business tests (Linux)	Set up Python	2026-12-06T01:34:58.4317403Z pip cache is not found
+Business tests (Linux)	Install project	﻿2026-12-06T01:34:58.4484517Z ##[group]Run python -m pip install --upgrade pip
+Business tests (Linux)	Install project	2026-12-06T01:34:58.4485261Z ^[[36;1mpython -m pip install --upgrade pip^[[0m
+Business tests (Linux)	Install project	2026-12-06T01:34:58.4485625Z ^[[36;1mpython -m pip install -e ".[dev,lab4]"^[[0m
+Business tests (Linux)	Install project	2026-12-06T01:34:58.4525298Z shell: /usr/bin/bash -e {0}
+Business tests (Linux)	Install project	2026-12-06T01:34:58.4525589Z env:
+Business tests (Linux)	Install project	2026-12-06T01:34:58.4525865Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Business tests (Linux)	Install project	2026-12-06T01:34:58.4526329Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Business tests (Linux)	Install project	2026-12-06T01:34:58.4526774Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Business tests (Linux)	Install project	2026-12-06T01:34:58.4527161Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Business tests (Linux)	Install project	2026-12-06T01:34:58.4527543Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Business tests (Linux)	Install project	2026-12-06T01:34:58.4527935Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Business tests (Linux)	Install project	2026-12-06T01:34:58.4528259Z ##[endgroup]
+Business tests (Linux)	Install project	2026-12-06T01:34:59.0280553Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (26.3)
+Business tests (Linux)	Install project	2026-12-06T01:34:59.5539147Z Obtaining file:///home/runner/work/software-engineering-labs/software-engineering-labs
+Business tests (Linux)	Install project	2026-12-06T01:34:59.5555186Z   Installing build dependencies: started
+Business tests (Linux)	Install project	2026-12-06T01:35:00.2931050Z   Installing build dependencies: finished with status 'done'
+Business tests (Linux)	Install project	2026-12-06T01:35:00.2937767Z   Checking if build backend supports build_editable: started
+Business tests (Linux)	Install project	2026-12-06T01:35:00.6129503Z   Checking if build backend supports build_editable: finished with status 'done'
+Business tests (Linux)	Install project	2026-12-06T01:35:00.6137579Z   Getting requirements to build editable: started
+Business tests (Linux)	Install project	2026-12-06T01:35:00.9495759Z   Getting requirements to build editable: finished with status 'done'
+Business tests (Linux)	Install project	2026-12-06T01:35:00.9504508Z   Preparing editable metadata (pyproject.toml): started
+Business tests (Linux)	Install project	2026-12-06T01:35:01.1438698Z   Preparing editable metadata (pyproject.toml): finished with status 'done'
+Business tests (Linux)	Install project	2026-12-06T01:35:01.2199353Z Collecting pytest>=8 (from hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:01.2710060Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:01.3101945Z Collecting pylint>=3 (from hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:01.3240931Z   Downloading pylint-4.1.5-py3-none-any.whl.metadata (12 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:01.3877344Z Collecting black>=24 (from hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:01.4018257Z   Downloading black-26.10.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (108 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:01.8710826Z Collecting coverage==7.18.0 (from hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:01.8849839Z   Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:01.9082695Z Collecting bandit==1.9.4 (from hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:01.9221565Z   Downloading bandit-1.9.4-py3-none-any.whl.metadata (7.1 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:01.9686307Z Collecting PyYAML>=5.3.1 (from bandit==1.9.4->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:01.9824916Z   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.0092038Z Collecting stevedore>=1.20.0 (from bandit==1.9.4->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.0232748Z   Downloading stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.0623499Z Collecting rich (from bandit==1.9.4->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.0769299Z   Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.1021398Z Collecting click>=8.0.0 (from black>=24->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.1158106Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.1337602Z Collecting mypy-extensions>=0.4.3 (from black>=24->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.1472703Z   Downloading mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.1690043Z Collecting packaging>=22.0 (from black>=24->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.1822046Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.2049302Z Collecting pathspec>=1.0.0 (from black>=24->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.2186938Z   Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.2492689Z Collecting platformdirs>=2 (from black>=24->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.2635758Z   Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.2856533Z Collecting pytokens~=0.4.0 (from black>=24->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.2995212Z   Downloading pytokens-0.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.3380847Z Collecting astroid<=4.4,>=4.3.4 (from pylint>=3->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.3524908Z   Downloading astroid-4.4.0-py3-none-any.whl.metadata (4.3 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.3736703Z Collecting dill>=0.3.6 (from pylint>=3->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.3874830Z   Downloading dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.4339627Z Collecting isort!=5.13,<10,>=5 (from pylint>=3->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.4479133Z   Downloading isort-9.0.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.4671650Z Collecting mccabe<0.8,>=0.6 (from pylint>=3->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.4808711Z   Downloading mccabe-0.7.0-py2.py3-none-any.whl.metadata (5.0 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.5103671Z Collecting tomlkit>=0.10.1 (from pylint>=3->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.5237226Z   Downloading tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.5433210Z Collecting iniconfig>=2 (from pytest>=8->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.5567355Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.5768528Z Collecting pluggy<2,>=1.6 (from pytest>=8->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.5900233Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.6135148Z Collecting pygments>=2.15 (from pytest>=8->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.6269387Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.6510512Z Collecting markdown-it-py>=2.2.0 (from rich->bandit==1.9.4->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.6790336Z   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.7002733Z Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->bandit==1.9.4->hotel-booking==0.1.0)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.7136189Z   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.7311503Z Downloading bandit-1.9.4-py3-none-any.whl (134 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.7516096Z Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.7736600Z Downloading black-26.10.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (2.1 MB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.8031307Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 74.8 MB/s  0:00:00
+Business tests (Linux)	Install project	2026-12-06T01:35:02.8170366Z Downloading pytokens-0.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (269 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.8340506Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.8506943Z Downloading mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.8662948Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.8826926Z Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.8987122Z Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.9148031Z Downloading pylint-4.1.5-py3-none-any.whl (591 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.9210563Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 591.8/591.8 kB 83.9 MB/s  0:00:00
+Business tests (Linux)	Install project	2026-12-06T01:35:02.9349562Z Downloading astroid-4.4.0-py3-none-any.whl (303 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.9523224Z Downloading isort-9.0.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.7 MB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.9676043Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 111.1 MB/s  0:00:00
+Business tests (Linux)	Install project	2026-12-06T01:35:02.9809453Z Downloading mccabe-0.7.0-py2.py3-none-any.whl (7.3 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:02.9962650Z Downloading dill-0.4.1-py3-none-any.whl (120 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:03.0121899Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:03.0294791Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:03.0451721Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:03.0612826Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Business tests (Linux)	Install project	2026-12-06T01:35:03.0691083Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 196.2 MB/s  0:00:00
+Business tests (Linux)	Install project	2026-12-06T01:35:03.0826904Z Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:03.0894263Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 135.0 MB/s  0:00:00
+Business tests (Linux)	Install project	2026-12-06T01:35:03.1030627Z Downloading stevedore-5.10.0-py3-none-any.whl (56 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:03.1185668Z Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:03.1341826Z Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:03.1506187Z Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:03.1665177Z Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Business tests (Linux)	Install project	2026-12-06T01:35:03.2391127Z Building wheels for collected packages: hotel-booking
+Business tests (Linux)	Install project	2026-12-06T01:35:03.2399361Z   Building editable for hotel-booking (pyproject.toml): started
+Business tests (Linux)	Install project	2026-12-06T01:35:03.4587921Z   Building editable for hotel-booking (pyproject.toml): finished with status 'done'
+Business tests (Linux)	Install project	2026-12-06T01:35:03.4593200Z   Created wheel for hotel-booking: filename=hotel_booking-0.1.0-0.editable-py3-none-any.whl size=1711 sha256=bfadb5c2aea799928a439cf3f1876f93ad1b518416c92d11ad04ffa93b239f5e
+Business tests (Linux)	Install project	2026-12-06T01:35:03.4594943Z   Stored in directory: /tmp/pip-ephem-wheel-cache-rphj4csc/wheels/94/30/a1/8628eaa2fe2cd5ce99787ba3dee64c29e88a10a88a93bccd31
+Business tests (Linux)	Install project	2026-12-06T01:35:03.4608962Z Successfully built hotel-booking
+Business tests (Linux)	Install project	2026-12-06T01:35:03.5164824Z Installing collected packages: tomlkit, stevedore, PyYAML, pytokens, pygments, pluggy, platformdirs, pathspec, packaging, mypy-extensions, mdurl, mccabe, iniconfig, hotel-booking, dill, coverage, click, astroid, pytest, markdown-it-py, isort, black, rich, pylint, bandit
+Business tests (Linux)	Install project	2026-12-06T01:35:06.3273800Z 
+Business tests (Linux)	Install project	2026-12-06T01:35:06.3301797Z Successfully installed PyYAML-6.0.4 astroid-4.4.0 bandit-1.9.4 black-26.10.1 click-8.5.1 coverage-7.18.0 dill-0.4.1 hotel-booking-0.1.0 iniconfig-2.3.1 isort-9.0.2 markdown-it-py-4.3.0 mccabe-0.7.0 mdurl-0.1.2 mypy-extensions-1.2.0 packaging-26.4 pathspec-1.1.1 platformdirs-4.14.9 pluggy-1.7.0 pygments-2.21.0 pylint-4.1.5 pytest-9.2.0 pytokens-0.4.1 rich-15.0.0 stevedore-5.10.0 tomlkit-0.15.3
+Business tests (Linux)	Run business tests	﻿2026-12-06T01:35:06.4246842Z ##[group]Run mkdir -p artifacts
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4247212Z ^[[36;1mmkdir -p artifacts^[[0m
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4247591Z ^[[36;1mpython -m coverage run --branch --data-file=artifacts/.coverage \^[[0m
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4248191Z ^[[36;1m  --source=hotel.m04_inventory -m pytest --ignore=tests/test_ui_runtime.py -ra --tb=short \^[[0m
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4248905Z ^[[36;1m  --junitxml=artifacts/junit-business.xml^[[0m
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4249340Z ^[[36;1mpython -m coverage report --data-file=artifacts/.coverage --fail-under=90^[[0m
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4249921Z ^[[36;1mpython -m coverage xml --data-file=artifacts/.coverage -o artifacts/coverage.xml^[[0m
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4250505Z ^[[36;1mpython -m coverage json --data-file=artifacts/.coverage -o artifacts/coverage.json^[[0m
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4251027Z ^[[36;1mpython tools/lab4/check_coverage.py artifacts/coverage.json^[[0m
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4285580Z shell: /usr/bin/bash -e {0}
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4285826Z env:
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4286086Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4286553Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4286988Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4287364Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4287744Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4288125Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Business tests (Linux)	Run business tests	2026-12-06T01:35:06.4288443Z ##[endgroup]
+Business tests (Linux)	Run business tests	2026-12-06T01:35:20.9921105Z ........................................................................ [ 37%]
+Business tests (Linux)	Run business tests	2026-12-06T01:35:34.7923992Z ........................................................................ [ 74%]
+Business tests (Linux)	Run business tests	2026-12-06T01:35:43.0405116Z ..................................................                       [100%]
+Business tests (Linux)	Run business tests	2026-12-06T01:35:43.0405863Z 194 passed in 35.96s
+Business tests (Linux)	Run business tests	2026-12-06T01:35:43.1913443Z Name                                    Stmts   Miss Branch BrPart  Cover
+Business tests (Linux)	Run business tests	2026-12-06T01:35:43.1914229Z -------------------------------------------------------------------------
+Business tests (Linux)	Run business tests	2026-12-06T01:35:43.1915223Z src/hotel/m04_inventory/__init__.py         0      0      0      0   100%
+Business tests (Linux)	Run business tests	2026-12-06T01:35:43.1915965Z src/hotel/m04_inventory/model.py           17      0      0      0   100%
+Business tests (Linux)	Run business tests	2026-12-06T01:35:43.1916730Z src/hotel/m04_inventory/repository.py      32      0      0      0   100%
+Business tests (Linux)	Run business tests	2026-12-06T01:35:43.1917473Z src/hotel/m04_inventory/service.py        100      1     26      1    98%
+Business tests (Linux)	Run business tests	2026-12-06T01:35:43.1918128Z -------------------------------------------------------------------------
+Business tests (Linux)	Run business tests	2026-12-06T01:35:43.1918698Z TOTAL                                     149      1     26      1    99%
+Business tests (Linux)	Run business tests	2026-12-06T01:35:43.3113620Z Wrote XML report to artifacts/coverage.xml
+Business tests (Linux)	Run business tests	2026-12-06T01:35:43.4362767Z Wrote JSON report to artifacts/coverage.json
+Business tests (Linux)	Run business tests	2026-12-06T01:35:43.4729270Z statements=99.33%, branches=96.15%
+Business tests (Linux)	Upload JUnit results	﻿2026-12-06T01:35:43.4829096Z ##[group]Run actions/upload-artifact@v4
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4829408Z with:
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4829608Z   name: junit-business
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4829819Z   path: artifacts/
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4830026Z   if-no-files-found: warn
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4830251Z   compression-level: 6
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4830461Z   overwrite: false
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4830684Z   include-hidden-files: false
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4830906Z env:
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4831149Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4831574Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4831994Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4832374Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4832751Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4833127Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.4833441Z ##[endgroup]
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.6482015Z (node:2724) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.6482752Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.6566991Z With the provided path, there will be 3 files uploaded
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.6573064Z Artifact name is valid!
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.6573826Z Root directory input is valid!
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.9125089Z Beginning upload of artifact content to blob storage
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:43.9422223Z (node:2724) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:44.0557952Z Uploaded bytes 7035
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:44.0939042Z Finished uploading artifact content to blob storage!
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:44.0940016Z SHA256 digest of uploaded artifact zip is bce26c56f90cbebb23045676f593e14934f01ec559c24fe3d807493ca088f328
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:44.0942023Z Finalizing artifact upload
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:44.4564274Z Artifact junit-business.zip successfully finalized. Artifact ID 15963931485
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:44.4566338Z Artifact junit-business has been successfully uploaded! Final size is 7035 bytes. Artifact ID is 15963931485
+Business tests (Linux)	Upload JUnit results	2026-12-06T01:35:44.4570728Z Artifact download URL: https://github.com/ruzhai/software-engineering-labs/actions/runs/47593798042/artifacts/15963931485
+Business tests (Linux)	Post Set up Python	﻿2026-12-06T01:35:44.4768543Z Post job cleanup.
+Business tests (Linux)	Post Set up Python	2026-12-06T01:35:44.6000747Z (node:2739) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Business tests (Linux)	Post Set up Python	2026-12-06T01:35:44.6001651Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Business tests (Linux)	Post Set up Python	2026-12-06T01:35:44.6225277Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/software-engineering-labs/software-engineering-labs --files-from manifest.txt --use-compress-program zstdmt
+Business tests (Linux)	Post Set up Python	2026-12-06T01:35:44.8592987Z (node:2739) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Business tests (Linux)	Post Set up Python	2026-12-06T01:35:45.5029953Z Sent 11672569 of 11672569 (100.0%), 17.0 MBs/sec
+Business tests (Linux)	Post Set up Python	2026-12-06T01:35:45.6937033Z Cache saved with the key: setup-python-Linux-x64-26.04-Ubuntu-python-3.12.16-pip-79f4cd49e433c1c9a044fd569454bf57590559c4f01d7d92e9af37cfee8c4cdf
+Business tests (Linux)	Post Checkout repository	﻿2026-12-06T01:35:45.7083027Z Post job cleanup.
+Business tests (Linux)	Post Checkout repository	2026-12-06T01:35:45.7934322Z [command]/usr/bin/git version
+Business tests (Linux)	Post Checkout repository	2026-12-06T01:35:45.7993354Z git version 2.56.1
+Business tests (Linux)	Post Checkout repository	2026-12-06T01:35:45.8040539Z Temporarily overriding HOME='/home/runner/work/_temp/243bc408-b539-4d4a-8188-097b37156b24' before making global git config changes
+Business tests (Linux)	Post Checkout repository	2026-12-06T01:35:45.8041872Z Adding repository directory to the temporary git global config as a safe directory
+Business tests (Linux)	Post Checkout repository	2026-12-06T01:35:45.8046785Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/software-engineering-labs/software-engineering-labs
+Business tests (Linux)	Post Checkout repository	2026-12-06T01:35:45.8087586Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Business tests (Linux)	Post Checkout repository	2026-12-06T01:35:45.8124771Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Business tests (Linux)	Post Checkout repository	2026-12-06T01:35:45.8445908Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Business tests (Linux)	Post Checkout repository	2026-12-06T01:35:45.8470321Z http.https://github.com/.extraheader
+Business tests (Linux)	Post Checkout repository	2026-12-06T01:35:45.8482518Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Business tests (Linux)	Post Checkout repository	2026-12-06T01:35:45.8536476Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Business tests (Linux)	Post Checkout repository	2026-12-06T01:35:45.8841339Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Business tests (Linux)	Post Checkout repository	2026-12-06T01:35:45.8882393Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Business tests (Linux)	Complete job	﻿2026-12-06T01:35:45.9393724Z Cleaning up orphan processes
+Business tests (Linux)	Complete job	2026-12-06T01:35:45.9907503Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Atheris smoke (Linux)	Set up job	﻿2026-12-06T01:34:55.9237729Z Current runner version: '2.338.2'
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9255482Z ##[group]Runner Image Provisioner
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9256419Z Hosted Compute Agent
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9256851Z Version: 20261111.635
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9257304Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9257849Z Build Date: 2026-11-11T01:49:01Z
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9258323Z Worker ID: {b1074482-ab69-4cca-8e97-608f1eb1616a}
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9258882Z Region: us-west-2
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9259300Z Cloud: AWS
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9259674Z ##[endgroup]
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9260661Z ##[group]Operating System
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9261125Z Ubuntu
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9261563Z 26.04.1
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9261927Z LTS
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9262310Z ##[endgroup]
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9262727Z ##[group]Runner Image
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9263180Z Image: ubuntu-26.04
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9263595Z Version: 20261129.15.1
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9264417Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9265691Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9266604Z ##[endgroup]
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9267496Z ##[group]GITHUB_TOKEN Permissions
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9269396Z Contents: read
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9270019Z Metadata: read
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9270410Z ##[endgroup]
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9271992Z Secret source: Actions
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9272659Z Cache mode: write
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9273181Z Prepare workflow directory
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9504999Z Prepare all required actions
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:55.9555207Z Getting action download info
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:56.2628799Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:57.6174586Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:57.7202828Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Atheris smoke (Linux)	Set up job	2026-12-06T01:34:57.9977057Z Complete job name: Atheris smoke (Linux)
+Atheris smoke (Linux)	Run actions/checkout@v4	﻿2026-12-06T01:34:58.0580141Z ##[group]Run actions/checkout@v4
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0580801Z with:
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0581264Z   repository: ruzhai/software-engineering-labs
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0584718Z   token: ***
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0585076Z   ssh-strict: true
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0585497Z   ssh-user: git
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0585885Z   persist-credentials: true
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0586587Z   clean: true
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0587011Z   sparse-checkout-cone-mode: true
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0587505Z   fetch-depth: 1
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0587884Z   fetch-tags: false
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0588304Z   show-progress: true
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0588702Z   lfs: false
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0589081Z   submodules: false
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0589475Z   set-safe-directory: true
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0589923Z   allow-unsafe-pr-checkout: false
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:58.0590538Z ##[endgroup]
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3266661Z Syncing repository: ruzhai/software-engineering-labs
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3269881Z ##[group]Getting Git version info
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3271741Z Working directory is '/home/runner/work/software-engineering-labs/software-engineering-labs'
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3274153Z [command]/usr/bin/git version
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3275003Z git version 2.56.1
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3278371Z ##[endgroup]
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3285105Z Temporarily overriding HOME='/home/runner/work/_temp/5f0fc576-8b38-4778-a0f5-f295703d5390' before making global git config changes
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3288118Z Adding repository directory to the temporary git global config as a safe directory
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3291168Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/software-engineering-labs/software-engineering-labs
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3670264Z Deleting the contents of '/home/runner/work/software-engineering-labs/software-engineering-labs'
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3678054Z ##[group]Initializing the repository
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3680103Z [command]/usr/bin/git init /home/runner/work/software-engineering-labs/software-engineering-labs
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3838251Z hint: Using 'master' as the name for the initial branch. This default branch name
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3841378Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3844031Z hint: to use in all of your new repositories, which will suppress this warning,
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3846371Z hint: call:
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3847641Z hint:
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3849312Z hint: 	git config --global init.defaultBranch <name>
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3851126Z hint:
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3852882Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3855769Z hint: 'development'. The just-created branch can be renamed via this command:
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3858306Z hint:
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3859532Z hint: 	git branch -m <name>
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3860932Z hint:
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3862877Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3867069Z Initialized empty Git repository in /home/runner/work/software-engineering-labs/software-engineering-labs/.git/
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3872161Z [command]/usr/bin/git remote add origin https://github.com/ruzhai/software-engineering-labs
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3916651Z ##[endgroup]
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3918370Z ##[group]Disabling automatic garbage collection
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3919766Z [command]/usr/bin/git config --local gc.auto 0
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3944187Z ##[endgroup]
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3945746Z ##[group]Setting up auth
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3952234Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.3978468Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.6175170Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.6198876Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.6373223Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.6395140Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.6567815Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.6592051Z ##[endgroup]
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.6593515Z ##[group]Fetching the repository
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:34:59.6598737Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +dfb7d29a7d42d2cd7d83821097272dcaf21d1ef4:refs/remotes/origin/lab4
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.6589001Z From https://github.com/ruzhai/software-engineering-labs
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.6589693Z  * [new ref]         dfb7d29a7d42d2cd7d83821097272dcaf21d1ef4 -> origin/lab4
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.6592308Z ##[endgroup]
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.6592812Z ##[group]Determining the checkout info
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.6594073Z ##[endgroup]
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.6598494Z [command]/usr/bin/git sparse-checkout disable
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.6646343Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.6664813Z ##[group]Checking out the ref
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.6668407Z [command]/usr/bin/git checkout --progress --force -B lab4 refs/remotes/origin/lab4
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.7911623Z Switched to a new branch 'lab4'
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.7915820Z branch 'lab4' set up to track 'origin/lab4'.
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.7922439Z ##[endgroup]
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.7962025Z [command]/usr/bin/git log -1 --format=%H
+Atheris smoke (Linux)	Run actions/checkout@v4	2026-12-06T01:35:00.7978710Z dfb7d29a7d42d2cd7d83821097272dcaf21d1ef4
+Atheris smoke (Linux)	Run actions/setup-python@v5	﻿2026-12-06T01:35:00.8182330Z ##[group]Run actions/setup-python@v5
+Atheris smoke (Linux)	Run actions/setup-python@v5	2026-12-06T01:35:00.8182740Z with:
+Atheris smoke (Linux)	Run actions/setup-python@v5	2026-12-06T01:35:00.8183056Z   python-version: 3.12
+Atheris smoke (Linux)	Run actions/setup-python@v5	2026-12-06T01:35:00.8183318Z   check-latest: false
+Atheris smoke (Linux)	Run actions/setup-python@v5	2026-12-06T01:35:00.8185419Z   token: ***
+Atheris smoke (Linux)	Run actions/setup-python@v5	2026-12-06T01:35:00.8185649Z   update-environment: true
+Atheris smoke (Linux)	Run actions/setup-python@v5	2026-12-06T01:35:00.8185894Z   allow-prereleases: false
+Atheris smoke (Linux)	Run actions/setup-python@v5	2026-12-06T01:35:00.8186332Z   freethreaded: false
+Atheris smoke (Linux)	Run actions/setup-python@v5	2026-12-06T01:35:00.8186613Z ##[endgroup]
+Atheris smoke (Linux)	Run actions/setup-python@v5	2026-12-06T01:35:00.9162304Z ##[group]Installed versions
+Atheris smoke (Linux)	Run actions/setup-python@v5	2026-12-06T01:35:01.3737904Z (node:2354) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Atheris smoke (Linux)	Run actions/setup-python@v5	2026-12-06T01:35:01.3738607Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Atheris smoke (Linux)	Run actions/setup-python@v5	2026-12-06T01:35:01.3739067Z Successfully set up CPython (3.12.16)
+Atheris smoke (Linux)	Run actions/setup-python@v5	2026-12-06T01:35:01.3739604Z ##[endgroup]
+Atheris smoke (Linux)	Install fuzzer	﻿2026-12-06T01:35:01.3871189Z ##[group]Run python -m pip install atheris==3.1.0
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:01.3871982Z ^[[36;1mpython -m pip install atheris==3.1.0^[[0m
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:01.4142983Z shell: /usr/bin/bash -e {0}
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:01.4143505Z env:
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:01.4143887Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:01.4144401Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:01.4144917Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:01.4145323Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:01.4145717Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:01.4146235Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:01.4146644Z ##[endgroup]
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:05.1196976Z Collecting atheris==3.1.0
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:05.1532481Z   Downloading atheris-3.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (17 kB)
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:05.1836262Z Downloading atheris-3.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (36.9 MB)
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:05.9381681Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.9/36.9 MB 52.7 MB/s  0:00:00
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:06.2691594Z Installing collected packages: atheris
+Atheris smoke (Linux)	Install fuzzer	2026-12-06T01:35:06.7337391Z Successfully installed atheris-3.1.0
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	﻿2026-12-06T01:35:06.7832686Z ##[group]Run mkdir -p artifacts/fuzz
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	2026-12-06T01:35:06.7833069Z ^[[36;1mmkdir -p artifacts/fuzz^[[0m
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	2026-12-06T01:35:06.7833431Z ^[[36;1mpython tools/lab4/fuzz_inventory.py analyze/fuzz/corpus \^[[0m
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	2026-12-06T01:35:06.7833784Z ^[[36;1m  -max_total_time=60 -seed=20261206 -max_len=64 \^[[0m
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	2026-12-06T01:35:06.7834220Z ^[[36;1m  -artifact_prefix=artifacts/fuzz/ > artifacts/fuzz.stdout.txt 2> artifacts/fuzz.stderr.txt^[[0m
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	2026-12-06T01:35:06.7852315Z shell: /usr/bin/bash -e {0}
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	2026-12-06T01:35:06.7852623Z env:
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	2026-12-06T01:35:06.7852899Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	2026-12-06T01:35:06.7853289Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	2026-12-06T01:35:06.7853675Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	2026-12-06T01:35:06.7854024Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	2026-12-06T01:35:06.7854394Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	2026-12-06T01:35:06.7854733Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Atheris smoke (Linux)	Replay regression seed and fuzz for 60 seconds	2026-12-06T01:35:06.7855133Z ##[endgroup]
+Atheris smoke (Linux)	Upload fuzz evidence	﻿2026-12-06T01:36:08.1293953Z ##[group]Run actions/upload-artifact@v4
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1294239Z with:
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1294448Z   name: fuzz-smoke
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1294669Z   path: artifacts/
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1294955Z   if-no-files-found: warn
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1295202Z   compression-level: 6
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1295447Z   overwrite: false
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1295669Z   include-hidden-files: false
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1295924Z env:
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1296353Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1296765Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1297141Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1297473Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1297950Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1298317Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.1298924Z ##[endgroup]
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.2522883Z (node:2399) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.2523709Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.2618070Z With the provided path, there will be 2 files uploaded
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.2619111Z Artifact name is valid!
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.2619518Z Root directory input is valid!
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.6718647Z Beginning upload of artifact content to blob storage
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:08.7482717Z (node:2399) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:09.0766835Z Uploaded bytes 1098
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:09.1655295Z Finished uploading artifact content to blob storage!
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:09.1656207Z SHA256 digest of uploaded artifact zip is cea16ec23a2fdaf115e16dafc434086567adde77f0fb25752aec065f49f0e92b
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:09.1657100Z Finalizing artifact upload
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:09.5468339Z Artifact fuzz-smoke.zip successfully finalized. Artifact ID 15964061809
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:09.5468916Z Artifact fuzz-smoke has been successfully uploaded! Final size is 1098 bytes. Artifact ID is 15964061809
+Atheris smoke (Linux)	Upload fuzz evidence	2026-12-06T01:36:09.5472905Z Artifact download URL: https://github.com/ruzhai/software-engineering-labs/actions/runs/47593798042/artifacts/15964061809
+Atheris smoke (Linux)	Post Run actions/setup-python@v5	﻿2026-12-06T01:36:09.5606578Z Post job cleanup.
+Atheris smoke (Linux)	Post Run actions/setup-python@v5	2026-12-06T01:36:09.6486520Z (node:2414) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Atheris smoke (Linux)	Post Run actions/setup-python@v5	2026-12-06T01:36:09.6487437Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Atheris smoke (Linux)	Post Run actions/checkout@v4	﻿2026-12-06T01:36:09.6621851Z Post job cleanup.
+Atheris smoke (Linux)	Post Run actions/checkout@v4	2026-12-06T01:36:09.7235537Z [command]/usr/bin/git version
+Atheris smoke (Linux)	Post Run actions/checkout@v4	2026-12-06T01:36:09.7263397Z git version 2.56.1
+Atheris smoke (Linux)	Post Run actions/checkout@v4	2026-12-06T01:36:09.7287426Z Temporarily overriding HOME='/home/runner/work/_temp/fb8aa66f-53db-42f4-ae55-ecabbf907b8a' before making global git config changes
+Atheris smoke (Linux)	Post Run actions/checkout@v4	2026-12-06T01:36:09.7288609Z Adding repository directory to the temporary git global config as a safe directory
+Atheris smoke (Linux)	Post Run actions/checkout@v4	2026-12-06T01:36:09.7291746Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/software-engineering-labs/software-engineering-labs
+Atheris smoke (Linux)	Post Run actions/checkout@v4	2026-12-06T01:36:09.7321772Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Atheris smoke (Linux)	Post Run actions/checkout@v4	2026-12-06T01:36:09.7344338Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Atheris smoke (Linux)	Post Run actions/checkout@v4	2026-12-06T01:36:09.7548322Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Atheris smoke (Linux)	Post Run actions/checkout@v4	2026-12-06T01:36:09.7566528Z http.https://github.com/.extraheader
+Atheris smoke (Linux)	Post Run actions/checkout@v4	2026-12-06T01:36:09.7577847Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Atheris smoke (Linux)	Post Run actions/checkout@v4	2026-12-06T01:36:09.7601784Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Atheris smoke (Linux)	Post Run actions/checkout@v4	2026-12-06T01:36:09.7798353Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Atheris smoke (Linux)	Post Run actions/checkout@v4	2026-12-06T01:36:09.7817922Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Atheris smoke (Linux)	Complete job	﻿2026-12-06T01:36:09.8099592Z Cleaning up orphan processes
+Atheris smoke (Linux)	Complete job	2026-12-06T01:36:09.8358043Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,4 @@
+black command: .venv/Scripts/python.exe -m black --check src tests
+All done! \u2728 \U0001f370 \u2728
+82 files would be left unchanged.
+black exit: 0
