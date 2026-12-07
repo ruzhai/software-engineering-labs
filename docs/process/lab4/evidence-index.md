@@ -583,7 +583,7 @@
 | `docs/reports/lab4/report.md` | `dffc393beee8025a5106d0e9703f6037094ce784007c291892366af2e8e46c1c` |
 | `docs/reports/lab4/report.tex` | `63e42787da63f6657ed53724ed45bb055687832831dda736684e70fb6f05ab6f` |
 | `docs/reports/lab4/report.pdf` | `02a9902b3c9ae016d15644835ee33f25bfefab54917a9a75e4a86cc8ee04adf3` |
-| `docs/process/lab4/交付清单.md` | `a7934f9a4aeeb1852f6eec3591b1629e8273509b5858b42c91e0ae271378ac46` |
+| `docs/process/lab4/交付清单.md` | `7e1c0b1c1f4b20a2f03ed65db9c55d002c70e2e5531febc868351cc337e4dbcb` |
 | `docs/process/lab4/records/improvement-20261207/README.md` | `183fd9549a02fd453b4cd12415657a0b152d063a02b087cd2a1553a99eb3907e` |
 | `analyze/LLM/false_positive.json` | `6289aff1b7eb46738d7ff44074113f01cc2b183839837e810128469549a5d244` |
 | `analyze/LLM/pending.json` | `e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f` |
