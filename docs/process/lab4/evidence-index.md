@@ -489,4 +489,4 @@
 | `tools/lab4/run_mutations.py` | `f8a536bee9679d1da7edd948a98935bb4ab008593f1d7dba15701bc8cf591d65` |
 | `tools/lab4/test_process_tree_timeout.py` | `d67fa4cd9975d15366edfc4175944505dd13ac32e8553232b32bdb559e5c7cdf` |
 | `tools/lab4/write_results.py` | `cd528d2a34ec3d4465c31a69ef0ef1095924ea6c1d52f68c161a445ec4953442` |
-| `docs/process/lab4/交付清单.md` | `f8b3294fe166b2dd773c2ec4c6b2d1c2b718ec0c3fb57c5f9f92bb6d89029309` |
+| `docs/process/lab4/交付清单.md` | `da0ce6afdd931d543f734e27b4c5ed4901a6d60f56d517825217e098221aa3d8` |
