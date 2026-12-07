@@ -1,19 +1,19 @@
--- Allow line breaks after "/" inside inline code (file paths, URLs).
+-- Permit line breaks at path and identifier separators in inline code.
 function Code(el)
-  if not el.text:find("/") then
+  if not el.text:find("[/_.]") then
     return nil
   end
-  local parts = {}
-  for part in (el.text .. "/"):gmatch("(.-)/") do
-    parts[#parts + 1] = part
-  end
   local out = {}
-  for i, part in ipairs(parts) do
-    local text = part .. (i < #parts and "/" or "")
-    out[#out + 1] = pandoc.Code(text)
-    if i < #parts then
-      out[#out + 1] = pandoc.RawInline("latex", "\\allowbreak{}")
-    end
+  local start = 1
+  while true do
+    local position = el.text:find("[/_.]", start)
+    if not position then break end
+    out[#out + 1] = pandoc.Code(el.text:sub(start, position))
+    out[#out + 1] = pandoc.RawInline("latex", "\\allowbreak{}")
+    start = position + 1
+  end
+  if start <= #el.text then
+    out[#out + 1] = pandoc.Code(el.text:sub(start))
   end
   return out
 end

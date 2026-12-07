@@ -490,3 +490,26 @@
 | `tools/lab4/test_process_tree_timeout.py` | `d67fa4cd9975d15366edfc4175944505dd13ac32e8553232b32bdb559e5c7cdf` |
 | `tools/lab4/write_results.py` | `cd528d2a34ec3d4465c31a69ef0ef1095924ea6c1d52f68c161a445ec4953442` |
 | `docs/process/lab4/交付清单.md` | `da0ce6afdd931d543f734e27b4c5ed4901a6d60f56d517825217e098221aa3d8` |
+
+## 2026-12-07 报告文字与 LaTeX 排版
+
+正文压缩为 8 页，完整 CI 配置放入附录。以下为本次编译后的文件哈希；历史运行记录保持原样。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/reports/lab4/report.md` | `6e5bb1a4081f6106a0b4e1fbac62c412cfad185fc70d8a852825f185f6e21925` |
+| `docs/reports/lab4/report.tex` | `dcb1e4959c6818d80f7a6d7021e9041e77e57793a7f01dde62467fa92e5b5ed9` |
+| `docs/reports/lab4/report.pdf` | `1dd06022c67d1d4c2b0af7e570739e8414d479a1a6cdcfd1653b924d89a8b77f` |
+| `docs/reports/lab4/template.tex` | `0968e3db93a0e897651e8e0d5b07ed6fef9396757e5569bfbd481602ac3da4a4` |
+| `docs/reports/lab4/break-code.lua` | `900f8467387a258c0f3c2b85223b72c2130ec20b9f6cd7405c762c97f66b5896` |
+| `docs/reports/lab4/build-report.ps1` | `0c70a6159daff79a2371258be63a2729dfd747f544113e4f28685b0b09db7074` |
+
+## 2026-12-07 报告截图光标清理
+
+报告使用 presentation/ 中的光标清理版，原始截图保留在原路径。编辑范围及原图、展示图哈希见 edit-manifest.json；范围外像素逐一比较一致。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/process/lab4/records/current/screenshots/presentation/ci-business-steps-clean.png` | `48f8ebff5060ddff78add841f82a22edbf699d0409a933086007eaa5581ef691` |
+| `docs/process/lab4/records/current/screenshots/presentation/ci-summary-clean.png` | `5c8f6f972fa5abf733c3f55cc22faabfd84b5c960c51fd5b0c02915277d7cd95` |
+| `docs/process/lab4/records/current/screenshots/presentation/edit-manifest.json` | `ce055506513f0d693d5bf07ba640df66e03aff75095be64fe348bcd533b14540` |

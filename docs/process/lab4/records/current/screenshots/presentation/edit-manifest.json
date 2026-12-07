@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-07",
+  "purpose": "报告插图清理鼠标指针及蓝色光晕，原始截图保留。局部使用图像编辑结果合成，编辑区域以外的像素与原图一致。",
+  "images": [
+    {
+      "original": "docs/process/lab4/records/current/screenshots/ci-summary.png",
+      "presentation": "docs/process/lab4/records/current/screenshots/presentation/ci-summary-clean.png",
+      "original_sha256": "7a80b5048b158e584a710ea425bef0ed129b74429b781774c3cdc4d33494700b",
+      "presentation_sha256": "5c8f6f972fa5abf733c3f55cc22faabfd84b5c960c51fd5b0c02915277d7cd95",
+      "edited_rectangle": [
+        818,
+        477,
+        961,
+        617
+      ],
+      "difference_bounds": [
+        818,
+        477,
+        961,
+        617
+      ],
+      "size": [
+        1707,
+        1019
+      ]
+    },
+    {
+      "original": "docs/process/lab4/records/current/screenshots/ci-business-steps.png",
+      "presentation": "docs/process/lab4/records/current/screenshots/presentation/ci-business-steps-clean.png",
+      "original_sha256": "08011151a3c5d951e41c35812eb67856e45d538ac964c0e38108470b614b0a02",
+      "presentation_sha256": "48f8ebff5060ddff78add841f82a22edbf699d0409a933086007eaa5581ef691",
+      "edited_rectangle": [
+        515,
+        475,
+        641,
+        590
+      ],
+      "difference_bounds": [
+        515,
+        475,
+        641,
+        590
+      ],
+      "size": [
+        1707,
+        1019
+      ]
+    }
+  ]
+}

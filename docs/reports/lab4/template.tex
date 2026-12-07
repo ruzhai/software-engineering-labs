@@ -1,8 +1,12 @@
 \documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
 
-\usepackage[a4paper,margin=2.5cm,headheight=15pt,footskip=12mm]{geometry}
+\usepackage[a4paper,margin=2.5cm,headheight=25pt,footskip=12mm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,skip=5pt}
+\floatplacement{figure}{htbp}
 \usepackage{longtable,booktabs,array}
 \usepackage{calc}
 \usepackage{etoolbox}
@@ -22,9 +26,9 @@
 \setmonofont{Consolas}
 \setCJKmonofont{Microsoft YaHei}
 
-\linespread{1.35}
+\linespread{1.18}
 \setlength{\parindent}{2em}
-\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parskip}{2pt plus 1pt}
 \setlength{\emergencystretch}{3em}
 \widowpenalty=10000
 \clubpenalty=10000
@@ -68,11 +72,12 @@
 \setlength{\LTleft}{\fill}
 \setlength{\LTright}{\fill}
 
-\fvset{fontsize=\small,breaklines=true,breakanywhere=true}
+\fvset{fontsize=\footnotesize,baselinestretch=1,breaklines=true,breakanywhere=true}
 \RecustomVerbatimEnvironment{verbatim}{Verbatim}{
   breaklines=true,
   breakanywhere=true,
-  fontsize=\small,
+  fontsize=\footnotesize,
+  baselinestretch=1,
   frame=leftline,
   framerule=0.8pt,
   framesep=3mm,
@@ -115,11 +120,9 @@
   \begin{tabular}{r@{\quad}l}
     \makebox[4em][s]{姓名} & 曹继贤 \\
     \makebox[4em][s]{学号} & 241220031 \\
-    \makebox[4em][s]{院系} & 计算机学院 \\
     \makebox[4em][s]{日期} & $date$ \\
   \end{tabular}\par}
   \vspace{1.2cm}
-  {\zihao{-4}\color{gray!70} 南京大学\par}
   \vspace*{1.2cm}
 \end{titlepage}
 
