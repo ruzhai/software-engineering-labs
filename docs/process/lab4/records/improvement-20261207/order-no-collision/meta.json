@@ -1,0 +1,10 @@
+{
+  "case": "forced order_no collision",
+  "command": "python -m pytest tools/lab4/verify_order_no_collision.py -p tests.conftest -s",
+  "env": "LAB4_COLLISION_OUT=docs/process/lab4/records/improvement-20261207/order-no-collision/result.json",
+  "python": "3.12.10",
+  "pytest": "9.1.1",
+  "result": "PASS",
+  "classification": "false_positive",
+  "verified_at": "2026-12-07"
+}

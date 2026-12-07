@@ -58,9 +58,12 @@ add(id="N-LLM-05", tool="LLM", version="Qoder 子代理/旧会话分析", mode="
               "docs/process/lab4/records/recheck-20261206/natural-green-recheck.stdout.txt",
               "tests/test_lab4_recheck.py"])
 add(id="N-LLM-06", tool="LLM", version="旧会话候选", mode="natural", object="m05_order 订单号碰撞",
-    claim="随机订单号可能重复落库", precondition="两次生成相同 order_no",
-    verification="orders.order_no 有 UNIQUE 约束，只能否定“重复落库”这一拆分主张；碰撞后事务失败与缺少重试是另一问题，本次未测频率或复现后果",
-    verdict="pending", evidence=["src/hotel/core/schema.py", "src/hotel/m05_order/service.py", "analyze/LLM/pending.json"])
+    claim="随机订单号可能重复落库，碰撞后缺少显式重试", precondition="两次生成相同 order_no",
+    verification="强制碰撞：UNIQUE 拒绝第二单并回滚，调用方收到可重试的 ConflictError，无重复订单或重复扣减；恢复后同一请求号重试成功且订单号不同。缺少自动重试不构成缺陷",
+    verdict="false_positive", evidence=["src/hotel/core/schema.py", "src/hotel/m05_order/service.py",
+                                        "tools/lab4/verify_order_no_collision.py",
+                                        "docs/process/lab4/records/improvement-20261207/order-no-collision/result.json",
+                                        "analyze/LLM/false_positive.json"])
 add(id="N-ES-00", tool="ESBMC", version="8.8 + Z3 4.13.3", mode="natural", object="四类自然功能缺陷",
     claim="有界 C 模型验证库存条件", precondition="仅限数值模型，不覆盖 SQLite 事务/Python 语义",
     verification="不适用；形式化仅作补充实验", verdict="not_applicable",

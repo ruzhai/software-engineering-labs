@@ -38,7 +38,15 @@
 ## 阶段 3：要求对应与工具比较
 
 - 新增 1.1 “要求与报告对应” 7 行表，逐项给出位置、完成情况与证据路径。
-- 2.4 工具比较改为按工具分段：Pylint 唯一 TP 为 INJ-05 的 E0602；Bandit 的 B608 误报与 B105 命中分开说明；大模型自然样本 5 条 TP、订单号 pending 不计入分母、植入 5/5；末段给组合建议，并注明误报比例只描述本次选样。
+- 2.4 工具比较改为按工具分段：Pylint 唯一 TP 为 INJ-05 的 E0602；Bandit 的 B608 误报与 B105 命中分开说明；大模型自然样本 5 TP、订单号碰撞经补充验证判为 FP、植入 5/5；末段给组合建议，并注明误报比例只描述本次选样。
+
+## 补充验证：订单号碰撞（2026-12-07）
+
+- 原候选（LLM-10 / LLM-P-01）：订单号由秒级时间戳加 48 位随机后缀组成，碰撞时没有显式重试。
+- 复现方式：`python -m pytest tools/lab4/verify_order_no_collision.py -p tests.conftest -s`，把 `_make_order_no` 临时固定为第一单订单号后提交第二单。
+- 结果：第二单被 `orders.order_no` 的 UNIQUE 约束拒绝，事务回滚；调用方收到 `ConflictError`（订单提交冲突，请重试）；恢复生成器后同一请求号重试成功，订单号不同，库存由 1/1/1 变为 2/2/2，没有重复扣减。脚本断言全部通过。
+- 判定：原主张“可能重复落库”与唯一约束矛盾；缺少自动重试字面为真，但失败被转换为可重试错误，概率可忽略，不构成缺陷。该条从 pending 移到 `analyze/LLM/false_positive.json`，统一矩阵 `N-LLM-06` 改为 `false_positive`。
+- 证据：`order-no-collision/result.json`、`stdout.txt`、`meta.json`；脚本位于 `tools/lab4/verify_order_no_collision.py`。该脚本按 `verify_*.py` 命名，不被默认 pytest 收集，业务用例数仍为 204。
 
 ## 阶段 6：LaTeX 定稿
 
@@ -48,7 +56,7 @@
 
 ## 阶段 7：打包与最终交付
 
-- 用 `tools/lab4/build_submission.py` 重建提交包：638 个文件，2,677,613 字节，SHA-256 `e448dd0e6d01dfb368553e6bc46bcbad7cdb909861d45feaf59bee1054688c21`；包内 `实验报告.pdf` 与仓库 `report.pdf` 一致（14 页，386,193 字节）。
+- 用 `tools/lab4/build_submission.py` 重建提交包：643 个文件，2,685,068 字节，SHA-256 `320ad0f24d23429170c34cb39f22a47c44a2004feca74e4e3ba81b9989fa95a4`；包内 `实验报告.pdf` 与仓库 `report.pdf` 一致（14 页，387,694 字节）。
 - 打包脚本补充复制本目录到 `test/records/improvement-20261207/`，报告引用的运行产物与截图在包内可用；未裁剪原图一并保留。
 - 证据索引已重新生成并追加本次文件哈希；交付清单已更新页数、运行号与截图说明；包内清单与 README 为打包前快照，数值以仓库交付清单为准。推送后的 CI 运行号见 GitHub Actions 页面。
 

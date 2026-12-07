@@ -154,8 +154,8 @@
 | `analyze/intake-20261206/src__hotel__m09_audit__service.py.patch` | `f05cf113efe1c3added471e631aa575122d85721075904a147b2bd7d6365432e` |
 | `analyze/intake-20261206/src__hotel__m10_notify__service.py.patch` | `694763a3c321be101c35e9dbedb5be2b69c49f7438d3a323f1cdfb35daeac3cd` |
 | `analyze/LLM/current-audit.md` | `b05508fbd43d7f394f3908dd612e3f58eee1e423cbad8445d086bfbff70f89f0` |
-| `analyze/LLM/false_positive.json` | `e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f` |
-| `analyze/LLM/pending.json` | `812843eb93a2a5d0f4e7eff13f25f7f790269cff94f0d51f81c8d316f9e64c08` |
+| `analyze/LLM/false_positive.json` | `c36bb934af187ba4c01d7aec2de7994cdb50ab76e1aa36d52a80d92e352a2d29` |
+| `analyze/LLM/pending.json` | `e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f` |
 | `analyze/LLM/prompt.md` | `79bcbcf4aa837f373210e3facc2ebf75fa803341b1c47338786b7395760d618d` |
 | `analyze/LLM/raw-response.md` | `92f9499ece552e359431f559493753803416f202b08efa8b02e0fbee1aaac0f2` |
 | `analyze/LLM/true_positive.json` | `d9cb1db9d8ca852d7b9c499d05cec855fe74ffd019dd616e390c328110e53b81` |
@@ -215,7 +215,7 @@
 | `analyze/Pylint/raw/pylint.stderr` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `analyze/Pylint/true_positive.json` | `14e64e43c4f981814e003a111670142ebd8f9db158dbe9c835b2e309e598e755` |
 | `analyze/recheck-20261206/bandit-natural.json` | `b49f99ecee6b0b02908c2578af2a6f509dff6e4b4341d02238c8f70c4b549085` |
-| `analyze/recheck-20261206/build_matrix.py` | `f67b7e6350bb67c3bf9c9f7cea3c39237e10935ad8427b96c18ee44fc00f9d9d` |
+| `analyze/recheck-20261206/build_matrix.py` | `496806ea08ca704945742c70310273e9dc9ca93094e5a3f50e7e27e81d2d2360` |
 | `analyze/recheck-20261206/fuzz-mutation/baseline.stderr.txt` | `9227c072dcfed32a08220fc4e509991985aaf7daa26196cb2444efa15e9db574` |
 | `analyze/recheck-20261206/fuzz-mutation/baseline.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `analyze/recheck-20261206/fuzz-mutation/mutant-artifacts/4e07408562bedb8b` | `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce` |
@@ -311,8 +311,8 @@
 | `analyze/recheck-20261206/timeout-tree-test/pytest.meta.json` | `b3edc90feeed1573b52e9c1904454b21ab3e80d48c62e181a23ceebb2eea52bc` |
 | `analyze/recheck-20261206/timeout-tree-test/pytest.stderr.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `analyze/recheck-20261206/timeout-tree-test/pytest.stdout.txt` | `914192d0b998765b000418f37d07a01536c2ae674628eb5a10b106f2b50ebb92` |
-| `analyze/recheck-20261206/unified-matrix.json` | `87c03d4f86436ac7c1dae1ddf609977ce3a17df30b7d0b7cb289c46f9a452f82` |
-| `analyze/recheck-20261206/unified-matrix.md` | `9d5f5e6ed8eb9d54313e0dee7050f14b09449474d3121253bc8a60f8abf5cf67` |
+| `analyze/recheck-20261206/unified-matrix.json` | `3692a4ae1b3f3cee6b30353e09e8d66bcdf850258abd9eb0ea28de5fe3ab9476` |
+| `analyze/recheck-20261206/unified-matrix.md` | `8ac404a9443848742fc227bf0481d4583d85bbb6330aa4ada45a2009f62a11d0` |
 | `analyze/待核验候选.md` | `9a4b170ca8068867fa6dbd0e946ff05f6a1b5e72679be7f82bd082650868eeb1` |
 | `docs/process/lab4/records/recheck-20261206/.coverage` | `afe5e01cee8011ab1e4d6c2974724502d29d7dfa7eb83f998a618cbfa0aad8fc` |
 | `docs/process/lab4/records/recheck-20261206/adjacent-regression.meta.json` | `6ce8c83d9f7f40fcaa815c5602ddbc4a37aa62fde09486f72a72a092b3530c94` |
@@ -491,8 +491,9 @@
 | `tools/lab4/run_evidence.py` | `d982d1d8cd67ac9939fb51774bceda8726986bd30bd84a2aecddb79a70023226` |
 | `tools/lab4/run_mutations.py` | `f8a536bee9679d1da7edd948a98935bb4ab008593f1d7dba15701bc8cf591d65` |
 | `tools/lab4/test_process_tree_timeout.py` | `d67fa4cd9975d15366edfc4175944505dd13ac32e8553232b32bdb559e5c7cdf` |
+| `tools/lab4/verify_order_no_collision.py` | `32dab60a78413ecf04541ccfa5f82c3338d073591feaf1c513471f6e0de30e82` |
 | `tools/lab4/write_results.py` | `cd528d2a34ec3d4465c31a69ef0ef1095924ea6c1d52f68c161a445ec4953442` |
-| `docs/process/lab4/交付清单.md` | `80a7a8cd28e8fdf2c29bd4a9b6caf05898a3543d737d60ba9fd244c6903e0222` |
+| `docs/process/lab4/交付清单.md` | `82411a1eb20b7a9ed59f6b6d16a5bf47d56e6fcd33d195dfac064570f7bc8a13` |
 
 ## 2026-12-07 报告文字与 LaTeX 排版
 
@@ -523,11 +524,11 @@
 
 | 文件 | SHA-256 |
 |---|---|
-| `docs/reports/lab4/report.md` | `cd0b67b74fc20f3c2b8806472c5f2a7c08acd0298507695939d6d45878f07461` |
-| `docs/reports/lab4/report.tex` | `034c0ba3fa53205abcad9266222ca2f16e108c88db1755651509388e4b332bf2` |
-| `docs/reports/lab4/report.pdf` | `1dd986b3fd444fd6338c566e51c10be4c56287c0d7dbbac7493a3c5dc91fd4e4` |
-| `docs/process/lab4/交付清单.md` | `80a7a8cd28e8fdf2c29bd4a9b6caf05898a3543d737d60ba9fd244c6903e0222` |
-| `docs/process/lab4/records/improvement-20261207/README.md` | `605bde3ca23d6c0a0abbce0d309924519ea2aa93c403ecb3bb05d65d6875873e` |
+| `docs/reports/lab4/report.md` | `c5c1b53a4dff81048618124170cb4791698cadb768efa511ca0b6de62f194e24` |
+| `docs/reports/lab4/report.tex` | `806984906164a07453101f940ea2fa92c8a0b284d2527b01dab111566f21546d` |
+| `docs/reports/lab4/report.pdf` | `1c23a93c96c82681dd6ef8939f18b309d66f185fc70b57c8ca510c2a0b9d2b54` |
+| `docs/process/lab4/交付清单.md` | `82411a1eb20b7a9ed59f6b6d16a5bf47d56e6fcd33d195dfac064570f7bc8a13` |
+| `docs/process/lab4/records/improvement-20261207/README.md` | `05abf48a7d76a544242cbea1fd596d8a4ec272b02b5afc750513bb20de121b9f` |
 | `docs/process/lab4/records/improvement-20261207/ci-47774215017.json` | `519d374846ce7a5293294c534cb562dffee6c7b6bb8b902f58e93ee96b20ec1a` |
 | `docs/process/lab4/records/improvement-20261207/screenshots/ci-47774215017-overview.png` | `40ce3fb58e40fe4ab73918a05b0cb72cfe7734b4148b95888f780053313f546d` |
 | `docs/process/lab4/records/improvement-20261207/screenshots/ci-47774215017-business-steps.png` | `00691e26703777c878f1ef63261d12a373b27a4e6b1207d2034cce683adb3ef9` |
@@ -538,3 +539,19 @@
 | `docs/process/lab4/records/improvement-20261207/ci-47774215017/junit-ui/junit-ui.xml` | `a494af63bd188495cd1b11265bcb1a8d4779079b287e06e27781e825ff7bc201` |
 | `docs/process/lab4/records/improvement-20261207/ci-47774215017/fuzz-smoke/fuzz.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `tools/lab4/build_submission.py` | `a10b3148bc23bb5f22e2e285e75d5be6dd52dfdae5350bcb237c3105d2fc35c5` |
+
+## 2026-12-07 订单号碰撞验证（N-LLM-06 → FP）
+
+原 pending 候选（LLM-10 / LLM-P-01）经强制碰撞复现：第二条插入被 UNIQUE 约束拒绝并回滚，调用方收到可重试的 `ConflictError`；恢复生成器后同一请求号重试成功，库存没有重复扣减。判为 FP，统一矩阵与 LLM 分类文件同步，报告 2.4 统计改为自然 5 TP/1 FP。验证脚本按 `verify_*.py` 命名，不被默认 pytest 收集，业务用例数仍为 204。
+
+| 文件 | SHA-256 |
+|---|---|
+| `tools/lab4/verify_order_no_collision.py` | `32dab60a78413ecf04541ccfa5f82c3338d073591feaf1c513471f6e0de30e82` |
+| `docs/process/lab4/records/improvement-20261207/order-no-collision/result.json` | `640691bce0c97562254dcf93ac573e7776a79b9ea3e9348b96d78e8a8bac05de` |
+| `docs/process/lab4/records/improvement-20261207/order-no-collision/stdout.txt` | `030b29d4a3cda7e5c42416eda399ac073a32f0eca03e64919c2397dab88f51ad` |
+| `docs/process/lab4/records/improvement-20261207/order-no-collision/meta.json` | `3e035ea847ad33fdc31b4636aa07bf43bfdda3a99c4a09d013be17b9e066f81a` |
+| `analyze/LLM/false_positive.json` | `c36bb934af187ba4c01d7aec2de7994cdb50ab76e1aa36d52a80d92e352a2d29` |
+| `analyze/LLM/pending.json` | `e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f` |
+| `analyze/recheck-20261206/unified-matrix.json` | `3692a4ae1b3f3cee6b30353e09e8d66bcdf850258abd9eb0ea28de5fe3ab9476` |
+| `analyze/recheck-20261206/unified-matrix.md` | `8ac404a9443848742fc227bf0481d4583d85bbb6330aa4ada45a2009f62a11d0` |
+| `analyze/recheck-20261206/build_matrix.py` | `71183457f2ae75079d3d4a262cb415469ae43108493d5763e245227a36b5e6f9` |

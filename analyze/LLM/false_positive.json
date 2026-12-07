@@ -1,1 +1,28 @@
-{}
+{
+  "LLM-P-01": {
+    "id": "LLM-P-01",
+    "name": "Missing retry after order-number collision",
+    "File": "src/hotel/m05_order/service.py",
+    "Line": 765,
+    "At": "_make_order_no",
+    "CWE": null,
+    "origin": "natural:previous-LLM-10",
+    "status": "FP",
+    "reason": "强制复现碰撞：orders.order_no 的 UNIQUE 约束拒绝第二单，事务回滚，库存无重复扣减；调用方收到可重试的 ConflictError（field=request_no），用同一请求号重试成功且订单号不同。订单号带 48 位随机后缀，自然碰撞概率可忽略；“缺少自动重试”不构成缺陷，原“可能重复落库”主张与约束行为矛盾。",
+    "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
+    "evidence": [
+      "tools/lab4/verify_order_no_collision.py",
+      "docs/process/lab4/records/improvement-20261207/order-no-collision/result.json",
+      "docs/process/lab4/records/improvement-20261207/order-no-collision/stdout.txt",
+      "analyze/recheck-20261206/unified-matrix.json",
+      "src/hotel/core/schema.py",
+      "src/hotel/m05_order/service.py"
+    ],
+    "split_claims": {
+      "duplicate_persisted_row": "rejected by UNIQUE constraint; no duplicate row persisted",
+      "collision_transaction_failure": "rolled back cleanly; inventory unchanged; retryable ConflictError raised",
+      "retry_succeeds": "same request_no retried successfully with a different order_no"
+    },
+    "verified_at": "2026-12-07"
+  }
+}
