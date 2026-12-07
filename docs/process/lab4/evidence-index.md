@@ -520,7 +520,7 @@
 
 ## 2026-12-07 报告提分与 CI 运行 47774215017
 
-报告扩到 14 页，新增要求对应表、工具比较分段与提前退房完整案例；CI 段落统一到运行 `47774215017`（提交 `6abbbd9`）。以下为本次最终文件与新增证据的哈希；历史运行与上节 12 页基线保持原样。
+报告扩到 14 页，新增要求对应表、工具比较分段与提前退房完整案例；CI 段落统一到运行 `47774215017`（提交 `6abbbd9`）。以下为本次最终文件与新增证据的哈希；历史运行与上节 12 页基线保持原样。该版后来按用户要求回退到压缩前结构，哈希保留为当时快照，当前值见文末“报告结构回调”一节。
 
 | 文件 | SHA-256 |
 |---|---|
@@ -542,7 +542,7 @@
 
 ## 2026-12-07 订单号碰撞验证（N-LLM-06 → FP）
 
-原 pending 候选（LLM-10 / LLM-P-01）经强制碰撞复现：第二条插入被 UNIQUE 约束拒绝并回滚，调用方收到可重试的 `ConflictError`；恢复生成器后同一请求号重试成功，库存没有重复扣减。判为 FP，统一矩阵与 LLM 分类文件同步，报告 2.4 统计改为自然 5 TP/1 FP。验证脚本按 `verify_*.py` 命名，不被默认 pytest 收集，业务用例数仍为 204。
+原 pending 候选（LLM-10 / LLM-P-01）经强制碰撞复现：第二条插入被 UNIQUE 约束拒绝并回滚，调用方收到可重试的 `ConflictError`；恢复生成器后同一请求号重试成功，库存没有重复扣减。判为 FP，统一矩阵与 LLM 分类文件同步，报告的 TP/FP 统计改为自然 5 TP/1 FP。验证脚本按 `verify_*.py` 命名，不被默认 pytest 收集，业务用例数仍为 204。
 
 | 文件 | SHA-256 |
 |---|---|
@@ -555,3 +555,19 @@
 | `analyze/recheck-20261206/unified-matrix.json` | `3692a4ae1b3f3cee6b30353e09e8d66bcdf850258abd9eb0ea28de5fe3ab9476` |
 | `analyze/recheck-20261206/unified-matrix.md` | `8ac404a9443848742fc227bf0481d4583d85bbb6330aa4ada45a2009f62a11d0` |
 | `analyze/recheck-20261206/build_matrix.py` | `71183457f2ae75079d3d4a262cb415469ae43108493d5763e245227a36b5e6f9` |
+
+## 2026-12-07 报告结构回调（恢复压缩前版式，21 页）
+
+按“回退到上一版结构再做增删”的要求，`report.md`、`template.tex`、`break-code.lua` 恢复到提交 `6abbbd9` 的细分小节版式，并保留提分内容：要求对应表、按工具分段的比较、提前退房完整案例、订单号碰撞误报与最新 CI 说明。当前 PDF 21 页（封面、目录各 1 页，正文 19 页），0 Overfull、0 缺字。上两节的 8 页/14 页哈希保留为历史快照。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/reports/lab4/report.md` | `ea02d8d88649d3ea8357c71196b4174b592c58a06acbd5db4896907017aec558` |
+| `docs/reports/lab4/report.tex` | `335fe7d394df6720b54e0ef2885c16578c6098a6dcca27721277d8aa1879a1a6` |
+| `docs/reports/lab4/report.pdf` | `6aced89060e4dfea3a8b188a4288ba119a9f1e9c4d63b71a5fc90bf25d83a22f` |
+| `docs/reports/lab4/template.tex` | `99306923ec23a9325fc9ae4fd9431e8d730aa2cdd3a4f8469d493a0e9bdf38df` |
+| `docs/reports/lab4/break-code.lua` | `dd5b002252f62ac697598d19f98de374ebfe0cb58b3c93fea35d084c0b8cf93a` |
+| `docs/process/lab4/交付清单.md` | `2476ecd58ca511a3b5cd8e02eb7abf15db6c39d5974234a250ee8b15549d341b` |
+| `docs/process/lab4/records/improvement-20261207/README.md` | `dfaa1a487390b375a80a5f8279ded512a30f3cbf560485c0510104e4c9b61027` |
+
+提交包：643 个文件，2,706,971 字节，SHA-256 `121ac9e8a887a5f0375aaf41d2923bccdd305cb9b8c0af6492ac79cb83fa2ee2`。
