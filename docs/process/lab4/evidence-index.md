@@ -571,3 +571,27 @@
 | `docs/process/lab4/records/improvement-20261207/README.md` | `dfaa1a487390b375a80a5f8279ded512a30f3cbf560485c0510104e4c9b61027` |
 
 提交包：643 个文件，2,706,971 字节，SHA-256 `121ac9e8a887a5f0375aaf41d2923bccdd305cb9b8c0af6492ac79cb83fa2ee2`。
+
+## 2026-12-07 报告准确性修正（覆盖率引用与碰撞表述）
+
+- 要求对应表的覆盖率证据改为带产物的运行 `47774215017` 对应文件（150/151、27/28），不再引用 `records/current/coverage.json`（145/149、23/26）。
+- 订单号碰撞段落按原回答重述为“碰撞概率低但未显式重试、唯一约束可兜底”，并按允许调用方重试的约定判为误报；分类 JSON、统一矩阵、待核验说明与生成器同步。
+- 重编译 PDF 21 页、410,011 字节，0 Overfull、0 缺字。上节“报告结构回调”的文件哈希与包大小为当时快照。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/reports/lab4/report.md` | `dffc393beee8025a5106d0e9703f6037094ce784007c291892366af2e8e46c1c` |
+| `docs/reports/lab4/report.tex` | `63e42787da63f6657ed53724ed45bb055687832831dda736684e70fb6f05ab6f` |
+| `docs/reports/lab4/report.pdf` | `02a9902b3c9ae016d15644835ee33f25bfefab54917a9a75e4a86cc8ee04adf3` |
+| `docs/process/lab4/交付清单.md` | `a7934f9a4aeeb1852f6eec3591b1629e8273509b5858b42c91e0ae271378ac46` |
+| `docs/process/lab4/records/improvement-20261207/README.md` | `183fd9549a02fd453b4cd12415657a0b152d063a02b087cd2a1553a99eb3907e` |
+| `analyze/LLM/false_positive.json` | `6289aff1b7eb46738d7ff44074113f01cc2b183839837e810128469549a5d244` |
+| `analyze/LLM/pending.json` | `e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f` |
+| `analyze/待核验候选.md` | `460a7ada82bd38c844fd955fca146701f77c8f0de245a0c5caad7507146d8237` |
+| `analyze/recheck-20261206/unified-matrix.json` | `c7a37b1ea647253000454bfa707ed3ed6877afb3c9feef7190e307c6f2228dc2` |
+| `analyze/recheck-20261206/unified-matrix.md` | `cd5c45fb67e3faed2f223275ac214034973636abcacd2ce5f05def4cf3e550eb` |
+| `analyze/recheck-20261206/build_matrix.py` | `f4078157939e8c8036d0de357377dae452b522821ef137bdacef7965d9a6c44d` |
+| `tools/lab4/write_results.py` | `d444200a43fb05824db7597eb9e19a0740f18910c977443a3c0d9e46ebbaa089` |
+| `docs/reports/lab4/report-generated.md` | `8e592bda4018d38cb84dbc1497f8efb6d93ab8083dd429240bf8b9506993efca` |
+
+提交包：643 个文件，2,708,183 字节，SHA-256 `bbdfc21cd7d967b5e73548a70b8d5101c68e7667bedb9a4fa2a1e131af38207c`。

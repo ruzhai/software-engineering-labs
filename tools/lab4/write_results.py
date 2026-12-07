@@ -284,7 +284,7 @@ def main():
         "docs/process/lab4/records/recheck-20261206/natural-green-recheck.meta.json",
         "tests/test_lab4_recheck.py",
     ]
-    llm_pending = {
+    llm_fp = {
         "LLM-P-01": {
             **entry(
                 "LLM-P-01",
@@ -293,23 +293,28 @@ def main():
                 765,
                 "_make_order_no",
                 "natural:previous-LLM-10",
-                "pending",
-                "原主张是“碰撞后缺少显式重试”。数据库唯一约束只能否定“重复落库”这一拆分主张，不能反驳原主张；本次未测碰撞频率，也未复现碰撞后的事务失败与用户可见后果，因此列为待验证，不计 TP/FP。",
+                "FP",
+                "原回答指出订单号由秒级时间戳加随机后缀组成，同一秒内大量下单时碰撞概率低但未显式重试，并注明数据库唯一约束可兜底。强制碰撞验证：orders.order_no 的 UNIQUE 约束拒绝第二单，事务回滚，库存无重复扣减；调用方收到可重试的 ConflictError（field=request_no），用同一请求号重试成功且订单号不同。按当前允许调用方重试的业务约定，该候选未体现功能错误。",
                 [
-                    "analyze/LLM/raw-response.md",
+                    "tools/lab4/verify_order_no_collision.py",
+                    "docs/process/lab4/records/improvement-20261207/order-no-collision/result.json",
+                    "docs/process/lab4/records/improvement-20261207/order-no-collision/stdout.txt",
+                    "analyze/recheck-20261206/unified-matrix.json",
                     "src/hotel/core/schema.py",
                     "src/hotel/m05_order/service.py",
                 ],
             ),
             "split_claims": {
-                "duplicate_persisted_row": "rejected by UNIQUE constraint",
-                "collision_transaction_failure": "unverified: no frequency measurement or failure reproduction",
+                "duplicate_persisted_row": "rejected by UNIQUE constraint; no duplicate row persisted",
+                "collision_transaction_failure": "rolled back cleanly; inventory unchanged; retryable ConflictError raised",
+                "retry_succeeds": "same request_no retried successfully with a different order_no",
             },
+            "verified_at": "2026-12-07",
         }
     }
     dump("analyze/LLM/true_positive.json", llm_tp)
-    dump("analyze/LLM/false_positive.json", {})
-    dump("analyze/LLM/pending.json", llm_pending)
+    dump("analyze/LLM/false_positive.json", llm_fp)
+    dump("analyze/LLM/pending.json", {})
     dump(
         "analyze/ESBMC/true_positive.json",
         {
@@ -351,7 +356,7 @@ def main():
 
 纠正：每工具至多深入核验 5 条报告，合并计算 TP/FP；“关闭规则”不是误报证据；assert 警告不自动证明真实漏洞；无法复现不自动判 FP。旧材料的数量、版本与某些结论不一致，本轮不沿用。
 
-选样：Pylint 1 TP/0 FP（植入未定义变量）；Bandit 2 TP/3 FP；大模型 5 TP/0 FP；ESBMC 1 TP/0 FP。订单号“碰撞后缺少重试”列为待验证，不计 TP/FP。误报比例为已核验样本内 FP/(TP+FP)：分别 0/1、3/5、0/5、0/1；不同选样与适用范围不能直接用于总体排名。
+选样：Pylint 1 TP/0 FP（植入未定义变量）；Bandit 2 TP/3 FP；大模型 5 TP/1 FP；ESBMC 1 TP/0 FP。订单号碰撞经强制复现判为误报：唯一约束拒绝第二单并回滚，调用方按业务约定重试成功。误报比例为已核验样本内 FP/(TP+FP)：分别 0/1、3/5、1/6、0/1；不同选样与适用范围不能直接用于总体排名。
 
 Bandit 的 SQL 植入版本有可复现漏洞，但同一 B608 报告在自然版本已经存在，因此不能声称工具精准识别了新插入行。Pylint 在四类业务/数据流植入上没有报告，在 INJ-05 报 E0602。大模型分析已看过候选与代码，不是盲测。
 
@@ -360,7 +365,7 @@ Bandit 的 SQL 植入版本有可复现漏洞，但同一 B608 报告在自然�
     write("docs/process/lab4/records/stage2-自然版本分析.md", corrected)
     write(
         "analyze/待核验候选.md",
-        "# 未完成核验的候选\n\n旧候选清单在 intake-20261206/previous-interpretations/。本轮未将 B101 直接认定为漏洞，也未将 B112 直接认定为无害；需要验证受支持调用的可达性。审计 limit 上界属于接口资源策略，需要先定义契约。其余历史 LLM 语义意见不进入当前 TP/FP 统计。\n\n## LLM-P-01 订单号碰撞后缺少重试\n\n原主张是“碰撞后缺少显式重试”。数据库唯一约束只否定“重复落库”这一拆分主张，不能反驳原主张；本次未测碰撞频率，也未复现碰撞后的事务失败与用户可见后果。状态为待验证，不计 TP/FP，详见 `analyze/LLM/pending.json`。\n",
+        "# 未完成核验的候选\n\n旧候选清单在 intake-20261206/previous-interpretations/。本轮未将 B101 直接认定为漏洞，也未将 B112 直接认定为无害；需要验证受支持调用的可达性。审计 limit 上界属于接口资源策略，需要先定义契约。其余历史 LLM 语义意见不进入当前 TP/FP 统计。\n\n## LLM-P-01 订单号碰撞后缺少重试（已核验）\n\n原回答指出碰撞概率低但未显式重试，并注明数据库唯一约束可兜底。强制碰撞验证：UNIQUE 拒绝第二单并回滚，调用方收到可重试的 ConflictError，同一请求号重试成功且订单号不同。按当前允许调用方重试的业务约定，该候选未体现功能错误，已移入 `analyze/LLM/false_positive.json`。\n",
     )
 
     formal = """# 阶段 3：实际 ESBMC 适配与反例回放
@@ -496,7 +501,7 @@ Bandit 核验2 TP、3 FP。INJ-02 含 action 拼接漏洞，guard 观察到注�
 
 由当前编码助手分析需求和相关代码，产品没有可核验精确修订标识，因此仅记可见产品身份与日期。提示目标、输入范围、原始旧输出和当前分析分别保存在 analyze/LLM/。上下文已经包含历史候选，不属于独立盲测，不计算大模型盲测检出率。
 
-本轮自然问题经过失败测试确认，详见修复部分；旧候选“订单号碰撞后缺少重试”列为待验证：数据库 UNIQUE 只能否定“重复落库”这一拆分主张，碰撞频率与失败后果本次未测。其余口径争议保留待核验。
+本轮自然问题经过失败测试确认，详见修复部分；旧候选“订单号碰撞后缺少重试”经强制碰撞验证：唯一约束拒绝第二单并回滚，调用方按业务约定重试成功，按当前契约判为误报。其余口径争议保留待核验。
 
 ## 形式化工具的使用与边界
 
@@ -522,7 +527,7 @@ INJ-01：库存条件多允许一间；INJ-02：外部 action 拼入 SQL；INJ-0
 |---|---|---|---|---|
 | Pylint | 1 | 0 | 0/1 | 擅长未定义变量等静态错误，业务边界可漏检 |
 | Bandit | 2 | 3 | 3/5 | 规则给出安全线索，需追踪输入与调用约束；一条演示密码按环境限定 TP |
-| 大模型 | 5 | 0 | 0/5 | 能联系业务规则，结论必须由复现核验；另 1 条重试候选待验证 |
+| 大模型 | 5 | 1 | 1/6 | 能联系业务规则，结论必须由复现核验；订单号碰撞经强制复现判为误报 |
 | ESBMC | 1 | 0 | 0/1 | 约束范围内反例明确，适配成本和范围需交代 |
 
 比例采用 FP/(TP+FP)，是所选报告的误报占比，不是有完整负例总体的严格假阳性率。样本、来源和能力范围不同，不据此排工具总排名。推荐规则扫描定位线索、语义审计提出候选、真实数据库测试确认后果，再对小范围关键性质做形式化补充。

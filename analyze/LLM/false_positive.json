@@ -8,7 +8,7 @@
     "CWE": null,
     "origin": "natural:previous-LLM-10",
     "status": "FP",
-    "reason": "强制复现碰撞：orders.order_no 的 UNIQUE 约束拒绝第二单，事务回滚，库存无重复扣减；调用方收到可重试的 ConflictError（field=request_no），用同一请求号重试成功且订单号不同。订单号带 48 位随机后缀，自然碰撞概率可忽略；“缺少自动重试”不构成缺陷，原“可能重复落库”主张与约束行为矛盾。",
+    "reason": "原回答指出订单号由秒级时间戳加随机后缀组成，同一秒内大量下单时碰撞概率低但未显式重试，并注明数据库唯一约束可兜底。强制碰撞验证：orders.order_no 的 UNIQUE 约束拒绝第二单，事务回滚，库存无重复扣减；调用方收到可重试的 ConflictError（field=request_no），用同一请求号重试成功且订单号不同。按当前允许调用方重试的业务约定，该候选未体现功能错误。",
     "baseline_commit": "7f15722c7163fc6c275d9675a599d22b6674dbc6",
     "evidence": [
       "tools/lab4/verify_order_no_collision.py",

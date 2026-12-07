@@ -42,10 +42,10 @@
 
 ## 补充验证：订单号碰撞（2026-12-07）
 
-- 原候选（LLM-10 / LLM-P-01）：订单号由秒级时间戳加 48 位随机后缀组成，碰撞时没有显式重试。
+- 原候选（LLM-10 / LLM-P-01）：订单号由秒级时间戳加随机后缀组成，同一秒内大量下单时碰撞概率低但未显式重试，原回答已注明数据库唯一约束可兜底。
 - 复现方式：`python -m pytest tools/lab4/verify_order_no_collision.py -p tests.conftest -s`，把 `_make_order_no` 临时固定为第一单订单号后提交第二单。
 - 结果：第二单被 `orders.order_no` 的 UNIQUE 约束拒绝，事务回滚；调用方收到 `ConflictError`（订单提交冲突，请重试）；恢复生成器后同一请求号重试成功，订单号不同，库存由 1/1/1 变为 2/2/2，没有重复扣减。脚本断言全部通过。
-- 判定：原主张“可能重复落库”与唯一约束矛盾；缺少自动重试字面为真，但失败被转换为可重试错误，概率可忽略，不构成缺陷。该条从 pending 移到 `analyze/LLM/false_positive.json`，统一矩阵 `N-LLM-06` 改为 `false_positive`。
+- 判定：按当前允许调用方重试的业务约定，该候选未体现功能错误，因此判为误报。该条从 pending 移到 `analyze/LLM/false_positive.json`，统一矩阵 `N-LLM-06` 改为 `false_positive`。
 - 证据：`order-no-collision/result.json`、`stdout.txt`、`meta.json`；脚本位于 `tools/lab4/verify_order_no_collision.py`。该脚本按 `verify_*.py` 命名，不被默认 pytest 收集，业务用例数仍为 204。
 
 ## 阶段 6：LaTeX 定稿
@@ -68,6 +68,13 @@
 - 删：不再使用压缩版的“正文 8 页 + CI 附录”组织，完整 CI 配置回到第 6 章正文。
 - 结果：21 页（封面、目录各 1 页，正文 19 页）；0 Overfull hbox、0 缺字；CI 两张截图改为非浮动居中，避免被 YAML 挤到后页。
 - 包内 `实验报告.pdf` 与仓库 `report.pdf` 一致（21 页，409,753 字节）。
+
+## 准确性修正：覆盖率引用与碰撞表述（2026-12-07）
+
+- 覆盖率证据由 `records/current/coverage.json`（实际 145/149、23/26）改为与报告数字对应的 `records/improvement-20261207/ci-47774215017/junit-business/coverage.json`（150/151、27/28）。
+- 碰撞段落改为引用原回答“碰撞概率低但未显式重试”且已注明唯一约束兜底；按当前允许调用方重试的业务约定未体现功能错误，不再使用“可能重复落库”或仅凭低概率判 FP 的表述。
+- 同步 `analyze/LLM/false_positive.json`、`analyze/待核验候选.md`、`unified-matrix.json/.md`、`report-generated.md` 与生成器 `write_results.py`。
+- 重编译 21 页，0 Overfull、0 缺字，PDF 410,011 字节；重建提交包 643 文件、2,708,183 字节，SHA-256 `bbdfc21cd7d967b5e73548a70b8d5101c68e7667bedb9a4fa2a1e131af38207c`。
 
 ## 阶段 4：用户观察记录（待用户回答）
 

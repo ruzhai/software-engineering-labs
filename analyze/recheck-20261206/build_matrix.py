@@ -58,8 +58,8 @@ add(id="N-LLM-05", tool="LLM", version="Qoder 子代理/旧会话分析", mode="
               "docs/process/lab4/records/recheck-20261206/natural-green-recheck.stdout.txt",
               "tests/test_lab4_recheck.py"])
 add(id="N-LLM-06", tool="LLM", version="旧会话候选", mode="natural", object="m05_order 订单号碰撞",
-    claim="随机订单号可能重复落库，碰撞后缺少显式重试", precondition="两次生成相同 order_no",
-    verification="强制碰撞：UNIQUE 拒绝第二单并回滚，调用方收到可重试的 ConflictError，无重复订单或重复扣减；恢复后同一请求号重试成功且订单号不同。缺少自动重试不构成缺陷",
+    claim="订单号由秒级时间戳加随机后缀组成；同一秒内大量下单时碰撞概率低但未显式重试（数据库唯一约束可兜底）", precondition="两次生成相同 order_no",
+    verification="强制碰撞：UNIQUE 拒绝第二单并回滚，调用方收到可重试的 ConflictError，无重复订单或重复扣减；恢复后同一请求号重试成功且订单号不同。按当前允许调用方重试的业务约定，该候选未体现功能错误",
     verdict="false_positive", evidence=["src/hotel/core/schema.py", "src/hotel/m05_order/service.py",
                                         "tools/lab4/verify_order_no_collision.py",
                                         "docs/process/lab4/records/improvement-20261207/order-no-collision/result.json",
