@@ -90,6 +90,9 @@ def build(out: Path) -> Path:
     recheck = ROOT / "docs/process/lab4/records/recheck-20261206"
     if recheck.is_dir():
         copy_tree(recheck, test / "records/recheck-20261206")
+    improvement = ROOT / "docs/process/lab4/records/improvement-20261207"
+    if improvement.is_dir():
+        copy_tree(improvement, test / "records/improvement-20261207")
     shutil.copy2(ROOT / "docs/process/lab4/交付清单.md", test / "交付清单.md")
     (test / "README.md").write_text(
         "# 测试材料\n\n"
@@ -114,7 +117,8 @@ def build(out: Path) -> Path:
         "PATH_TO_LINUX_PYTHON --seed overflow\n"
         "```\n\n"
         "`records/current/` 保存原始记录，`records/recheck-20261206/` 保存本轮补强记录，"
-        "两者不相互覆盖。\n",
+        "`records/improvement-20261207/` 保存 2026-12-07 提分修改所用的 CI 运行产物与截图，"
+        "各目录不相互覆盖。\n",
         encoding="utf-8",
     )
 

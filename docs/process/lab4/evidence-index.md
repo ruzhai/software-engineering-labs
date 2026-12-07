@@ -60,6 +60,9 @@
 | `docs/process/lab4/records/current/result-summary.json` | `ced28b86a2f09c6d1c31e4ed24b14444fe101ff530926256260045f6e97f495a` |
 | `docs/process/lab4/records/current/screenshots/ci-business-steps.png` | `08011151a3c5d951e41c35812eb67856e45d538ac964c0e38108470b614b0a02` |
 | `docs/process/lab4/records/current/screenshots/ci-summary.png` | `7a80b5048b158e584a710ea425bef0ed129b74429b781774c3cdc4d33494700b` |
+| `docs/process/lab4/records/current/screenshots/presentation/ci-business-steps-clean.png` | `48f8ebff5060ddff78add841f82a22edbf699d0409a933086007eaa5581ef691` |
+| `docs/process/lab4/records/current/screenshots/presentation/ci-summary-clean.png` | `5c8f6f972fa5abf733c3f55cc22faabfd84b5c960c51fd5b0c02915277d7cd95` |
+| `docs/process/lab4/records/current/screenshots/presentation/edit-manifest.json` | `ce055506513f0d693d5bf07ba640df66e03aff75095be64fe348bcd533b14540` |
 | `docs/process/lab4/records/current/target-tests.xml` | `f42cdb2499af0f8aec9e1f5e914d110b397d64e9d67d0943d05ecf2359379832` |
 | `analyze/Bandit/current/natural.json` | `b497381f6d5a5c511d44cd52921b70a1e747380d1d664fe6048bb6dc39695a1b` |
 | `analyze/Bandit/current/natural.meta.json` | `8e1a7f87e53a0f960a22c69d8b8fa5142e482fe1b9c0789d8e67bef07043bac4` |
@@ -477,7 +480,7 @@
 | `docs/process/lab4/records/recheck-20261206/package-accept-r2/replay.stderr.txt` | `57139522522339029eb4e04df53e23c74492857fe8a14c73cabf060a1fe95e30` |
 | `docs/process/lab4/records/recheck-20261206/package-accept-r2/replay.stdout.txt` | `405aa6172a25dff58f174b1a1140b80843bb29b3f44fcc5f3a6cb857d45e3619` |
 | `docs/process/lab4/records/recheck-20261206/result-summary.json` | `a228650058e0df09e32e124241d45a8002d31f58e9bc1a738508b311a62ac656` |
-| `tools/lab4/build_submission.py` | `eaa49262ee046b849ba0a07c2ab5a8ef11b2ecfd5650e178ca792bc641f7e19a` |
+| `tools/lab4/build_submission.py` | `a10b3148bc23bb5f22e2e285e75d5be6dd52dfdae5350bcb237c3105d2fc35c5` |
 | `tools/lab4/check_coverage.py` | `40b388dcdd44e8556d96b8c4860038ec03338dfc89bd815d9d902431a3c09a48` |
 | `tools/lab4/common.py` | `5faff79800b0e6eb8bb6db3c74ec9772bf9857f5c2d1ed46ea66f949cc79e80d` |
 | `tools/lab4/fuzz_inventory.py` | `06fb0c1b5f70b4ead42771c43e643b239213bf4b3f751b6029b571692d062f0b` |
@@ -489,7 +492,7 @@
 | `tools/lab4/run_mutations.py` | `f8a536bee9679d1da7edd948a98935bb4ab008593f1d7dba15701bc8cf591d65` |
 | `tools/lab4/test_process_tree_timeout.py` | `d67fa4cd9975d15366edfc4175944505dd13ac32e8553232b32bdb559e5c7cdf` |
 | `tools/lab4/write_results.py` | `cd528d2a34ec3d4465c31a69ef0ef1095924ea6c1d52f68c161a445ec4953442` |
-| `docs/process/lab4/交付清单.md` | `da0ce6afdd931d543f734e27b4c5ed4901a6d60f56d517825217e098221aa3d8` |
+| `docs/process/lab4/交付清单.md` | `80a7a8cd28e8fdf2c29bd4a9b6caf05898a3543d737d60ba9fd244c6903e0222` |
 
 ## 2026-12-07 报告文字与 LaTeX 排版
 
@@ -513,3 +516,25 @@
 | `docs/process/lab4/records/current/screenshots/presentation/ci-business-steps-clean.png` | `48f8ebff5060ddff78add841f82a22edbf699d0409a933086007eaa5581ef691` |
 | `docs/process/lab4/records/current/screenshots/presentation/ci-summary-clean.png` | `5c8f6f972fa5abf733c3f55cc22faabfd84b5c960c51fd5b0c02915277d7cd95` |
 | `docs/process/lab4/records/current/screenshots/presentation/edit-manifest.json` | `ce055506513f0d693d5bf07ba640df66e03aff75095be64fe348bcd533b14540` |
+
+## 2026-12-07 报告提分与 CI 运行 47774215017
+
+报告扩到 14 页，新增要求对应表、工具比较分段与提前退房完整案例；CI 段落统一到运行 `47774215017`（提交 `6abbbd9`）。以下为本次最终文件与新增证据的哈希；历史运行与上节 12 页基线保持原样。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/reports/lab4/report.md` | `cd0b67b74fc20f3c2b8806472c5f2a7c08acd0298507695939d6d45878f07461` |
+| `docs/reports/lab4/report.tex` | `034c0ba3fa53205abcad9266222ca2f16e108c88db1755651509388e4b332bf2` |
+| `docs/reports/lab4/report.pdf` | `1dd986b3fd444fd6338c566e51c10be4c56287c0d7dbbac7493a3c5dc91fd4e4` |
+| `docs/process/lab4/交付清单.md` | `80a7a8cd28e8fdf2c29bd4a9b6caf05898a3543d737d60ba9fd244c6903e0222` |
+| `docs/process/lab4/records/improvement-20261207/README.md` | `605bde3ca23d6c0a0abbce0d309924519ea2aa93c403ecb3bb05d65d6875873e` |
+| `docs/process/lab4/records/improvement-20261207/ci-47774215017.json` | `519d374846ce7a5293294c534cb562dffee6c7b6bb8b902f58e93ee96b20ec1a` |
+| `docs/process/lab4/records/improvement-20261207/screenshots/ci-47774215017-overview.png` | `40ce3fb58e40fe4ab73918a05b0cb72cfe7734b4148b95888f780053313f546d` |
+| `docs/process/lab4/records/improvement-20261207/screenshots/ci-47774215017-business-steps.png` | `00691e26703777c878f1ef63261d12a373b27a4e6b1207d2034cce683adb3ef9` |
+| `docs/process/lab4/records/improvement-20261207/screenshots/run-47774215017-overview.png` | `763d36739d6fc9305bc90b2ae76764c018f88b30b93fe60b11c13a2f312aa122` |
+| `docs/process/lab4/records/improvement-20261207/screenshots/run-47774215017-business-steps.png` | `81d69538620b383915ec6c95ff0c8e2b12fc8246e4d7a0088647fcc4298cd73a` |
+| `docs/process/lab4/records/improvement-20261207/ci-47774215017/junit-business/junit-business.xml` | `5e600c215d641a97d74d3b2ca6b50567449e38d7b64cfcbfbe1f6e06df46bfad` |
+| `docs/process/lab4/records/improvement-20261207/ci-47774215017/junit-business/coverage.json` | `26271da7682d985c910ad21daee235fceb4266a877f85e6a265448e4d3c115c3` |
+| `docs/process/lab4/records/improvement-20261207/ci-47774215017/junit-ui/junit-ui.xml` | `a494af63bd188495cd1b11265bcb1a8d4779079b287e06e27781e825ff7bc201` |
+| `docs/process/lab4/records/improvement-20261207/ci-47774215017/fuzz-smoke/fuzz.stdout.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `tools/lab4/build_submission.py` | `a10b3148bc23bb5f22e2e285e75d5be6dd52dfdae5350bcb237c3105d2fc35c5` |

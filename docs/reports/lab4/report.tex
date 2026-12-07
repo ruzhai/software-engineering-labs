@@ -161,6 +161,48 @@ ESBMC / Z3 & 8.8.0 / 4.13.3 & 库存数值模型检查 \\
 \end{longtable}
 }
 
+\subsection{要求与报告对应}\label{ux8981ux6c42ux4e0eux62a5ux544aux5bf9ux5e94}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2391}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0870}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3913}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2826}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+课程要求
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+位置
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+完成情况
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+主要证据
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+三种分析工具 & 2.1--2.3 & Pylint、Bandit、大模型；ESBMC
+直接分析超时，按允许路线改用第二种静态工具 &
+\texttt{analyze/}\allowbreak{} 各工具目录 \\
+植入与 TP/FP & 2.4 & 5 个变体；自然与植入选样分列；模型根因命中 5/5 &
+\texttt{unified-matrix.}\allowbreak{}\texttt{json}、\texttt{mutant\_}\allowbreak{}\texttt{true\_}\allowbreak{}\texttt{positive.}\allowbreak{}\texttt{json} \\
+单元测试与覆盖率 & 3.1 & 库存专项 52 项；语句 150/151，分支 27/28 &
+\texttt{records/}\allowbreak{}\texttt{current/}\allowbreak{}\texttt{coverage.}\allowbreak{}\texttt{json} \\
+集成测试 & 3.2 & 10 个模块、3 条完整流程 &
+\texttt{tests/}\allowbreak{}\texttt{test\_}\allowbreak{}\texttt{lab4\_}\allowbreak{}\texttt{integration.}\allowbreak{}\texttt{py} \\
+模糊测试 & 3.3 & 原版大整数退出 77，修复后拒绝；两个入口均能发现超卖变体
+&
+\texttt{analyze/}\allowbreak{}\texttt{fuzz/}\allowbreak{}、\texttt{fuzz-mutation-r3/}\allowbreak{} \\
+CI 与截图 & 4、附录 & 业务 204 项、界面 18 项、冒烟 60 秒；运行
+\texttt{47774215017} &
+\texttt{ci.}\allowbreak{}\texttt{yml}、\texttt{improvement-20261207/}\allowbreak{}\texttt{ci-47774215017/}\allowbreak{} \\
+缺陷修复（≥3） & 5 & 6 类问题，204 项业务回归通过 &
+\texttt{natural-red.}\allowbreak{}\texttt{xml}、\texttt{natural-green.}\allowbreak{}\texttt{xml} \\
+\end{longtable}
+}
+
 \section{软件分析}\label{ux8f6fux4ef6ux5206ux6790}
 
 \subsection{静态分析与人工核验}\label{ux9759ux6001ux5206ux6790ux4e0eux4ebaux5de5ux6838ux9a8c}
@@ -292,12 +334,24 @@ Bandit（自然及植入选样） & 2 & 3 & 3/5 \\
 \end{longtable}
 }
 
-Bandit 的两条 TP 为演示密码和植入后出现实际错误的动态
-SQL。后者沿用自然版本已有的警告位置。大模型植入实验另列根因命中数
-5/5，额外候选留待核验。
+Pylint 的唯一 TP 是植入 INJ-05 的未定义变量，报告
+E0602。名称解析即可确认这类问题，不需要业务语义；而``提前退房后哪几晚应释放''\,``保留额度如何取整''没有对应规则，只能由需求和测试判断。自然版本没有报告，说明它在本项目主要起低级错误兜底作用。
 
-本次结果中，Pylint 对未定义变量有效；Bandit
-能提示危险的代码构造，判断时需要追踪输入来源；大模型能够结合业务规则提出问题，测试负责确认触发条件和实际结果。后续在类似项目中，可以先运行静态工具，再围绕业务候选补测试。
+Bandit 的 3 条 B608
+都落在固定片段或白名单，外部值走参数绑定，判为误报；B105 演示密码记为
+TP。植入 INJ-02 把 \texttt{action} 直接拼入 SQL 后，同一位置的 B608
+从``提示''变成可复现的查询错误，因此计入
+TP。误报的共同点是工具只识别字符串拼接这一构造，不追踪输入来源；同一位置在自然版和变异版结论不同，正说明告警是线索，数据流和测试才是判定依据。
+
+大模型的自然选样提出 5
+条可复现问题，均经测试确认。订单号重试一条因唯一约束与失败处理尚未验证，保留为待验证，不计入
+FP，也不计入分母。植入实验的 5
+份单文件回答都命中根因（5/5），回答中的额外主张保留在原始记录里，不并入统计。它擅长联系需求提出跨模块候选，但候选仍需测试确认。
+
+据此，类似项目可先跑 Pylint 和 Bandit
+清理明显问题，再用大模型围绕业务规则提候选，由测试和复现裁决；ESBMC
+适合把库存数值条件单独形式化，不适合直接扫描整个 Python
+项目。表中的误报比例只描述本次选样，不代表工具在全部报告上的比例。
 
 \section{软件测试}\label{ux8f6fux4ef6ux6d4bux8bd5}
 
@@ -460,20 +514,67 @@ WHERE room_type_id = ? AND inv_date > ?
 
 \subsection{提前退房释放}\label{ux63d0ux524dux9000ux623fux91caux653e}
 
-原退房方法更新订单和房态，后续房晚仍占库存。以 20 日入住、23 日离店、21
-日提前退房为例，21 日和 22 日的销量应释放，原版均仍为 1。
+以线上订单为例：11 月 20 日入住，原定 23 日离店，共 3 晚；11 月 21
+日上午提前退房。已使用的 11 月 20 日应继续计为售出，11 月 21、22
+日应回到线上可售。测试对线上、线下两个渠道使用同一组参数，线下订单先预置
+2 间保留额度，再按 walk-in 流程创建。
 
-现在在退房事务中按原销售渠道归还库存，并删除未来占房记录，保留已使用首晚：
+原版退房只更新订单状态、房间状态并写审计，库存和占房记录不动。自然版测试在
+11 月 21 日的断言得到 1，日志为
+\texttt{AssertionError:\ assert\ 1\ ==\ 0}，对象是
+\texttt{DailyInventory(inv\_}\allowbreak{}\texttt{date=2026-11-21,\ online\_}\allowbreak{}\texttt{sold=1)}；线下版本同样在
+\texttt{offline\_}\allowbreak{}\texttt{sold=1} 失败。11 月 22
+日的断言因循环在 21 日已失败而未执行。
+
+根因在于库存按下单时的每晚记录扣减，退房没有反向释放：后续房晚既不能再次售出，又仍然占用房量，直到日期自然过去。
+
+修复在同一事务内完成。先确定释放起点，保留入住首晚，再按订单原销售渠道逐晚归还，并删除对应的未来占房记录：
 
 \begin{verbatim}
 unused_from = max(self._clock.today(), order.check_in_date + timedelta(days=1))
+release = (
+    self._inventory.release_offline
+    if order.sales_channel == "OFFLINE"
+    else self._inventory.release_online
+)
 for item in order.items:
     if item.stay_date >= unused_from:
         release(conn, item.room_type_id, item.stay_date, item.qty)
+conn.execute("DELETE FROM occupancy WHERE order_id = ? AND stay_date >= ?", (order_id, unused_from.isoformat()))
 \end{verbatim}
 
-修改位于
-\texttt{src/}\allowbreak{}\texttt{hotel/}\allowbreak{}\texttt{m07\_}\allowbreak{}\texttt{room/}\allowbreak{}\texttt{service.}\allowbreak{}\texttt{py}。测试覆盖线上、线下、同日退房、正常退房、晚退房及释放后异常回滚。修复后未用房晚恢复，历史记录保留；原订单金额保持不变，退款按支付规则另行处理。
+\texttt{max}
+保证同日退房时不释放已经使用的首晚；渠道判断避免线上释放写到线下字段。修改位于
+\texttt{src/}\allowbreak{}\texttt{hotel/}\allowbreak{}\texttt{m07\_}\allowbreak{}\texttt{room/}\allowbreak{}\texttt{service.}\allowbreak{}\texttt{py}。
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4648}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2676}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2676}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+检查项
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+原版
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+修复后
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+11 月 20 日（已用首晚）线上销量 & 1 & 1 \\
+11 月 21 日（未使用）线上销量 & 1，测试断言失败 & 0 \\
+occupancy 记录 & 未删除 & 仅保留 2026-11-20 \\
+\end{longtable}
+}
+
+同一测试在修复后两个渠道均通过，日志分别保存在
+\texttt{natural-red.}\allowbreak{}\texttt{xml} 与
+\texttt{natural-green.}\allowbreak{}\texttt{xml}。相邻测试覆盖同日退房（不释放首晚）、正常离店日、晚退房（没有可释放房晚）和审计异常回滚；回滚后三晚销量都恢复为
+1。occupancy 查询只剩入住首晚，重复退房返回冲突错误且销量保持
+1。原订单金额不变，退款仍按支付规则单独处理。
 
 \subsection{日期区间检查}\label{ux65e5ux671fux533aux95f4ux68c0ux67e5}
 
@@ -499,22 +600,24 @@ Request 或手动触发时执行。Linux
 场景；Atheris 在 Linux 运行 60 秒。各任务通过 \texttt{always()}
 上传结果，便于查看失败日志。完整配置见附录。
 
-提交 \texttt{cfe9510} 的运行
-\href{https://github.com/ruzhai/software-engineering-labs/actions/runs/47643508906}{47643508906}
-三个任务成功：业务测试 204 项通过，界面测试 18
-项通过，模糊冒烟完成。对应 JUnit、覆盖率和模糊日志保存在
-\texttt{records/}\allowbreak{}\texttt{recheck-20261206/}\allowbreak{}\texttt{ci-47643508906/}\allowbreak{}。下图保留首轮成功运行的总览和业务步骤。
+提交 \texttt{6abbbd9} 的运行
+\href{https://github.com/ruzhai/software-engineering-labs/actions/runs/47774215017}{47774215017}
+三个任务成功：业务测试 204 项通过，界面测试 18 项通过，模糊冒烟运行 60
+秒。该运行的 JUnit、覆盖率和模糊日志保存在
+\texttt{records/}\allowbreak{}\texttt{improvement-20261207/}\allowbreak{}\texttt{ci-47774215017/}\allowbreak{}，覆盖率为
+150/151 与 27/28，与正文一致。
 
 \begin{figure}
 \centering
-\includegraphics[width=0.9\linewidth,height=\textheight,keepaspectratio,alt={GitHub Actions 成功运行总览}]{../../process/lab4/records/current/screenshots/presentation/ci-summary-clean.png}
-\caption{GitHub Actions 成功运行总览}
+\includegraphics[width=0.78\linewidth,height=\textheight,keepaspectratio,alt={运行总览：工作流 Lab4 CI、push 触发、提交 6abbbd9，三个任务均为绿色对勾}]{../../process/lab4/records/improvement-20261207/screenshots/ci-47774215017-overview.png}
+\caption{运行总览：工作流 Lab4 CI、push 触发、提交
+6abbbd9，三个任务均为绿色对勾}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=0.9\linewidth,height=\textheight,keepaspectratio,alt={业务测试任务的执行步骤}]{../../process/lab4/records/current/screenshots/presentation/ci-business-steps-clean.png}
-\caption{业务测试任务的执行步骤}
+\includegraphics[width=0.42\linewidth,height=\textheight,keepaspectratio,alt={业务任务步骤：从检出、安装到运行测试和上传结果均已完成。步骤图标为浅色主题的中性灰色样式，任务通过状态以上图的绿色对勾为准}]{../../process/lab4/records/improvement-20261207/screenshots/ci-47774215017-business-steps.png}
+\caption{业务任务步骤：从检出、安装到运行测试和上传结果均已完成。步骤图标为浅色主题的中性灰色样式，任务通过状态以上图的绿色对勾为准}
 \end{figure}
 
 \subsection{安装和结果复现}\label{ux5b89ux88c5ux548cux7ed3ux679cux590dux73b0}
