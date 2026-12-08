@@ -1,6 +1,6 @@
 # 实验四证据索引
 
-当前权威解释见本轮连续执行记录与 report.md；intake 内为接手时原始材料，不作为当前结论。
+当前权威解释见本轮连续执行记录与 `report.tex`（PDF 由此编译）；intake 内为接手时原始材料，不作为当前结论。
 
 `records/recheck-20261206/` 保存收尾复验、两轮 CI 产物与无 Git 包验收记录。
 
@@ -630,3 +630,18 @@
 | `docs/reports/lab4/report.tex` | `2546432821f52817edcbb0c5ae9c67e498cabd8ffb30ae294c433029566a176c` |
 | `docs/reports/lab4/report.pdf` | `28d0486f22a37aad8bd5ff28c0554203987135863752928ad3ab8f43ca79f988` |
 | `docs/process/lab4/交付清单.md` | `89abc9b9529e69e90a0ee330a8b3e422b9cb75c52f3a63d7065f319a9950ac99` |
+
+## 2026-12-07 构建改为 report.tex 直出
+
+- `build-report.ps1` 去掉 pandoc 与 `report.md` 环节，直接对 `report.tex` 运行 XeLaTeX 三遍（输出到 `.build`，失败时打印日志尾部并中止），成功后复制为 `report.pdf`。
+- `report.md` 保留为历史文本，`report-generated.md` 为结果生成器输出，均不参与构建，也不再与 tex 同步；因此上一节“运行 build-report.ps1 会覆盖 report.tex”的顾虑不再存在。
+- 本次编译 21 页、410,012 字节，0 Overfull、0 缺字。XeLaTeX 输出非确定，同一 tex 手工编译为 410,017 字节，字节数与哈希不作为一致性判据，以页数与警告核验为准。
+- 提交包按新 PDF 重建为 652 文件、2,720,576 字节、SHA-256 `21cffdc988622fcde963a1f43700f0a7b49e9607347a8ead60624b2b825db856`，包内 PDF 哈希与仓库一致。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/reports/lab4/build-report.ps1` | `4b954d0d1a3a08df3ae3dae76598b528b8253e6bd067a1e0aeb6885095ad875d` |
+| `docs/reports/lab4/report.tex` | `2546432821f52817edcbb0c5ae9c67e498cabd8ffb30ae294c433029566a176c` |
+| `docs/reports/lab4/report.pdf` | `5814cf84d41703cdb10b48dd7b7eda04f51166f5ea4683b2783490f05bcf6d58` |
+| `docs/process/lab4/交付清单.md` | `a4322ef7ad33f3e8ffbfb934b7acffd23516f93c023068c35382e5aec4bc516e` |
+| `docs/process/lab4/README.md` | `5bde3e411be641823d1a12617a6385bc62cdeeed21a1fc280a5b50a3bd681420` |

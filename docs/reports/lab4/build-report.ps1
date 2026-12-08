@@ -3,10 +3,9 @@ Push-Location $PSScriptRoot
 try {
     $buildDirectory = Join-Path $PSScriptRoot '.build'
     New-Item -ItemType Directory -Path $buildDirectory -Force | Out-Null
-    & pandoc report.md -o report.tex --standalone --template=template.tex `
-        --lua-filter=break-code.lua --toc --toc-depth=2 `
-        --syntax-highlighting=none --resource-path=.
-    if ($LASTEXITCODE -ne 0) { throw 'Pandoc failed.' }
+    if (-not (Test-Path (Join-Path $PSScriptRoot 'report.tex'))) {
+        throw 'report.tex not found.'
+    }
     foreach ($pass in 1..3) {
         & xelatex -interaction=nonstopmode -halt-on-error `
             "-output-directory=$buildDirectory" report.tex *> (Join-Path $buildDirectory "pass-$pass.txt")
