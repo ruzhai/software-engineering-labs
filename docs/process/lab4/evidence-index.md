@@ -595,3 +595,25 @@
 | `docs/reports/lab4/report-generated.md` | `8e592bda4018d38cb84dbc1497f8efb6d93ab8083dd429240bf8b9506993efca` |
 
 提交包：643 个文件，2,708,183 字节，SHA-256 `bbdfc21cd7d967b5e73548a70b8d5101c68e7667bedb9a4fa2a1e131af38207c`。
+
+## 2026-12-07 无 Git 独立验收（643 文件包，验收后重建为 652 文件）
+
+- 在仓库外临时目录解压，确认包内无 `.git`、虚拟环境、数据库、缓存与 `egg-info`；全新 venv 安装 `.[dev,lab4]`。
+- 204 项业务测试通过（108.15 秒），覆盖率 150/151 语句、27/28 分支，`coverage report --fail-under=90` 与 `check_coverage.py` 通过；Tk 场景 18 项通过（41.10 秒）。
+- 碰撞脚本重放与 `order-no-collision/result.json` 一致；五个变异案例以 `baseline-src.tar.gz` 为基准全部 verified（`baseline_kind=archive`）。
+- Atheris 冒烟与基准重放需 Linux/Atheris，由 CI 覆盖；报告资料来源生成器未在包内重跑。
+- 验收针对 643 文件包（SHA-256 `bbdfc21cd7d967b5e73548a70b8d5101c68e7667bedb9a4fa2a1e131af38207c`）；随后仅在包内追加本目录记录并更新清单，重建为 652 文件、2,720,452 字节、SHA-256 `f16ef7435683c421bc024ae292103b116d094e62eaf79e5199d2141d7816cf5a`。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/process/lab4/交付清单.md` | `6c2bf609d6af82e9de4f1a9ef00ebdd0c13d84279a4cbe577a6a42dd492a0874` |
+| `docs/process/lab4/records/improvement-20261207/README.md` | `2a506538eaaea1d9ebef5016c2c697a7c01938b0f9f7c701f28882ad27d3a704` |
+| `docs/process/lab4/records/improvement-20261207/package-accept-20261207/acceptance.json` | `16bf40192460cdca9c57025699f3eb75516b3405e6d9476f5af68431008d52e5` |
+| `.../package-accept-20261207/business.log` | `8a73dd731c800e50c224ca82bdd02643e0aa8b2d71913280551887fc3efddf0d` |
+| `.../package-accept-20261207/collision-result.json` | `bd4306b4470498ca89840f94158bd18887acc1c7d341d788a9b76bcacfa90c9c` |
+| `.../package-accept-20261207/commands.txt` | `73b557f2fea551f657c178e197eda7ee1ab6faf9b7e05159722cd9ef3e8d8326` |
+| `.../package-accept-20261207/coverage.json` | `0bdb16a1a8d95e01cb22648f520d72217b551a9f19a9dc2f5ee7f4d532136319` |
+| `.../package-accept-20261207/junit-business.xml` | `8c942003942f546ee4c09a3b2f292765225e98a553cef6df838538cb32f037a3` |
+| `.../package-accept-20261207/junit-ui.xml` | `02d38567fdf6c2493c96c8ab7c559d6de2bf3278f330ab7ebdba502332426188` |
+| `.../package-accept-20261207/mutations.log` | `0f97c7a05a0319ec17f463596a863885184f22351f516abefedb4d382498cf3d` |
+| `.../package-accept-20261207/ui.log` | `340588dee98570b10adac345674972c49b438c1fec2180ff84251d58b215ce7c` |

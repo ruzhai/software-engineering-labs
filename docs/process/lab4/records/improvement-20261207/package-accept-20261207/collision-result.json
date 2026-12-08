@@ -1,0 +1,28 @@
+{
+  "case": "forced order_no collision",
+  "forced_order_no": "SO20261114100000be55da0b93c5",
+  "first_order_no": "SO20261114100000be55da0b93c5",
+  "exception": {
+    "type": "ConflictError",
+    "message": "订单提交冲突，请重试",
+    "field": "request_no"
+  },
+  "second_order_persisted": false,
+  "inventory_before": [
+    1,
+    1,
+    1
+  ],
+  "inventory_after_conflict": [
+    1,
+    1,
+    1
+  ],
+  "retry_order_no": "SO202611141000003e1a102e1f10",
+  "retry_differs": true,
+  "inventory_after_retry": [
+    2,
+    2,
+    2
+  ]
+}

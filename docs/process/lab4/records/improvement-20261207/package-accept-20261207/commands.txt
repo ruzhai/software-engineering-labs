@@ -1,0 +1,15 @@
+# 无 Git 独立验收命令（在解压后的提交包根目录执行）
+
+cd project
+python -m venv .venv
+.venv/Scripts/python -m pip install -e ".[dev,lab4]"
+mkdir -p artifacts
+.venv/Scripts/python -m coverage run --branch --data-file=artifacts/.coverage --source=hotel.m04_inventory -m pytest --ignore=tests/test_ui_runtime.py -ra --tb=short --junitxml=artifacts/junit-business.xml
+.venv/Scripts/python -m coverage report --data-file=artifacts/.coverage --fail-under=90
+.venv/Scripts/python -m coverage json --data-file=artifacts/.coverage -o artifacts/coverage.json
+.venv/Scripts/python tools/lab4/check_coverage.py artifacts/coverage.json
+.venv/Scripts/python -m pytest tests/test_ui_runtime.py -ra --tb=short --junitxml=artifacts/junit-ui.xml
+LAB4_COLLISION_OUT=../collision-result.json .venv/Scripts/python -m pytest tools/lab4/verify_order_no_collision.py -p tests.conftest -s -q
+
+cd ..
+project/.venv/Scripts/python test/tools/lab4/run_mutations.py --project-root project --evidence-root analyze --baseline-archive analyze/baseline-src.tar.gz --out _acceptance/mutations

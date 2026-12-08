@@ -76,6 +76,13 @@
 - 同步 `analyze/LLM/false_positive.json`、`analyze/待核验候选.md`、`unified-matrix.json/.md`、`report-generated.md` 与生成器 `write_results.py`。
 - 重编译 21 页，0 Overfull、0 缺字，PDF 410,011 字节；重建提交包 643 文件、2,708,183 字节，SHA-256 `bbdfc21cd7d967b5e73548a70b8d5101c68e7667bedb9a4fa2a1e131af38207c`。
 
+## 无 Git 独立验收（2026-12-07，643 文件包）
+
+- 将提交包解压到仓库外临时目录，确认无 `.git`、虚拟环境、数据库、缓存或 `egg-info`；以全新 venv 安装 `.[dev,lab4]`。
+- 业务测试 204 项通过（108 秒），覆盖率 150/151 语句、27/28 分支，`--fail-under=90` 与 `check_coverage.py` 通过；Tk 场景 18 项通过（41 秒）。
+- 碰撞脚本重放结果与 `order-no-collision/result.json` 一致；五个变异案例以 `baseline-src.tar.gz` 为基准全部 verified，`baseline_kind=archive`，不依赖 Git 历史。
+- Atheris 冒烟与基准重放需要 Linux/Atheris，由 CI 运行 `47774215017` 与 `47833087752` 覆盖。日志、JUnit 与命令记录在 `package-accept-20261207/`。
+
 ## 阶段 4：用户观察记录（待用户回答）
 
 - 六个观察点仍未填写；报告第 6 章已按 `用户体验与复盘.md` 指向，不代写个人理解。

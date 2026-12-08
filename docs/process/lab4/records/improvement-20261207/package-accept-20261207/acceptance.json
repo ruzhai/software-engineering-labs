@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-07",
+  "tested_package": {
+    "files": 643,
+    "bytes": 2708183,
+    "sha256": "bbdfc21cd7d967b5e73548a70b8d5101c68e7667bedb9a4fa2a1e131af38207c"
+  },
+  "environment": {
+    "os": "Windows 11",
+    "python": "3.12.10",
+    "pytest": "9.2.0",
+    "coverage": "7.18.0"
+  },
+  "isolation": "解压到系统临时目录（仓库外），包内无 .git/.venv/data/数据库/缓存/egg-info",
+  "baseline_archive_sha256": "c0df9046b142cc5092da3b0bc0a15ab29414458e32811bd45636ab677f947aee",
+  "results": {
+    "business_tests": {
+      "passed": 204,
+      "seconds": 108.15
+    },
+    "coverage": {
+      "statements": "150/151",
+      "branches": "27/28",
+      "fail_under_90": true,
+      "check_coverage": true
+    },
+    "ui_tests": {
+      "passed": 18,
+      "seconds": 41.1
+    },
+    "collision": {
+      "status": "passed",
+      "second_order_persisted": false,
+      "retry_differs": true,
+      "inventory_before": [
+        1,
+        1,
+        1
+      ],
+      "inventory_after_retry": [
+        2,
+        2,
+        2
+      ]
+    },
+    "mutations": {
+      "all_verified": true,
+      "baseline_kind": "archive",
+      "cases": [
+        "INJ-05",
+        "INJ-01",
+        "INJ-02",
+        "INJ-03",
+        "INJ-04"
+      ]
+    }
+  },
+  "not_run": "Atheris 快速模糊与基准重放需要 Linux/Atheris，由 CI 运行 47774215017 与 47833087752 覆盖；报告生成器未在包内重跑，PDF 已随包。",
+  "note": "随后仅在包内追加本目录记录并更新交付清单，src/tests/analyze 内容未变，重建包哈希见交付清单。"
+}
