@@ -617,3 +617,16 @@
 | `.../package-accept-20261207/junit-ui.xml` | `02d38567fdf6c2493c96c8ab7c559d6de2bf3278f330ab7ebdba502332426188` |
 | `.../package-accept-20261207/mutations.log` | `0f97c7a05a0319ec17f463596a863885184f22351f516abefedb4d382498cf3d` |
 | `.../package-accept-20261207/ui.log` | `340588dee98570b10adac345674972c49b438c1fec2180ff84251d58b215ce7c` |
+
+## 2026-12-07 作者重排 report.tex 后重编译
+
+- 作者手动调整 `report.tex` 的段落与措辞；两处准确性修正（覆盖率证据、订单号碰撞表述）已在其中，未回退。
+- 直接对 `report.tex` 运行 XeLaTeX 三遍，21 页、410,017 字节，0 Overfull、0 缺字；未再通过 `build-report.ps1` 从 `report.md` 生成，避免覆盖作者排版。
+- `report.md` 未回填本次排版修改，后续若运行 `build-report.ps1` 会覆盖 `report.tex`；当前交付以 `report.pdf` 与 `report.tex` 为准。
+- 提交包同步新 PDF，重建为 652 文件、2,720,557 字节、SHA-256 `93dfda51507bfb0e34cd1da78d549b4c79f4e94a6a2fb7eb1b7cce0752069438`。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/reports/lab4/report.tex` | `2546432821f52817edcbb0c5ae9c67e498cabd8ffb30ae294c433029566a176c` |
+| `docs/reports/lab4/report.pdf` | `28d0486f22a37aad8bd5ff28c0554203987135863752928ad3ab8f43ca79f988` |
+| `docs/process/lab4/交付清单.md` | `89abc9b9529e69e90a0ee330a8b3e422b9cb75c52f3a63d7065f319a9950ac99` |
