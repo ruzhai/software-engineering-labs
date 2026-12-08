@@ -25,7 +25,7 @@ EXCLUDE_DIRS = {
     "data",
 }
 EXCLUDE_SUFFIXES = {".pyc", ".pyo", ".db", ".db-wal", ".db-shm", ".sqlite3"}
-EXCLUDE_PATTERNS = ("*.egg-info",)
+EXCLUDE_PATTERNS = ("*.egg-info", ".coverage", ".coverage.*")
 
 
 def ignore(directory: str, names: list[str]) -> set[str]:
@@ -53,7 +53,17 @@ def build(out: Path) -> Path:
     if not report.is_file():
         raise SystemExit(f"missing report: {report}")
     shutil.copy2(report, out / "实验报告.pdf")
-    shutil.copy2(ROOT / "README.md", out / "README.md")
+    (out / "README.md").write_text(
+        "# 实验四提交包\n\n"
+        "本包根目录包含以下四项：\n\n"
+        "- `project/`：可安装源码、测试、CI 工作流与证据工具，工程命令在此目录执行；\n"
+        "- `analyze/`：Pylint、Bandit、LLM、ESBMC、模糊测试与变异实验的分析结果；\n"
+        "- `test/`：测试脚本、用例、工具与记录，无 Git 验收命令见 `test/README.md`；\n"
+        "- `实验报告.pdf`：实验报告。\n\n"
+        "以下为项目说明。\n\n---\n\n"
+        + (ROOT / "README.md").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
 
     project = out / "project"
     project.mkdir()

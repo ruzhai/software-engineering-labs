@@ -695,3 +695,19 @@
 | `docs/reports/lab4/report.tex` | `9343b18db649e9f7421b5d5825fb3d20bffac389f86ac70b5278abb5033f7fd4` |
 | `docs/reports/lab4/report.pdf` | `53cfe3e1348e509b6bb17261b95533ef1a72672ce168c1b0567f614b431acbe9` |
 | `docs/process/lab4/交付清单.md` | `7cdcc37179a9a92e29e2cff8aae699aa0668d729c4b1bdf1c3c08d3c1d64a1d3` |
+
+## 2026-12-08 提交前开包核查与清理
+
+- 开包核查发现报告写“该压缩包共 643 个文件”，与实际交付包不一致：验收后追加 9 份整包验收记录，并排除 3 个本地 `.coverage` 缓存，最终应为 649 文件。报告改为“验收时 643、最终交付包 649”。
+- `build_submission.py` 的排除规则增加 `.coverage` 与 `.coverage.*`；仓库中的覆盖率记录保留，只从打包副本剔除。
+- 包根 `README.md` 由脚本生成四项结构说明（`project/`、`analyze/`、`test/`、`实验报告.pdf`），再接项目原 README；`project/README.md` 保持原样。
+- 重编译 23 页（正文 21 页）、417,426 字节，0 Overfull、0 缺字。
+- 最终包 649 文件、2,711,163 字节、SHA-256 `bc6d20a0f7a1dfda57301304c055aecac7f05d57dce36ab955277f8e7407c2a7`；顶层为 `实验报告.pdf`、`README.md`、`project/`、`analyze/`、`test/`；无 `.git`、虚拟环境、数据库、`.coverage` 或凭据条目；包内 PDF 与仓库一致。
+- 包内 `test/交付清单.md` 仍为打包前快照，记录的是 2,711,057 字节与上一版包哈希；哈希与大小以仓库清单为准。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/reports/lab4/report.tex` | `5771ec17f7b1b82f17e41552d555471fe38fb3a011b6bc79a5e678c2cc16d63a` |
+| `docs/reports/lab4/report.pdf` | `77f88df81922b3c639aba91341341a90d3225204a44fe8b6db59b89297afffec` |
+| `docs/process/lab4/交付清单.md` | `39d19bdba1c25df2a41a65fb2269278609264de2f2ff196c85abd2a22beb994e` |
+| `tools/lab4/build_submission.py` | `4478482dd108538b999d3bf0d1a0cd0d94f04b099a81f160703015f8b95ce46a` |
