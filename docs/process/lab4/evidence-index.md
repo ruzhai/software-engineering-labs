@@ -645,3 +645,53 @@
 | `docs/reports/lab4/report.pdf` | `5814cf84d41703cdb10b48dd7b7eda04f51166f5ea4683b2783490f05bcf6d58` |
 | `docs/process/lab4/交付清单.md` | `a4322ef7ad33f3e8ffbfb934b7acffd23516f93c023068c35382e5aec4bc516e` |
 | `docs/process/lab4/README.md` | `5bde3e411be641823d1a12617a6385bc62cdeeed21a1fc280a5b50a3bd681420` |
+
+## 2026-12-08 心得定稿并写入第 8 节
+
+- 按本人定稿写入“与实验三对比、系统性工作的优势与角度、对软件工程的意义”的心得；第 8 节现分 8.1 提示词与工具准备、8.2 缺陷发现与判定、8.3 修复与报告、8.4 心得。
+- XeLaTeX 三遍编译：23 页（封面、目录各 1 页，正文 21 页）、416,094 字节，0 Overfull、0 缺字。
+- 提交包重建为 652 文件、2,726,555 字节、SHA-256 `721bf63a7495cc3fa4fcdbcff9b8d17fe48d30d3c4e241bd37f8e5efe4c1b3b4`；包内 `实验报告.pdf` 哈希与仓库一致。
+- 包内 `test/交付清单.md` 仍为打包前快照，记录的是上一版 2,720,576 字节与 21 页；哈希与大小以仓库清单为准。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/reports/lab4/report.tex` | `954d099bfa73fcc887322222fb36b033a5130c6f33a00e4d681a7062bede5c77` |
+| `docs/reports/lab4/report.pdf` | `a16470d2be8b677c01becc49edce338451f67671312115fe6a98a21449df8efc` |
+| `docs/process/lab4/交付清单.md` | `bd2f0d54e7b3e3e487ba99d2ea01cbdf5d93e7c3deb90be3ec1dd929f7d503d1` |
+| `docs/process/lab4/README.md` | `7af7bdb86dad006ce545ea3fcce85f46ab15112a3e2c70cb74cde39a16ffb235` |
+
+## 2026-12-08 第 8 节精简
+
+- 按“大模型使用部分写多了”的要求压缩 8.1--8.3：合并环境与工具、候选与判定中的重复表述，保留提示词归属、B608 两判、5 TP/1 FP、植入 5/5、204 项回归等关键口径；8.4 心得未改动。
+- 重编译 23 页（正文 21 页）、414,263 字节，0 Overfull、0 缺字。
+- 提交包重建为 652 文件、2,724,751 字节、SHA-256 `ef78b0e36edefea6e9641b34d74a679e70d22bc68f27ba9cd9bfa0d37154c81e`；包内 `实验报告.pdf` 与仓库一致，包内清单仍为打包前快照。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/reports/lab4/report.tex` | `8fa3aa5e73c0c2a956a18fc5888171e3092bc93567ae84e3768d1408643781f1` |
+| `docs/reports/lab4/report.pdf` | `13ba19ea480c3c1e006fdbdca7305116a427ccb25819aa6bc76fcbf66bc78a3a` |
+| `docs/process/lab4/交付清单.md` | `42d97abc686993490e9f79d715556340b9b8103dea759328e41b47b901867f42` |
+
+## 2026-12-08 补充大模型辅助分析的想法
+
+- 对照实验要求“简述使用大模型的过程与心得”“生成结果必须检查判断”，在 8.3 后新增 8.4 大模型辅助分析的想法，心得顺延为 8.5：写明模型承担检查报告、生成脚本、定位修复，断言与碰撞候选需复核，2.2 节单文件提问与全仓发现的区别，以及保留原始回答与判定记录。
+- 重编译 23 页（正文 21 页）、416,317 字节，0 Overfull、0 缺字。
+- 提交包重建为 652 文件、2,726,820 字节、SHA-256 `95a692c249d9282f4050650d2a748d935f505a811b2ea918fe0ffc9c4af9e8cf`；包内 `实验报告.pdf` 与仓库一致，包内清单仍为打包前快照。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/reports/lab4/report.tex` | `5eb4c7bd32198241c694cef21a5d96ad894c1c9feb8f116c9d1d7c3e9a00b16b` |
+| `docs/reports/lab4/report.pdf` | `16b1e21d6c94db905213973b5b56cb77e5069a17567d5d87ea13c7bbd1f6f9e3` |
+| `docs/process/lab4/交付清单.md` | `2d92d752cada8c9cb7431bc80c2a44f961743afa495556a1205cceee88387443` |
+
+## 2026-12-08 作者修订 8.4 后重编译与打包
+
+- 作者改写 8.4：删除“要求结果必须检查判断”的引述，补充“局部分析和修改可信度高、全局仍需系统化排查与人工校验”的结论；其余小节未动。
+- 重编译 23 页（正文 21 页）、417,093 字节，0 Overfull、0 缺字。
+- 提交包重建为 652 文件、2,727,626 字节、SHA-256 `5df3f054ee8d1d2820eb63135f5f7bf346a125661eb5871c4a326c63314e6849`；顶层为 `实验报告.pdf`、`README.md`、`project/`、`analyze/`、`test/`，无 `.git`、虚拟环境、数据库或缓存条目；包内 PDF 与仓库一致，包内清单为打包前快照。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/reports/lab4/report.tex` | `9343b18db649e9f7421b5d5825fb3d20bffac389f86ac70b5278abb5033f7fd4` |
+| `docs/reports/lab4/report.pdf` | `53cfe3e1348e509b6bb17261b95533ef1a72672ce168c1b0567f614b431acbe9` |
+| `docs/process/lab4/交付清单.md` | `7cdcc37179a9a92e29e2cff8aae699aa0668d729c4b1bdf1c3c08d3c1d64a1d3` |
