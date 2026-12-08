@@ -1,6 +1,6 @@
 # LLM 原始输出（自然版本第一轮）
 
-> 由当前编码助手按 `prompt.md` 审计生成，未做人工改写。后续人工核验见 `true_positive.json` / `false_positive.json` 与 `docs/process/lab4/records/stage2-自然版本分析.md`。
+> 由当前编码助手按 `prompt.md` 审计生成，未做人工改写。后续人工核验见 `true_positive.json` / `false_positive.json`。
 
 LLM-01 | src/hotel/m04_inventory/service.py:108 | 中 | release_online 未校验 qty 为正 | 调用方传入 qty <= 0 | 与 reserve_online 一样拒绝非正整数 | qty=-5 时仓储执行 MAX(online_sold - (-5), 0)，已售数量反而增加 5 | 否
 

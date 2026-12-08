@@ -1044,8 +1044,9 @@ jobs:
 \texttt{records/}\allowbreak{}\texttt{recheck-20261206/}\allowbreak{}\texttt{package-accept/}\allowbreak{}\texttt{}，504
 文件验收包的日志在
 \texttt{records/}\allowbreak{}\texttt{recheck-20261206/}\allowbreak{}\texttt{package-accept-r2/}\allowbreak{}\texttt{}；之后的五个证据工具修复通过本地回归和最终包复跑分别验证，未再重跑整包全新环境验收。验收时该压缩包共
-643 个文件；随后追加 9 份整包验收记录、排除 3 个本地覆盖率缓存并重编译报告，最终交付包
-649 个文件，SHA-256 以交付清单为准。
+643 个文件；随后追加 9 份整包验收记录、排除 3 个本地覆盖率缓存，并在提交前移除 39
+份内部过程、旧判定归档与旧 CI/展示材料，最终交付包
+610 个文件。
 
 \begin{verbatim}
 python -m pip install -e ".[dev,lab4]"

@@ -711,3 +711,18 @@
 | `docs/reports/lab4/report.pdf` | `77f88df81922b3c639aba91341341a90d3225204a44fe8b6db59b89297afffec` |
 | `docs/process/lab4/交付清单.md` | `39d19bdba1c25df2a41a65fb2269278609264de2f2ff196c85abd2a22beb994e` |
 | `tools/lab4/build_submission.py` | `4478482dd108538b999d3bf0d1a0cd0d94f04b099a81f160703015f8b95ce46a` |
+
+## 2026-12-08 最终提交前“更干净”清理
+
+- 按“与最终实验要求无关的文件不放入”的要求，从提交包移除 39 份内部过程、旧判定归档与旧 CI/展示材料：`write_results.py` 两份、`build_submission.py` 两份、`analyze/intake-20261206/previous-interpretations/` 八份、`records/improvement-20261207/README.md`、`records/recheck-20261206/mutation-probe/` 四份、`records/current/` 下旧 CI 日志四份与旧 CI 产物十二份、旧展示截图五份、`result-summary.json`。
+- `analyze/待核验候选.md` 改题为“候选核验记录”，去掉指向已排除归档的悬空引用；`analyze/LLM/raw-response.md` 去掉指向未随包阶段记录的悬空引用。
+- 包内 `test/交付清单.md` 由脚本生成：移除“仍需本人完成”、压缩包大小与 SHA-256 行及快照说明，保留交付结构、核对记录与报告修订说明。
+- 重编译 23 页（正文 21 页）、417,263 字节，0 Overfull、0 缺字；报告改为“验收时 643、最终交付包 610”。
+- 最终包 610 文件、1,477,929 字节、SHA-256 `802aa51ae8e626c84d445ab8a39cbf91e842a207b3fbc260b3447bb06f3433d6`；无 `.git`、虚拟环境、数据库、`.coverage`、内部待办或旧判定归档；包内 PDF 与仓库一致。
+
+| 文件 | SHA-256 |
+|---|---|
+| `docs/reports/lab4/report.tex` | `4fd62063f100e434857bec381b3ba829d15dd6d12e0c28fc8891ec9a1a57e5ba` |
+| `docs/reports/lab4/report.pdf` | `73a1166a30a31804405590ca6695fbeb8cb4b732fedbb5e0489c0422b6e976eb` |
+| `docs/process/lab4/交付清单.md` | `95e68198897f8b9f765b22785b39a8330c05c3af4c9eee65d6d3ef1c2bf7b317` |
+| `tools/lab4/build_submission.py` | `b2abeed7a8f398a81a5061e9ea9d413ebd5203cca0fd7813ab7c368eef9c2c32` |

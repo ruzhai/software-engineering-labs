@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import re
 import shutil
 import zipfile
 
@@ -23,9 +24,10 @@ EXCLUDE_DIRS = {
     ".mypy_cache",
     ".ruff_cache",
     "data",
+    "previous-interpretations",
 }
 EXCLUDE_SUFFIXES = {".pyc", ".pyo", ".db", ".db-wal", ".db-shm", ".sqlite3"}
-EXCLUDE_PATTERNS = ("*.egg-info", ".coverage", ".coverage.*")
+EXCLUDE_PATTERNS = ("*.egg-info", ".coverage", ".coverage.*", "write_results.py", "build_submission.py")
 
 
 def ignore(directory: str, names: list[str]) -> set[str]:
@@ -103,7 +105,31 @@ def build(out: Path) -> Path:
     improvement = ROOT / "docs/process/lab4/records/improvement-20261207"
     if improvement.is_dir():
         copy_tree(improvement, test / "records/improvement-20261207")
-    shutil.copy2(ROOT / "docs/process/lab4/交付清单.md", test / "交付清单.md")
+        (test / "records/improvement-20261207/README.md").unlink(missing_ok=True)
+    for name in ("ci-latest.json", "ci-latest.log", "ci-run.json", "ci.log"):
+        (test / "records/current" / name).unlink(missing_ok=True)
+    for name in ("ci-artifacts", "ci-latest-artifacts", "screenshots"):
+        shutil.rmtree(test / "records/current" / name, ignore_errors=True)
+    (test / "records/current/result-summary.json").unlink(missing_ok=True)
+    shutil.rmtree(test / "records/recheck-20261206/mutation-probe", ignore_errors=True)
+    checklist = (ROOT / "docs/process/lab4/交付清单.md").read_text(encoding="utf-8")
+    checklist = re.sub(r"\n## 仍需本人完成\n.*?(?=\n## )", "\n", checklist, flags=re.S)
+    checklist = re.sub(r"\n## 报告文字修订\n.*$", "\n", checklist, flags=re.S)
+    checklist = checklist.replace("最终 CI 已通过；尚未向课程平台提交。", "最终 CI 已通过。")
+    checklist = checklist.replace("文件数见文末统计", "文件数见报告")
+    checklist = checklist.replace(
+        "；`write_results.py` 为报告资料来源生成器，已从提交包排除，PDF 与生成结果已随包。",
+        "；PDF 与生成结果已随包。",
+    )
+    checklist = "\n".join(
+        line
+        for line in checklist.splitlines()
+        if not line.startswith("- 压缩包大小：")
+        and not line.startswith("- 压缩包 SHA-256：")
+        and not line.startswith("> 包内 `test/交付清单.md`")
+    )
+    checklist = re.sub(r"\n{3,}", "\n\n", checklist)
+    (test / "交付清单.md").write_text(checklist.strip() + "\n", encoding="utf-8")
     (test / "README.md").write_text(
         "# 测试材料\n\n"
         "本目录与 `project/`、`analyze/` 平级。没有 `.git` 时，基准源码从 "
