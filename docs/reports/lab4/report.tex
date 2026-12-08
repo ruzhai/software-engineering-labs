@@ -875,7 +875,7 @@ Atheris 冒烟测试 & 运行完成 \\
 \begin{center}
 \includegraphics[width=0.34\textwidth]{../../process/lab4/records/improvement-20261207/screenshots/ci-47774215017-business-steps.png}
 
-图 2：业务任务步骤，从检出、安装到运行测试和上传结果均已完成；GitHub 步骤图标为中性灰色对勾，任务状态显示 succeeded
+图 2：业务任务步骤，从检出、安装到运行测试和上传结果均已完成
 \end{center}
 
 工作流完整配置如下。业务任务同时检查覆盖率，并保存 XML 和
@@ -1043,8 +1043,8 @@ jobs:
 \texttt{test/}\allowbreak{}\texttt{README.md}。上一轮验收日志保留在
 \texttt{records/}\allowbreak{}\texttt{recheck-20261206/}\allowbreak{}\texttt{package-accept/}\allowbreak{}\texttt{}，504
 文件验收包的日志在
-\texttt{records/}\allowbreak{}\texttt{recheck-20261206/}\allowbreak{}\texttt{package-accept-r2/}\allowbreak{}\texttt{}；之后的五个证据工具修复通过本地回归和最终包复跑分别验证，未再重跑整包全新环境验收。验收时该压缩包为
-643 个文件；随后补充本轮记录、清单与体验记录，最终包 653 个文件，SHA-256 以交付清单为准。
+\texttt{records/}\allowbreak{}\texttt{recheck-20261206/}\allowbreak{}\texttt{package-accept-r2/}\allowbreak{}\texttt{}；之后的五个证据工具修复通过本地回归和最终包复跑分别验证，未再重跑整包全新环境验收。该压缩包共
+643 个文件，SHA-256 以交付清单为准。
 
 \begin{verbatim}
 python -m pip install -e ".[dev,lab4]"
@@ -1065,7 +1065,7 @@ python ../test/tools/lab4/run_mutations.py --project-root . `
 项测试通过，继续检查远期日期、非法数量和提前退房，仍然找到了遗漏。用例数量之外，还需要考虑哪些输入和操作组合没有被覆盖。修复时保留同一条失败测试，也便于确认改动是否真正解决了对应问题。
 
 目前覆盖率集中于库存模块，模糊测试集中于数量入口，形式化验证集中于库存数值关系。后续可以沿订单操作序列继续扩展，并补充日期、金额、维修与改期组合的检查。个人操作记录和进一步的问题整理在
-\texttt{test/}\allowbreak{}\texttt{用户体验与复盘.md} 中。
+\texttt{用户体验与复盘.md} 中。
 
 \section{参考资料}\label{ux53c2ux8003ux8d44ux6599}
 

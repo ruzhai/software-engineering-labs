@@ -94,9 +94,6 @@ def build(out: Path) -> Path:
     if improvement.is_dir():
         copy_tree(improvement, test / "records/improvement-20261207")
     shutil.copy2(ROOT / "docs/process/lab4/交付清单.md", test / "交付清单.md")
-    shutil.copy2(
-        ROOT / "docs/process/lab4/用户体验与复盘.md", test / "用户体验与复盘.md"
-    )
     (test / "README.md").write_text(
         "# 测试材料\n\n"
         "本目录与 `project/`、`analyze/` 平级。没有 `.git` 时，基准源码从 "
@@ -121,7 +118,7 @@ def build(out: Path) -> Path:
         "```\n\n"
         "`records/current/` 保存原始记录，`records/recheck-20261206/` 保存本轮补强记录，"
         "`records/improvement-20261207/` 保存 2026-12-07 提分修改所用的 CI 运行产物与截图，"
-        "各目录不相互覆盖。`用户体验与复盘.md` 是六个体验点的回看记录。\n",
+        "各目录不相互覆盖。\n",
         encoding="utf-8",
     )
 

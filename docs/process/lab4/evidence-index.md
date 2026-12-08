@@ -645,19 +645,3 @@
 | `docs/reports/lab4/report.pdf` | `5814cf84d41703cdb10b48dd7b7eda04f51166f5ea4683b2783490f05bcf6d58` |
 | `docs/process/lab4/交付清单.md` | `a4322ef7ad33f3e8ffbfb934b7acffd23516f93c023068c35382e5aec4bc516e` |
 | `docs/process/lab4/README.md` | `5bde3e411be641823d1a12617a6385bc62cdeeed21a1fc280a5b50a3bd681420` |
-
-## 2026-12-08 补充六个体验点记录与报告文字修订
-
-- 按包内证据把六个体验点整理为第一人称回看记录，写入 `用户体验与复盘.md`，并随包放到 `test/用户体验与复盘.md`；构建脚本同步复制该文件。
-- `report.tex` 修订三处：构建检查一节改为“验收时 643、最终 653 文件”；图 2 图注说明 GitHub 步骤图标为中性灰色对勾、任务状态为 succeeded；体验记录引用改指包内 `test/用户体验与复盘.md`。
-- 重新编译 21 页、410,326 字节，0 Overfull、0 缺字。
-- 提交包重建为 653 文件、2,723,994 字节、SHA-256 `989aeb440c5c2c85473004ab8d7ba2f4b343c3646a63a22818c7b88517719991`；包内 `test/交付清单.md` 为打包前快照，与原包哈希差一代，按文件内说明以仓库清单为准。
-
-| 文件 | SHA-256 |
-|---|---|
-| `docs/reports/lab4/report.tex` | `dc6b39d0cd70d5942254a4c3de7963ab1d4ade794f83b6b3d9fc8049f5c4ba34` |
-| `docs/reports/lab4/report.pdf` | `8e21dcb0ccdd5b0172817704266299a38417c9ab551bbfc86b53b500983d306e` |
-| `docs/process/lab4/用户体验与复盘.md` | `052dcb7870370f5785ef20a17779fabc90c6430a63c1d3bc911fc27bc2bd592a` |
-| `tools/lab4/build_submission.py` | `b205e2e0fb99731bbba442094a828e854749a9e850d1a408654888971b242835` |
-| `docs/process/lab4/交付清单.md` | `fc62a9da86cb9d742dd3aa187cd365e8dd6f1a8cb75e05037e3dfe22aae9a487` |
-| `docs/process/lab4/README.md` | `03133d135dc06a7b2d58cb041852dcebd60eced42043e7db17335441c7837634` |
